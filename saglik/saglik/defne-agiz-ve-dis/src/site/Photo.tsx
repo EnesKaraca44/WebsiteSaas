@@ -4,7 +4,7 @@ import Image from "next/image";
 // Hepsi mekân ve ekipman fotoğrafıdır: hasta, yüz ya da "önce / sonra" sonucu YOK (sağlık reklamı kuralları).
 // Konsept çalışmada bunlar "temsilidir": kliniğin kendi fotoğrafları gelince aynı adlarla değiştirilir.
 
-export type PhotoKey = "bekleme-gunes" | "bekleme" | "muayene" | "unite";
+export type PhotoKey = "bekleme-gunes" | "bekleme" | "muayene" | "unite" | "fircalar" | "moda-tramvay";
 
 // Kapsayıcı `relative` olmalı ve bir boyutu (aspect-*, h-*) olmalı.
 export function Photo({

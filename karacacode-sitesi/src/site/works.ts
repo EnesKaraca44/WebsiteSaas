@@ -17,7 +17,7 @@ export type Work = {
 export const works: Work[] = [
   { slug: "lumen-dental", name: "Lumen Dental İstanbul", sector: "dis", style: "light", main: true, colors: ["#fbf9f6", "#b08d3c", "#1f1b16"], pages: 8 },
   { slug: "noir-dental-studio", name: "Noir Dental Studio", sector: "dis", style: "dark", main: false, colors: ["#0a0908", "#c8a45e", "#efe8da"], pages: 5 },
-  { slug: "defne-agiz-ve-dis", name: "Defne Ağız ve Diş", sector: "dis", style: "warm", main: false, colors: ["#f8f1e5", "#a8553a", "#3d2c22"], pages: 5 },
+  { slug: "defne-agiz-ve-dis", name: "Defne Ağız ve Diş", sector: "dis", style: "warm", main: false, colors: ["#f7f0e4", "#c4572f", "#2b211b"], pages: 5 },
   { slug: "norvia-hair-clinic", name: "Norvia Hair Clinic", sector: "sac", style: "dark", main: true, colors: ["#0b1626", "#5cc8ff", "#e3e9f2"], pages: 8 },
   { slug: "aksa-hair", name: "Aksa Hair", sector: "sac", style: "light", main: false, colors: ["#ffffff", "#0a7f5f", "#1b2430"], pages: 5 },
   { slug: "nara-residence", name: "Nara Residence", sector: "konut", style: "warm", main: true, colors: ["#f5f1e8", "#55663a", "#2a2822"], pages: 7 },
@@ -26,7 +26,7 @@ export const works: Work[] = [
   { slug: "ates-steakhouse", name: "Ateş Steakhouse", sector: "restoran", style: "dark", main: true, colors: ["#120f0d", "#d08445", "#efe7dc"], pages: 7 },
   { slug: "ova-restoran", name: "Ova", sector: "restoran", style: "light", main: false, colors: ["#ffffff", "#5a6b55", "#1a1a18"], pages: 5 },
   { slug: "mola-kahve", name: "Mola Kahve", sector: "restoran", style: "warm", main: false, colors: ["#f6ecd9", "#b24a28", "#3b2616"], pages: 4 },
-  { slug: "kayra-butik-otel", name: "Kayra Butik Otel", sector: "otel", style: "light", main: true, colors: ["#fbfaf7", "#c2417b", "#1d2a33"], pages: 7 },
+  { slug: "kayra-butik-otel", name: "Kayra Butik Otel", sector: "otel", style: "light", main: true, colors: ["#f8f5ef", "#1b4e63", "#14232d"], pages: 7 },
   { slug: "tashan-konak-otel", name: "Taşhan Konak Otel", sector: "otel", style: "warm", main: false, colors: ["#f1e7d3", "#7a2430", "#2e2118"], pages: 5 },
   { slug: "mavra-beach-club", name: "Mavra Beach Club", sector: "beach", style: "light", main: true, colors: ["#fffaf0", "#e5533d", "#0d3b44"], pages: 6 },
   { slug: "selene-beach", name: "Selene Beach", sector: "beach", style: "dark", main: false, colors: ["#14081f", "#ff6a3d", "#f6ece1"], pages: 5 },

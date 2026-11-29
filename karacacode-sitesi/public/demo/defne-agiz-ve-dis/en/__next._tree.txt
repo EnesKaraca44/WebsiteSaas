@@ -1,8 +1,8 @@
-:HL["/demo/defne-agiz-ve-dis/_next/static/chunks/0_c8y5dd5ph0i.css","style"]
-:HL["/demo/defne-agiz-ve-dis/_next/static/media/0764ac5602169016-s.p.3e08ior5wrhci.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/demo/defne-agiz-ve-dis/_next/static/media/72aab4386ec63b10-s.p.1bybrk-qlld7x.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/demo/defne-agiz-ve-dis/_next/static/media/8cd2ff3356a6dda5-s.p.0zkocnxf4nsdf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/demo/defne-agiz-ve-dis/_next/static/media/cfd716a984e35d0b-s.p.0y5x2yv5t_t3-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/defne-agiz-ve-dis/_next/static/chunks/3qvzkzadkpv4q.css","style"]
+:HL["/demo/defne-agiz-ve-dis/_next/static/media/07cc5d121db97c53-s.p.3r11t8qn1bk6_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/defne-agiz-ve-dis/_next/static/media/4032351b19cb998e-s.p.19g-lkcx7iw64.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/defne-agiz-ve-dis/_next/static/media/cb4b92673aedbbad-s.p.0-95eo-012xnf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/defne-agiz-ve-dis/_next/static/media/d5d24d76f75e2625-s.p.1sj2vuw194_rx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":128}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"b3lRVkFPzYcTAE9L64uKu","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"jJ5I65-GWMb-5z9BwOeuw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

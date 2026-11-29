@@ -18,7 +18,7 @@ export const siteConfig: SiteConfig = {
   schemaType: "Hotel",
   analyticsId: undefined,
   isConcept: true,
-  aiVideoNote: true,
+  aiVideoNote: false, // Açılışta yapay zekâ görseli yok: hero gerçek (Unsplash) fotoğraf.
   sector: "otel",
 };
 

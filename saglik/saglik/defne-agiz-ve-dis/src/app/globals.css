@@ -1,23 +1,26 @@
 @import "tailwindcss";
 
-/* Defne Ağız ve Diş: sıcak ve doğal. Keten, kil kırmızısı, zeytin yeşili; mahalle kliniği samimiyeti. */
+/* Defne Ağız ve Diş: sıcak mahalle kliniği. Kâğıt beyazı, kiremit, adaçayı yeşili ve güneş sarısı. */
 :root {
-  --background: #f8f1e5;
-  --foreground: #3d2c22;
+  --background: #f7f0e4;
+  --foreground: #2b211b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-linen: #f8f1e5;
-  --color-sand: #ecdfc6;
-  --color-bark: #3d2c22;
-  --color-clay: #a8553a;
-  --color-clay-dark: #8a4129;
-  --color-olive: #5f6e36;
-  --color-cream: #fffaf0;
-  --font-sans: var(--font-mulish);
-  --font-display: var(--font-bitter);
+  --color-paper: #f7f0e4;
+  --color-cream: #fffaf2;
+  --color-ink: #2b211b;
+  --color-muted: #6e5f54;
+  --color-clay: #c4572f;
+  --color-clay-dark: #9e4323;
+  --color-sage: #dfe3cc;
+  --color-olive: #4d5a2e;
+  --color-butter: #f4cf72;
+  --color-blush: #f1d9c8;
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-young-serif);
 }
 
 body {

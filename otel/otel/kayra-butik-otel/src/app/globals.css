@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
-/* Kayra Butik Otel: aydınlık ve modern. Beyaz taş, Ege mavisi, begonvil pembesi. */
+/* Kayra Butik Otel: aydınlık Ege. Kireç beyazı taş, derin deniz laciverti, akşam kumu; begonvil pembesi yalnızca vurgu. */
 :root {
-  --background: #fbfaf7;
-  --foreground: #1d2a33;
+  --background: #f8f5ef;
+  --foreground: #14232d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-stone: #fbfaf7;
-  --color-sand: #efe7da;
-  --color-ink: #1d2a33;
-  --color-soft: #55646f;
-  --color-sea: #2c6f8f;
-  --color-sea-dark: #1f566f;
-  --color-bougain: #c2417b;
-  --color-bougain-dark: #a02f64;
-  --font-sans: var(--font-outfit);
-  --font-display: var(--font-lora);
+  --color-stone: #f8f5ef;
+  --color-shell: #fffdf9;
+  --color-sand: #ece4d6;
+  --color-ink: #14232d;
+  --color-soft: #5b6870;
+  --color-sea: #2a6c86;
+  --color-sea-dark: #1b4e63;
+  --color-bougain: #b8336a;
+  --color-bougain-dark: #962a57;
+  --font-sans: var(--font-jost);
+  --font-display: var(--font-fraunces);
 }
 
 body {
@@ -29,6 +30,12 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Oda kaydırıcısı: kaydırma çubuğu ince, dokunmatikte kart kart durur. */
+.snap-row {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(20 35 45 / 0.25) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
