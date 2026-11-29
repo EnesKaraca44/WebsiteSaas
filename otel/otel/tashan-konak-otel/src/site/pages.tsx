@@ -5,10 +5,32 @@ import { LeadForm } from "@/kit/components/LeadForm";
 import { MapBlock } from "@/kit/components/MapBlock";
 import { siteConfig, tourismLicense } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
-import { ArtTile, CourtyardDusk } from "./Art";
 import { content, formatTRY, rooms, type Texts } from "./content";
+import { Photo, type PhotoKey } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
+
+// Köşesinde "Görseller temsilidir" etiketi olan fotoğraf karesi. Boyutu className verir (aspect-*).
+function PhotoTile({
+  name,
+  label,
+  badge,
+  sizes,
+  className = "",
+}: {
+  name: PhotoKey;
+  label: string;
+  badge?: string;
+  sizes: string;
+  className?: string;
+}) {
+  return (
+    <div className={`relative overflow-hidden bg-ink ${className}`}>
+      <Photo name={name} alt={label} sizes={sizes} />
+      {badge ? <span className="absolute bottom-2 right-2 bg-ink/75 px-2 py-0.5 text-[11px] text-vellum">{badge}</span> : null}
+    </div>
+  );
+}
 
 function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-6xl px-4 ${className}`}>{children}</div>;
@@ -56,7 +78,13 @@ function RoomGrid({ ctx }: { ctx: Ctx }) {
     <ul className="grid gap-8 md:grid-cols-2">
       {rooms.map((r) => (
         <li key={r.key} className="paper border border-stone p-3">
-          <ArtTile variant={r.variant} label={t.names[r.key].name} badge={c.legal.render} className="aspect-[16/10]" />
+          <PhotoTile
+            name={r.photo}
+            label={t.names[r.key].name}
+            badge={c.legal.render}
+            sizes="(min-width: 768px) 36rem, 100vw"
+            className="aspect-[16/10]"
+          />
           <div className="p-4">
             <h3 className="font-display text-2xl font-bold">{t.names[r.key].name}</h3>
             <p className="mt-2 text-sepia">{t.names[r.key].text}</p>
@@ -129,10 +157,12 @@ function home(ctx: Ctx) {
         //                              mobileSrc="/video/acilis-9x16.mp4"
         heightClassName="min-h-[82svh]"
         fallbackClassName="bg-ink"
-        backdrop={<CourtyardDusk />}
+        backdrop={<Photo name="courtyard-lanterns" alt="" priority position="50% 38%" />}
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
       >
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/20 to-ink/40" />
+        {/* Fenerler fotoğrafın ortasında parlıyor: telefonda alttan, geniş ekranda soldan koyulaştırılır, yazı okunur kalır. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/65 to-ink/45 md:bg-gradient-to-r md:from-ink/90 md:via-ink/60 md:via-45% md:to-ink/15" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-ink/60 to-transparent to-50% md:block" />
         <Container className="w-full pb-20 text-vellum">
           <p className="mb-4 text-xs uppercase tracking-[0.35em] text-brass">{c.hero.eyebrow}</p>
           <h1 className="max-w-3xl font-display text-4xl font-bold leading-tight md:text-6xl">{c.hero.title}</h1>
@@ -152,7 +182,13 @@ function home(ctx: Ctx) {
           <div aria-hidden="true" className="rule-double mt-4 w-24" />
           <p className="mt-5 text-lg text-sepia">{c.intro.text}</p>
         </div>
-        <ArtTile variant="door" label={c.intro.title} badge={c.legal.render} className="aspect-[4/3]" />
+        <PhotoTile
+          name="konak"
+          label={c.intro.title}
+          badge={c.legal.render}
+          sizes="(min-width: 768px) 36rem, 100vw"
+          className="aspect-[4/3]"
+        />
       </Container>
 
       <Container className="pb-24">
@@ -217,7 +253,13 @@ export const site = makeSite(content, home, [
             ))}
           </ul>
           <div className="space-y-6">
-            <ArtTile variant="dining" label={c.dining.title} badge={c.legal.render} className="aspect-[4/3]" />
+            <PhotoTile
+              name="breakfast"
+              label={c.dining.items[0].title}
+              badge={c.legal.render}
+              sizes="(min-width: 768px) 28rem, 100vw"
+              className="aspect-[4/3]"
+            />
             <ul className="space-y-2 text-sepia">
               {c.dining.hours.map((h) => (
                 <li key={h}>· {h}</li>

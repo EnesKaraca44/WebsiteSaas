@@ -1,4 +1,4 @@
-:HL["/demo/noir-dental-studio/_next/static/chunks/0w7n-s_r7m_ef.css","style"]
+:HL["/demo/noir-dental-studio/_next/static/chunks/2t6fxudwr8j-a.css","style"]
 :HL["/demo/noir-dental-studio/_next/static/media/7665c2bcc9077b83-s.p.40dltcfnogx35.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/noir-dental-studio/_next/static/media/a79089bce1b24273-s.p.44dak0sams9f0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/noir-dental-studio/_next/static/media/b8dfa3d21eb22018-s.p.3lxpqujs87tck.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -8,4 +8,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"page","t":"d","k":"once-sonra","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"OTnp2UQ60fJNLGisTyTgU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Bq68fefIZxXEQoWJe8ZVp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

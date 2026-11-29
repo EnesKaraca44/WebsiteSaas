@@ -5,8 +5,8 @@ import { LeadForm } from "@/kit/components/LeadForm";
 import { MapBlock } from "@/kit/components/MapBlock";
 import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
-import { ArtTile, SunsetScene } from "./Art";
 import { content, events, formatTRY, menu, type Texts } from "./content";
+import { areaPhotos, Photo } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
 
@@ -150,10 +150,10 @@ function home(ctx: Ctx) {
         //                                    mobileSrc="/video/acilis-9x16.mp4"
         heightClassName="min-h-[100svh]"
         fallbackClassName="bg-dusk"
-        backdrop={<SunsetScene />}
+        backdrop={<Photo name="sunset-beach" alt="" priority position="55% 55%" />}
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
       >
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-dusk via-transparent to-dusk/50" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-dusk via-dusk/25 to-dusk/60" />
         <Container className="w-full pb-20">
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.35em] text-sunset">{c.hero.eyebrow}</p>
           <h1 className="font-display text-[clamp(2.1rem,8.2vw,10rem)] font-extrabold uppercase leading-[0.95]">{c.hero.title}</h1>
@@ -219,7 +219,10 @@ export const site = makeSite(content, home, [
           <ul className="grid gap-5 md:grid-cols-3">
             {ctx.c.tables.areaCards.map((a, i) => (
               <li key={a.title} className="overflow-hidden rounded-3xl border border-mauve/60 bg-plum">
-                <ArtTile variant={(["sea", "fire", "cocktail"] as const)[i]} label={a.title} badge={ctx.c.legal.render} className="aspect-[4/3]" />
+                <div className="relative aspect-[4/3] overflow-hidden bg-dusk">
+                  <Photo name={areaPhotos[i % areaPhotos.length].name} alt={a.title} sizes="(min-width: 768px) 33vw, 100vw" position={areaPhotos[i % areaPhotos.length].position} />
+                  <span className="absolute bottom-2 right-2 bg-dusk/80 px-2 py-0.5 text-[11px] text-haze">{ctx.c.legal.render}</span>
+                </div>
                 <div className="p-5">
                   <h2 className="font-display text-2xl font-extrabold uppercase">{a.title}</h2>
                   <p className="mt-1 text-haze">{a.text}</p>

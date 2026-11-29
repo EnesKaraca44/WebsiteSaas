@@ -3,7 +3,7 @@ import { HeroVideo } from "@/kit/components/HeroVideo";
 import { LeadForm } from "@/kit/components/LeadForm";
 import { MapBlock } from "@/kit/components/MapBlock";
 import { BeforeAfter } from "@/lumen/components/BeforeAfter";
-import { HeroHalo } from "@/lumen/components/HeroHalo";
+import { Photo } from "@/lumen/components/Photo";
 import {
   ButtonLink,
   Container,
@@ -28,18 +28,20 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         //                          poster="/video/acilis-poster.webp"
         heightClassName="min-h-[88svh]"
         className="lg:items-center"
-        fallbackClassName="bg-gradient-to-br from-[#efe6d8] via-[#f7f2ea] to-[#e6dac5]"
+        fallbackClassName="bg-sand"
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
+        // Video gelene kadar zeminde aydınlık klinik fotoğrafı (temsilî, kişi yok).
+        backdrop={
+          <Photo name="klinik" alt="" priority sizes="100vw" position="62% 50%" />
+        }
       >
-        {/* Videonun üstünde yazı okunur kalsın diye açık renkli örtü */}
+        {/* Yazı okunur kalsın diye açık renkli örtü: telefonda alttan (yazı altta),
+            bilgisayarda soldan (yazı solda); fotoğrafın sağ yarısı açık kalır. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-t from-cream/95 via-cream/55 to-transparent"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-cream from-35% via-cream/80 to-cream/10 lg:bg-gradient-to-r lg:from-cream lg:from-30% lg:via-cream/80 lg:to-cream/0"
         />
-        {/* Video yokken üst yarı boş kalıyordu: telefonda çizim yazının üstünde,
-            bilgisayarda sağ sütunda durur. */}
         <Container className="w-full pb-20 pt-8 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-12 lg:py-16">
-          <HeroHalo className="mb-6 ml-auto w-56 sm:w-72 lg:order-last lg:mb-0 lg:w-full" />
           <div>
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-oak">
               {c.hero.eyebrow}
@@ -108,13 +110,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         </Container>
       </div>
 
-      <Container className="py-20">
-        <SectionHead
-          title={c.sections.processTitle}
-          lead={c.sections.processLead}
-        />
-        <ProcessList steps={c.process} />
-        <p className="mt-8 max-w-xl text-sm text-ink/70">{c.travelNote}</p>
+      <Container className="grid gap-12 py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:items-center">
+        <div>
+          <SectionHead
+            title={c.sections.processTitle}
+            lead={c.sections.processLead}
+          />
+          <ProcessList steps={c.process} />
+          <p className="mt-8 max-w-xl text-sm text-ink/70">{c.travelNote}</p>
+        </div>
+        {/* Sağ sütun boş kalmasın: sakin bekleme alanı (temsilî fotoğraf). */}
+        {/* Fotoğrafın üstü düz tavan: biraz yakınlaştırıp oturma grubuna odaklanır. */}
+        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-sand lg:aspect-square">
+          <Photo
+            name="bekleme"
+            alt=""
+            sizes="(min-width: 1024px) 60vw, 130vw"
+            position="50% 80%"
+            className="origin-[55%_92%] scale-[1.35] lg:scale-[1.5]"
+          />
+        </div>
       </Container>
 
       {/* Paketler ve fiyat: sadece yabancı dil sürümünde (yasal kural). */}

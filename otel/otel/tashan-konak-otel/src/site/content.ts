@@ -1,14 +1,14 @@
 // Taşhan Konak Otel: veri ve tüm metinler. KONSEPT ÇALIŞMA, tarihler ve bilgiler örnektir.
 import type { Locale } from "@/kit/locales";
+import type { PhotoKey } from "./Photo";
 
 export type RoomKey = "divan" | "kemer" | "avlu" | "hamam";
-export type ArtVariant = "courtyard" | "room" | "dining" | "door";
 
-export const rooms: { key: RoomKey; size: number; guests: number; price: number; variant: ArtVariant }[] = [
-  { key: "divan", size: 26, guests: 2, price: 4600, variant: "room" },
-  { key: "kemer", size: 32, guests: 2, price: 5400, variant: "door" },
-  { key: "avlu", size: 38, guests: 3, price: 6300, variant: "courtyard" },
-  { key: "hamam", size: 46, guests: 4, price: 7800, variant: "room" },
+export const rooms: { key: RoomKey; size: number; guests: number; price: number; photo: PhotoKey }[] = [
+  { key: "divan", size: 26, guests: 2, price: 4600, photo: "room-divan" },
+  { key: "kemer", size: 32, guests: 2, price: 5400, photo: "room-kemer" },
+  { key: "avlu", size: 38, guests: 3, price: 6300, photo: "room-avlu" },
+  { key: "hamam", size: 46, guests: 4, price: 7800, photo: "room-hamam" },
 ];
 
 export const formatTRY = (v: number, lang: Locale) =>

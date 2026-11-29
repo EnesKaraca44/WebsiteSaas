@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Doctor, Step, Tier, Treatment } from "../content";
+import { Photo, type PhotoKey } from "./Photo";
 
 export function Container({
   children,
@@ -39,16 +40,49 @@ export function SectionHead({
   );
 }
 
-export function PageTitle({ title, lead }: { title: string; lead?: string }) {
+// photo verilirse başlığın yanında (telefonda altında) temsilî bir mekân fotoğrafı durur.
+export function PageTitle({
+  title,
+  lead,
+  photo,
+  position,
+  photoClassName,
+}: {
+  title: string;
+  lead?: string;
+  photo?: PhotoKey;
+  position?: string;
+  photoClassName?: string; // örn. yakınlaştırma: "origin-bottom scale-125"
+}) {
   return (
     <div className="border-b border-ink/10 bg-sand">
-      <Container className="py-16 md:py-20">
-        <h1 className="font-display text-5xl font-semibold md:text-6xl">
-          {title}
-        </h1>
-        <span aria-hidden="true" className="mt-5 block h-px w-20 bg-gold" />
-        {lead ? (
-          <p className="mt-5 max-w-2xl text-lg text-ink/75">{lead}</p>
+      <Container
+        className={
+          photo
+            ? "grid gap-10 py-12 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center md:py-16"
+            : "py-16 md:py-20"
+        }
+      >
+        <div>
+          <h1 className="font-display text-5xl font-semibold md:text-6xl">
+            {title}
+          </h1>
+          <span aria-hidden="true" className="mt-5 block h-px w-20 bg-gold" />
+          {lead ? (
+            <p className="mt-5 max-w-2xl text-lg text-ink/75">{lead}</p>
+          ) : null}
+        </div>
+        {photo ? (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl md:aspect-[4/3]">
+            <Photo
+              name={photo}
+              alt=""
+              priority
+              sizes="(min-width: 1152px) 32rem, (min-width: 768px) 45vw, 100vw"
+              position={position}
+              className={photoClassName}
+            />
+          </div>
         ) : null}
       </Container>
     </div>

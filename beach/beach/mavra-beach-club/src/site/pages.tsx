@@ -5,8 +5,8 @@ import { LeadForm } from "@/kit/components/LeadForm";
 import { MapBlock } from "@/kit/components/MapBlock";
 import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
-import { ArtTile, BeachScene } from "./Art";
 import { content, events, formatTRY, menu, spots, type Texts } from "./content";
+import { Photo, PhotoTile, spotPhoto } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
 
@@ -67,7 +67,7 @@ function SpotCards({ ctx }: { ctx: Ctx }) {
     <ul className="grid gap-6 md:grid-cols-3">
       {spots.map((s) => (
         <li key={s.key} className="overflow-hidden rounded-3xl bg-white shadow-md ring-1 ring-deep/10">
-          <ArtTile variant={s.variant} label={t.names[s.key].name} badge={c.legal.render} className="aspect-[4/3]" />
+          <PhotoTile name={spotPhoto[s.key].name} position={spotPhoto[s.key].position} label={t.names[s.key].name} badge={c.legal.render} className="aspect-[4/3]" />
           <div className="p-6">
             <h3 className="font-display text-2xl font-bold uppercase">{t.names[s.key].name}</h3>
             <p className="mt-2 text-deep/80">{t.names[s.key].text}</p>
@@ -177,7 +177,8 @@ function home(ctx: Ctx) {
         //                              mobileSrc="/video/acilis-9x16.mp4"
         heightClassName="min-h-[82svh]"
         fallbackClassName="bg-foam"
-        backdrop={<BeachScene />}
+        // Fotoğraf aynalanır: şemsiye sıraları sağda kalsın, soldaki kart denizin üstüne otursun.
+        backdrop={<Photo name="beach-aerial" alt="" priority position="18% 50%" className="-scale-x-100" />}
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
       >
         <Container className="w-full pb-16 pt-10">
@@ -225,7 +226,7 @@ function home(ctx: Ctx) {
               </Button>
             </div>
           </div>
-          <ArtTile variant="dj" label={c.eventsPage.title} badge={c.legal.render} className="min-h-72 rounded-3xl md:mt-24" />
+          <PhotoTile name="sunset-party" label={c.eventsPage.title} badge={c.legal.render} position="50% 50%" sizes="(min-width: 768px) 40rem, 100vw" className="min-h-72 rounded-3xl md:mt-24" />
         </Container>
       </div>
 

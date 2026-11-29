@@ -22,6 +22,8 @@ export default async function Treatments({
       <PageTitle
         title={c.sections.treatmentsTitle}
         lead={c.sections.treatmentsLead}
+        photo="unite"
+        position="55% 50%"
       />
       <Container className="py-16">
         <TreatmentCards

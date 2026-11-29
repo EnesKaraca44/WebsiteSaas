@@ -5,10 +5,13 @@ import { LeadForm } from "@/kit/components/LeadForm";
 import { MapBlock } from "@/kit/components/MapBlock";
 import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
-import { WindowLight } from "./Art";
 import { content, courses, formatTRY, type Texts } from "./content";
+import { Photo, type PhotoKey } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
+
+// Ana sayfadaki üçlü tabak dizisi (alt metinler: c.photos.dishes, aynı sırayla)
+const dishPhotos: PhotoKey[] = ["dish-greens", "dish-starter", "dish-dessert"];
 
 function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-5xl px-4 ${className}`}>{children}</div>;
@@ -105,14 +108,15 @@ function home(ctx: Ctx) {
         //                                   mobileSrc="/video/acilis-9x16.mp4"
         heightClassName="min-h-[78svh]"
         fallbackClassName="bg-paper"
-        backdrop={<WindowLight />}
+        backdrop={<Photo name="dining-room" alt="" priority position="72% 60%" />}
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
       >
+        {/* Telefonda alttan, geniş ekranda soldan beyaz geçiş: yazı her zaman açık zeminde durur. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-paper via-paper/70 to-transparent"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-paper from-45% via-paper/80 to-paper/10 md:bg-gradient-to-r md:from-paper md:from-25% md:via-paper/80 md:to-transparent"
         />
-        <Container className="w-full pb-24">
+        <Container className="w-full pb-24 pt-48 md:pt-24">
           <p className="mb-6 text-xs uppercase tracking-[0.4em] text-sage">{c.hero.eyebrow}</p>
           <h1 className="max-w-2xl font-display text-6xl font-light italic leading-[1.02] md:text-8xl">
             {c.hero.title}
@@ -131,12 +135,28 @@ function home(ctx: Ctx) {
       </Container>
 
       <Container className="pb-28">
+        <ul className="grid grid-cols-3 gap-2 md:gap-5">
+          {dishPhotos.map((name, i) => (
+            <li key={name} className="relative aspect-[4/5] overflow-hidden bg-hair">
+              <Photo name={name} alt={c.photos.dishes[i]} sizes="(min-width: 1024px) 20rem, 33vw" />
+            </li>
+          ))}
+        </ul>
+      </Container>
+
+      <Container className="pb-28">
         <h2 className="mb-8 text-center text-xs uppercase tracking-[0.4em] text-sage">{c.menu.preview}</h2>
         <CourseList lang={lang} limit={3} />
         <div className="mt-10 text-center">
           <Button href={`/${lang}/tadim-menusu`}>{c.menu.all}</Button>
         </div>
       </Container>
+
+      <section className="relative isolate mb-28 flex min-h-[60svh] items-end overflow-hidden bg-ink">
+        <Photo name="plating" alt={c.photos.plating} position="50% 45%" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-ink/60 to-transparent" />
+        <Container className="relative w-full pb-6 text-sm text-paper/85">{c.legal.render}</Container>
+      </section>
 
       <Container className="grid gap-16 pb-4 md:grid-cols-2">
         <ReservationForm ctx={ctx} />
@@ -153,7 +173,12 @@ export const site = makeSite(content, home, [
     render: (ctx) => (
       <>
         <PageTop title={ctx.c.menu.title} lead={ctx.c.menu.lead} />
-        <Container className="space-y-14 pb-8 pt-8">
+        <Container className="pt-4">
+          <div className="relative aspect-[16/10] overflow-hidden bg-hair md:aspect-[2/1]">
+            <Photo name="dish-seafood" alt={ctx.c.photos.seafood} sizes="(min-width: 1024px) 64rem, 100vw" position="50% 60%" />
+          </div>
+        </Container>
+        <Container className="space-y-14 pb-8 pt-14">
           <MenuOptions ctx={ctx} />
           <CourseList lang={ctx.lang} />
           <div className="space-y-1 text-sm text-quiet">
@@ -206,6 +231,9 @@ export const site = makeSite(content, home, [
         <Container className="grid gap-16 py-12 md:grid-cols-2">
           <ReservationForm ctx={ctx} />
           <div>
+            <div className="relative mb-10 aspect-[4/3] overflow-hidden bg-hair">
+              <Photo name="table-setting" alt={ctx.c.photos.table} sizes="(min-width: 768px) 30rem, 100vw" />
+            </div>
             <h2 className="font-display text-3xl font-light italic">{ctx.c.reservation.rulesTitle}</h2>
             <ul className="mt-6 divide-y divide-hair border-y border-hair">
               {ctx.c.reservation.rules.map((rule) => (

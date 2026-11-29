@@ -21,6 +21,9 @@ export default async function Contact({
       <PageTitle
         title={c.sections.contactTitle}
         lead={c.sections.contactLead}
+        photo="bekleme"
+        position="50% 80%"
+        photoClassName="origin-[55%_92%] scale-[1.35]"
       />
       <Container className="grid gap-14 py-16 md:grid-cols-2">
         <LeadForm

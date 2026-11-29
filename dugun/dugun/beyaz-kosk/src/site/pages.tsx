@@ -6,102 +6,10 @@ import { MapBlock } from "@/kit/components/MapBlock";
 import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
-import { content, formatTRY, halls, pricePdf, type HallKey, type Texts } from "./content";
+import { content, formatTRY, halls, pricePdf, type Texts } from "./content";
+import { hallPhoto, Photo } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
-
-// Gerçek video ve fotoğraflar gelene kadar yer tutan çizim: avizeli, uzun pencereli salon.
-function Chandelier({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <line x1="0" y1="-120" x2="0" y2="0" stroke="#a8864a" strokeWidth="2" />
-      <path d="M-50 0 Q0 40 50 0Z" fill="#a8864a" opacity="0.8" />
-      {[-40, -20, 0, 20, 40].map((dx) => (
-        <g key={dx}>
-          <line x1={dx} y1="4" x2={dx} y2="26" stroke="#c9b27a" strokeWidth="2" />
-          <circle cx={dx} cy="30" r="5" fill="#fff3cf" />
-          <circle cx={dx} cy="30" r="14" fill="#fff3cf" opacity="0.3" />
-        </g>
-      ))}
-    </g>
-  );
-}
-
-function HallScene() {
-  return (
-    <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="presentation">
-      <defs>
-        <linearGradient id="bk-wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#faf8f3" />
-          <stop offset="1" stopColor="#efe9dd" />
-        </linearGradient>
-        <linearGradient id="bk-water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#bcd3e8" />
-          <stop offset="1" stopColor="#7ea5cb" />
-        </linearGradient>
-      </defs>
-      <rect width="1440" height="760" fill="url(#bk-wall)" />
-      {/* Uzun pencereler ve boğaz manzarası */}
-      {[170, 480, 790, 1100].map((x) => (
-        <g key={x}>
-          <path d={`M${x} 620 V240 Q${x} 150 ${x + 85} 150 Q${x + 170} 150 ${x + 170} 240 V620Z`} fill="url(#bk-water)" stroke="#a8864a" strokeWidth="5" />
-          <line x1={x + 85} y1="150" x2={x + 85} y2="620" stroke="#a8864a" strokeWidth="3" />
-          <rect x={x} y="470" width="170" height="150" fill="#7ea5cb" opacity="0.6" />
-        </g>
-      ))}
-      <rect y="620" width="1440" height="140" fill="#e6dfd0" />
-      {/* Uzun masa */}
-      <rect x="260" y="660" width="920" height="14" fill="#fff" />
-      {Array.from({ length: 10 }, (_, i) => (
-        <circle key={i} cx={320 + i * 90} cy="650" r="8" fill="#a8864a" opacity="0.7" />
-      ))}
-      <Chandelier x={420} y={140} />
-      <Chandelier x={720} y={110} s={1.25} />
-      <Chandelier x={1020} y={140} />
-    </svg>
-  );
-}
-
-function HallTile({ variant, className = "" }: { variant: HallKey; className?: string }) {
-  const tone = { glass: ["#e8eef5", "#bcd3e8"], garden: ["#e6efe3", "#bcd3e8"], crystal: ["#faf8f3", "#e6dfd0"] }[variant];
-  const id = `bk-h-${variant}`;
-  return (
-    <div className={`relative overflow-hidden ${className}`}>
-      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="block h-full w-full" aria-hidden="true">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor={tone[0]} />
-            <stop offset="1" stopColor={tone[1]} />
-          </linearGradient>
-        </defs>
-        <rect width="400" height="300" fill={`url(#${id})`} />
-        {variant === "glass" ? (
-          <>
-            {[60, 160, 260].map((x) => (
-              <path key={x} d={`M${x} 250 V110 Q${x} 60 ${x + 40} 60 Q${x + 80} 60 ${x + 80} 110 V250Z`} fill="#9bbbd8" stroke="#a8864a" strokeWidth="3" />
-            ))}
-            <Chandelier x={200} y={90} s={0.5} />
-          </>
-        ) : null}
-        {variant === "garden" ? (
-          <>
-            <rect y="170" width="400" height="130" fill="#9bbbd8" />
-            <rect y="230" width="400" height="70" fill="#d6e5cd" />
-            {[70, 170, 270, 340].map((x) => (
-              <circle key={x} cx={x} cy="228" r="22" fill="#8fb386" />
-            ))}
-          </>
-        ) : null}
-        {variant === "crystal" ? (
-          <>
-            <Chandelier x={200} y={120} s={0.9} />
-            <rect y="230" width="400" height="70" fill="#e6dfd0" />
-          </>
-        ) : null}
-      </svg>
-    </div>
-  );
-}
 
 function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-5xl px-4 lg:px-10 ${className}`}>{children}</div>;
@@ -136,7 +44,9 @@ function HallList({ ctx }: { ctx: Ctx }) {
     <ul className="space-y-16">
       {halls.map((h, i) => (
         <li key={h.key} className="grid items-center gap-8 md:grid-cols-2">
-          <HallTile variant={h.key} className={`aspect-[4/3] ${i % 2 ? "md:order-2" : ""}`} />
+          <div className={`relative aspect-[4/3] overflow-hidden bg-ivory ${i % 2 ? "md:order-2" : ""}`}>
+            <Photo name={hallPhoto[h.key].name} alt={t.names[h.key].name} sizes="(min-width: 768px) 32rem, 100vw" position={hallPhoto[h.key].position} />
+          </div>
           <div className="text-center md:text-left">
             <h3 className="font-display text-3xl font-light italic">{t.names[h.key].name}</h3>
             <p className="mt-3 text-slate">{t.names[h.key].text}</p>
@@ -221,10 +131,10 @@ function home(ctx: Ctx) {
         //                               mobileSrc="/video/acilis-9x16.mp4"
         heightClassName="min-h-[88svh]"
         fallbackClassName="bg-ivory"
-        backdrop={<HallScene />}
+        backdrop={<Photo name="hero-hall" alt="" priority position="50% 40%" />}
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
       >
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-white via-white/45 to-transparent" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-white via-white/70 to-white/0" />
         <Container className="w-full pb-20 text-center">
           <p className="mb-5 text-xs uppercase tracking-[0.4em] text-slate">{c.hero.eyebrow}</p>
           <h1 className="mx-auto max-w-3xl font-display text-5xl font-light italic leading-[1.05] md:text-7xl">{c.hero.title}</h1>

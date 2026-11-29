@@ -1,4 +1,4 @@
-:HL["/demo/mavra-beach-club/_next/static/chunks/1t_wo934kd9dd.css","style"]
+:HL["/demo/mavra-beach-club/_next/static/chunks/1jvxy5q2wg8s7.css","style"]
 :HL["/demo/mavra-beach-club/_next/static/media/9d9d8fde33b299ed-s.p.1bk8_xp319hr4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/mavra-beach-club/_next/static/media/9f5a2b9f13a4ecbb-s.p.35a5cae5tspm2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/mavra-beach-club/_next/static/media/acc52fee236b8039-s.p.0kda-l-rfpyyq.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"page","t":"d","k":"etkinlikler","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"daNg5K4Pv3IfeetNAfN-N","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"qrv9cDnwXAXRm7dim-1-O","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

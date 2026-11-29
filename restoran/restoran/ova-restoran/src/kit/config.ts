@@ -21,6 +21,6 @@ export const siteConfig: SiteConfig = {
   schemaType: "Restaurant",
   analyticsId: undefined,
   isConcept: true,
-  aiVideoNote: true,
+  aiVideoNote: false,
   sector: "restoran",
 };

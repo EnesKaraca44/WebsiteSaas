@@ -4,7 +4,6 @@
 import type { Locale } from "@/kit/locales";
 
 export type L = Record<Locale, string>;
-export type ArtVariant = "fire" | "cocktail" | "dj" | "table" | "sea";
 
 export const events: { date: string; title: L; act: string; time: string }[] = [
   { date: "2027-06-19", title: { tr: "Açılış gecesi", en: "Opening night" }, act: "Mira Okay", time: "20:00" },

@@ -4,27 +4,25 @@
 import type { Locale } from "@/kit/locales";
 
 export type L = Record<Locale, string>;
-export type ArtVariant = "sunbed" | "cocktail" | "cabana" | "dj" | "food" | "sea";
 
 export const spots: {
   key: "sunbed" | "cabana" | "vip";
   guests: string;
   minSpend: number;
-  variant: ArtVariant;
 }[] = [
-  { key: "sunbed", guests: "2", minSpend: 1500, variant: "sunbed" },
-  { key: "cabana", guests: "4–6", minSpend: 6000, variant: "cabana" },
-  { key: "vip", guests: "8–10", minSpend: 12000, variant: "cabana" },
+  { key: "sunbed", guests: "2", minSpend: 1500 },
+  { key: "cabana", guests: "4–6", minSpend: 6000 },
+  { key: "vip", guests: "8–10", minSpend: 12000 },
 ];
 
 // Etkinlik takvimi (2027 yaz sezonu, örnek)
-export const events: { date: string; title: L; act: string; variant: ArtVariant }[] = [
-  { date: "2027-06-12", title: { tr: "Sezon açılışı", en: "Season opening" }, act: "DJ Naz", variant: "dj" },
-  { date: "2027-06-26", title: { tr: "Gün batımı seti", en: "Sunset set" }, act: "Deniz & Kaan", variant: "dj" },
-  { date: "2027-07-10", title: { tr: "Beyaz parti", en: "White party" }, act: "DJ Mert", variant: "dj" },
-  { date: "2027-07-24", title: { tr: "Canlı saksafon gecesi", en: "Live saxophone night" }, act: "Elif Toprak", variant: "dj" },
-  { date: "2027-08-07", title: { tr: "Dolunay buluşması", en: "Full moon gathering" }, act: "DJ Naz", variant: "dj" },
-  { date: "2027-08-28", title: { tr: "Sezon kapanışı", en: "Season closing" }, act: "Konuk DJ", variant: "dj" },
+export const events: { date: string; title: L; act: string }[] = [
+  { date: "2027-06-12", title: { tr: "Sezon açılışı", en: "Season opening" }, act: "DJ Naz" },
+  { date: "2027-06-26", title: { tr: "Gün batımı seti", en: "Sunset set" }, act: "Deniz & Kaan" },
+  { date: "2027-07-10", title: { tr: "Beyaz parti", en: "White party" }, act: "DJ Mert" },
+  { date: "2027-07-24", title: { tr: "Canlı saksafon gecesi", en: "Live saxophone night" }, act: "Elif Toprak" },
+  { date: "2027-08-07", title: { tr: "Dolunay buluşması", en: "Full moon gathering" }, act: "DJ Naz" },
+  { date: "2027-08-28", title: { tr: "Sezon kapanışı", en: "Season closing" }, act: "Konuk DJ" },
 ];
 
 export type MenuItem = { name: L; note?: L; price: number };

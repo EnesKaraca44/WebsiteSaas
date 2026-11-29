@@ -89,6 +89,8 @@ export type Texts = {
   };
   contact: { title: string; lead: string };
   legal: { prices: string; concept: string; render: string };
+  // Fotoğrafların alternatif metinleri (ekran okuyucular için)
+  photos: { dishes: [string, string, string]; plating: string; seafood: string; table: string };
 };
 
 const tr: Texts = {
@@ -166,6 +168,12 @@ const tr: Texts = {
     concept: "Ova bir konsept çalışmadır. İsim, adres ve fiyatlar örnektir.",
     render: "Görseller temsilidir.",
   },
+  photos: {
+    dishes: ["Sade beyaz tabakta yeşillikli kurs", "Derin tabakta sebzeli başlangıç", "Kremalı tatlı kursu"],
+    plating: "Servisten önce tabağa son dokunuş",
+    seafood: "Karidesli kurs, dokulu beyaz tabakta",
+    table: "Servise hazır masa",
+  },
 };
 
 const en: Texts = {
@@ -242,6 +250,12 @@ const en: Texts = {
     prices: "Prices are per person, in Turkish lira, and the same as in the restaurant.",
     concept: "Ova is a concept work. The name, address and prices are examples.",
     render: "Images are representative.",
+  },
+  photos: {
+    dishes: ["A course of greens on a plain white plate", "A vegetable starter in a deep plate", "A creamy dessert course"],
+    plating: "The final touch on a plate before service",
+    seafood: "A prawn course on a textured white plate",
+    table: "A table set for service",
   },
 };
 

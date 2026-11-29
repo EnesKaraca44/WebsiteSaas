@@ -5,9 +5,9 @@ import { LeadForm } from "@/kit/components/LeadForm";
 import { MapBlock } from "@/kit/components/MapBlock";
 import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
-import { ArtTile, LavenderField } from "./Art";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
 import { content, formatTRY, packages, pricePdf, spaces, type Texts } from "./content";
+import { Photo, PhotoTile } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
 
@@ -48,7 +48,7 @@ function SpaceCards({ ctx }: { ctx: Ctx }) {
     <ul className="grid gap-8 md:grid-cols-3">
       {spaces.map((s) => (
         <li key={s.key}>
-          <ArtTile variant={s.variant} label={t.names[s.key].name} badge={c.legal.render} className="aspect-[4/5] rounded-t-[999px] rounded-b-2xl" />
+          <PhotoTile variant={s.variant} label={t.names[s.key].name} badge={c.legal.render} className="aspect-[4/5] rounded-t-[999px] rounded-b-2xl" sizes="(min-width: 768px) 22rem, 100vw" />
           <h3 className="mt-5 font-display text-2xl">{t.names[s.key].name}</h3>
           <p className="mt-2 text-plum/80">{t.names[s.key].text}</p>
           <p className="mt-3 text-sm font-bold uppercase tracking-widest text-lav-dark">
@@ -142,10 +142,10 @@ function home(ctx: Ctx) {
         //                                    mobileSrc="/video/acilis-9x16.mp4"
         heightClassName="min-h-[84svh]"
         fallbackClassName="bg-blush"
-        backdrop={<LavenderField />}
+        backdrop={<Photo name="hero-lights" alt="" priority position="50% 42%" />}
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
       >
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-plum/55 via-transparent to-plum/30" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-plum/85 via-plum/35 to-plum/45" />
         <Container className="w-full pb-20 text-center text-cream">
           <p className="font-script text-4xl md:text-5xl">{c.hero.script}</p>
           <h1 className="mx-auto mt-2 max-w-3xl font-display text-5xl leading-tight md:text-7xl">{c.hero.title}</h1>
@@ -246,7 +246,7 @@ export const site = makeSite(content, home, [
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {c.gallery.items.map((g, i) => (
               <li key={g.caption}>
-                <ArtTile variant={g.variant} label={g.caption} badge={c.legal.render} className={`aspect-[4/5] ${i % 2 ? "rounded-2xl" : "rounded-t-[999px] rounded-b-2xl"}`} />
+                <PhotoTile variant={g.variant} label={g.caption} badge={c.legal.render} className={`aspect-[4/5] ${i % 2 ? "rounded-2xl" : "rounded-t-[999px] rounded-b-2xl"}`} />
                 <p className="mt-2 text-center text-sm text-plum/75">{g.caption}</p>
               </li>
             ))}

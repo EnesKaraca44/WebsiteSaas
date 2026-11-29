@@ -1,4 +1,4 @@
-:HL["/demo/ova-restoran/_next/static/chunks/1x2gr_46ar2-u.css","style"]
+:HL["/demo/ova-restoran/_next/static/chunks/308cslx-3xs88.css","style"]
 :HL["/demo/ova-restoran/_next/static/media/0f4186ccd8c3f8c4-s.p.0n7ulcr4ivksg.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/ova-restoran/_next/static/media/37118adc619b7803-s.p.3kq6k02b2ysv1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/ova-restoran/_next/static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -8,4 +8,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"page","t":"d","k":"rezervasyon","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"S6JOJLy3mZ69uALslz9vB","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"aMcngY2m0eeYd_w3m-D33","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

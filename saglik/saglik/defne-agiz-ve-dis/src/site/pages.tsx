@@ -7,6 +7,7 @@ import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
 import { ToothIcon } from "./Chrome";
 import { content, type Texts } from "./content";
+import { Photo, type PhotoKey } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
 
@@ -23,12 +24,30 @@ function Heading({ title, lead }: { title: string; lead?: string }) {
   );
 }
 
-function PageTop({ title, lead }: { title: string; lead?: string }) {
+// photo verilirse başlığın yanında (telefonda altında) temsilî bir klinik fotoğrafı durur.
+function PageTop({ title, lead, photo, position }: { title: string; lead?: string; photo?: PhotoKey; position?: string }) {
   return (
     <div className="bg-sand">
-      <Container className="py-14 md:py-20">
-        <h1 className="font-display text-4xl font-bold text-clay-dark md:text-6xl">{title}</h1>
-        {lead ? <p className="mt-4 max-w-2xl text-xl">{lead}</p> : null}
+      <Container
+        className={
+          photo ? "grid gap-8 py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-center md:py-16" : "py-14 md:py-20"
+        }
+      >
+        <div>
+          <h1 className="font-display text-4xl font-bold text-clay-dark md:text-6xl">{title}</h1>
+          {lead ? <p className="mt-4 max-w-2xl text-xl">{lead}</p> : null}
+        </div>
+        {photo ? (
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] shadow-sm ring-1 ring-bark/10 md:aspect-[4/3]">
+            <Photo
+              name={photo}
+              alt=""
+              priority
+              sizes="(min-width: 1152px) 33rem, (min-width: 768px) 45vw, 100vw"
+              position={position}
+            />
+          </div>
+        ) : null}
       </Container>
     </div>
   );
@@ -148,26 +167,26 @@ function home(ctx: Ctx) {
           fallbackClassName="bg-sand"
           aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
           backdrop={
-            // Yazı kartı solda duruyor; sahnenin tamamı sağda (x > 780) ve sağa yaslı (xMax),
-            // böylece bilgisayarda kanepe ve bitki kartın arkasına girmez.
-            <svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" className="h-full w-full" role="presentation">
-              <rect width="1200" height="700" fill="#ecdfc6" />
-              <rect y="470" width="1200" height="230" fill="#c9a77c" />
-              {/* Pencere, önünde kanepe, yanında bitki: sıcak bir resepsiyon */}
-              <rect x="885" y="85" width="230" height="230" rx="16" fill="#fff6e0" stroke="#a8553a" strokeWidth="8" />
-              <line x1="1000" y1="85" x2="1000" y2="315" stroke="#a8553a" strokeWidth="6" />
-              <line x1="885" y1="200" x2="1115" y2="200" stroke="#a8553a" strokeWidth="6" />
-              <rect x="870" y="400" width="270" height="70" rx="20" fill="#a8553a" />
-              <rect x="870" y="360" width="270" height="60" rx="26" fill="#bc6a4c" />
-              <rect x="856" y="382" width="38" height="88" rx="18" fill="#a8553a" />
-              <rect x="1116" y="382" width="38" height="88" rx="18" fill="#a8553a" />
-              <path d="M820 470 q-50 -130 10 -230 q60 90 10 230z" fill="#5f6e36" />
-              <path d="M855 470 q10 -150 90 -190 q-10 120 -90 190z" fill="#738444" />
-              <rect x="790" y="470" width="100" height="70" rx="12" fill="#a8553a" />
-            </svg>
+            // Video gelene kadar gün ışığı alan sıcak bir bekleme köşesi (temsilî fotoğraf, kişi yok).
+            // Yazı kartı solda duruyor: bilgisayarda fotoğraf sağdaki ~%72'lik alanı doldurur ve
+            // sol kenarı kum rengine erir; böylece sandalyeler ve bitki kartın arkasına girmez.
+            // Telefonda fotoğraf üstte bir şerit olur, kart altına biner (kart tam opak kalır).
+            <>
+              <div className="absolute inset-x-0 top-0 h-72 sm:inset-0 sm:h-auto lg:left-[28%]">
+                <Photo
+                  name="bekleme-gunes"
+                  alt=""
+                  priority
+                  sizes="(min-width: 1024px) 50rem, 100vw"
+                  className="object-[45%_70%] lg:object-[0%_55%]"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-sand to-transparent sm:hidden" />
+              </div>
+              <div className="absolute inset-y-0 left-[28%] hidden w-48 bg-gradient-to-r from-sand to-transparent lg:block" />
+            </>
           }
         >
-          <div className="w-full p-4 md:p-8">
+          <div className="w-full p-4 pt-56 sm:pt-4 md:p-8">
             {/* Telefonda ve tablette kart sahnenin önüne biniyor: orada tam opak, arkası görünmesin. */}
             <div className="max-w-xl rounded-[2rem] bg-cream p-7 shadow-xl lg:bg-cream/95">
               <p className="text-sm font-bold uppercase tracking-wider text-olive">{c.hero.eyebrow}</p>
@@ -218,7 +237,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.services.title,
     render: ({ c }) => (
       <>
-        <PageTop title={c.services.title} lead={c.services.lead} />
+        <PageTop title={c.services.title} lead={c.services.lead} photo="muayene" position="45% 60%" />
         <Container className="py-14">
           <ServiceGrid t={c.services} />
           <p className="mt-8 max-w-2xl text-sm text-bark/75">{c.legal.disclaimer}</p>
@@ -231,7 +250,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.team.title,
     render: ({ c }) => (
       <>
-        <PageTop title={c.team.title} lead={c.team.lead} />
+        <PageTop title={c.team.title} lead={c.team.lead} photo="bekleme" position="50% 70%" />
         <Container className="py-14">
           <TeamGrid t={c.team} />
         </Container>
@@ -243,7 +262,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.guide.title,
     render: ({ c }) => (
       <>
-        <PageTop title={c.guide.title} lead={c.guide.lead} />
+        <PageTop title={c.guide.title} lead={c.guide.lead} photo="unite" position="45% 50%" />
         <Container className="max-w-3xl py-14">
           <Guide t={c.guide} />
         </Container>
@@ -255,7 +274,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.contact.title,
     render: (ctx) => (
       <>
-        <PageTop title={ctx.c.contact.title} lead={ctx.c.contact.lead} />
+        <PageTop title={ctx.c.contact.title} lead={ctx.c.contact.lead} photo="bekleme-gunes" position="42% 65%" />
         <Container className="grid gap-14 py-14 md:grid-cols-2">
           <ContactForm ctx={ctx} />
           <MapBlock site={siteConfig} labels={ctx.dict.map} />

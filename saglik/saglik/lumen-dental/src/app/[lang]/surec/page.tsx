@@ -16,6 +16,8 @@ export default async function Process({ params }: PageProps<"/[lang]/surec">) {
       <PageTitle
         title={c.sections.processTitle}
         lead={c.sections.processLead}
+        photo="klinik"
+        position="65% 50%"
       />
       <Container className="py-16">
         <ProcessList steps={c.process} />

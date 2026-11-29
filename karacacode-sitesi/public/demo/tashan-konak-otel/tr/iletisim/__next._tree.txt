@@ -1,4 +1,4 @@
-:HL["/demo/tashan-konak-otel/_next/static/chunks/1c_omumrq7t7_.css","style"]
+:HL["/demo/tashan-konak-otel/_next/static/chunks/3ma_bpvlkq-39.css","style"]
 :HL["/demo/tashan-konak-otel/_next/static/media/00ee5b4487506171-s.p.24ir78z669k58.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/tashan-konak-otel/_next/static/media/1da7971befa2e0ab-s.p.0gcpnt4m-5s5j.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/tashan-konak-otel/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -10,4 +10,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"page","t":"d","k":"iletisim","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"Ib_mR7eNOZxZEtUitzKI2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"r92MlKw1vJXgIMiw-Ay-R","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

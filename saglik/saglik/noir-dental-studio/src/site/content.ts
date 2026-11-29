@@ -78,7 +78,7 @@ const tr: Texts = {
       { title: "Muayene odası", text: "Doğal ışığa yakın, ekipmanları gizlenmiş oda." },
       { title: "Dinlenme alanı", text: "İşlem sonrası kısa bir mola için ayrı bir köşe." },
     ],
-    note: "Örnek tasarım. Gerçek stüdyoda mekân fotoğrafları eklenir.",
+    note: "Fotoğraflar temsilîdir. Gerçek stüdyoda kendi mekân fotoğraflarıyla değiştirilir.",
   },
   beforeAfter: {
     title: "Önce / Sonra",
@@ -142,7 +142,7 @@ const en: Texts = {
       { title: "The treatment room", text: "A room close to natural light, with the equipment tucked out of sight." },
       { title: "The rest area", text: "A separate corner for a short break after treatment." },
     ],
-    note: "A sample design. A real studio adds photos of the space.",
+    note: "Photos are representative. A real studio replaces them with photos of its own space.",
   },
   beforeAfter: {
     title: "Before / After",

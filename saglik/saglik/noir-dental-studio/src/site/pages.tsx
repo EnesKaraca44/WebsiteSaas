@@ -7,6 +7,7 @@ import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
 import { BeforeAfter } from "./BeforeAfter";
 import { content, type PackageKey, type Texts } from "./content";
+import { Photo, type PhotoKey } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
 
@@ -14,13 +15,22 @@ function Container({ children, className = "" }: { children: ReactNode; classNam
   return <div className={`mx-auto max-w-6xl px-4 ${className}`}>{children}</div>;
 }
 
-function PageTop({ title, lead }: { title: string; lead?: string }) {
-  return (
-    <Container className="py-20 text-center md:py-28">
+// photo verilirse başlık, koyu örtülü temsilî bir fotoğrafın üstünde durur.
+function PageTop({ title, lead, photo, position }: { title: string; lead?: string; photo?: PhotoKey; position?: string }) {
+  const inner = (
+    <Container className="relative py-20 text-center md:py-28">
       <h1 className="font-display text-5xl italic md:text-8xl">{title}</h1>
       <div aria-hidden="true" className="mx-auto mt-6 h-px w-24 bg-signal" />
-      {lead ? <p className="mx-auto mt-6 max-w-xl text-lg text-steel">{lead}</p> : null}
+      {lead ? <p className={`mx-auto mt-6 max-w-xl text-lg ${photo ? "text-silver/85" : "text-steel"}`}>{lead}</p> : null}
     </Container>
+  );
+  if (!photo) return inner;
+  return (
+    <section className="relative isolate mb-16 overflow-hidden border-b border-line md:mb-20">
+      <Photo name={photo} alt="" priority sizes="100vw" position={position} />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-noir via-noir/75 to-noir/45" />
+      <div className="py-6 md:py-10">{inner}</div>
+    </section>
   );
 }
 
@@ -106,17 +116,45 @@ function PackageCards({ c }: { c: Texts }) {
 }
 
 // Sinematik bölümler: kaydırdıkça her bölüm bir öncekinin üstüne biner.
+// Her bölümde temsilî bir mekân / ekipman fotoğrafı: bilgisayarda sağ yarıda, zemin rengine
+// doğru erir; telefonda arkada, koyu örtüyle. Yazı her zaman düz zeminin üstünde okunur.
+const chapterTones = [
+  { bg: "bg-noir", fade: "from-noir via-noir/80 to-noir/45 md:via-noir/40 md:to-transparent" },
+  { bg: "bg-marble", fade: "from-marble via-marble/80 to-marble/45 md:via-marble/40 md:to-transparent" },
+  { bg: "bg-[#14110f]", fade: "from-[#14110f] via-[#14110f]/80 to-[#14110f]/45 md:via-[#14110f]/40 md:to-transparent" },
+  { bg: "bg-[#1f1b16]", fade: "from-[#1f1b16] via-[#1f1b16]/80 to-[#1f1b16]/45 md:via-[#1f1b16]/40 md:to-transparent" },
+];
+const chapterPhotos: { name: PhotoKey; position: string }[] = [
+  { name: "salon", position: "72% 55%" },
+  { name: "sonda", position: "62% 50%" },
+  { name: "frez", position: "50% 40%" },
+  { name: "kose", position: "68% 50%" },
+];
+
+// Stüdyo sayfası: karşılama salonu, muayene odası, dinlenme alanı (sırayla, temsilî).
+const studioPhotos: { name: PhotoKey; position: string }[] = [
+  { name: "salon", position: "55% 70%" },
+  { name: "muayene", position: "50% 50%" },
+  { name: "kose", position: "60% 60%" },
+];
+
 function Chapters({ c }: { c: Texts }) {
-  const tones = ["bg-noir", "bg-marble", "bg-[#14110f]", "bg-[#1f1b16]"];
   return (
     <div>
-      {c.chapters.map((ch, i) => (
+      {c.chapters.map((ch, i) => {
+        const tone = chapterTones[i % chapterTones.length];
+        const photo = chapterPhotos[i % chapterPhotos.length];
+        return (
         <section
           key={ch.n}
-          className={`sticky top-20 flex min-h-[calc(100svh-5rem)] items-center border-t border-line ${tones[i % tones.length]}`}
+          className={`sticky top-20 flex min-h-[calc(100svh-5rem)] items-center overflow-hidden border-t border-line ${tone.bg}`}
           style={{ zIndex: i + 1 }}
         >
-          <Container className="grid w-full items-center gap-8 md:grid-cols-[auto_1fr]">
+          <div aria-hidden="true" className="absolute inset-0 md:left-[45%]">
+            <Photo name={photo.name} alt="" sizes="(min-width: 768px) 55vw, 100vw" position={photo.position} />
+            <div className={`absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r ${tone.fade}`} />
+          </div>
+          <Container className="relative grid w-full items-center gap-8 md:grid-cols-[auto_1fr]">
             <span aria-hidden="true" className="font-display text-[8rem] italic leading-none text-signal/80 md:text-[14rem]">
               {ch.n}
             </span>
@@ -126,7 +164,8 @@ function Chapters({ c }: { c: Texts }) {
             </div>
           </Container>
         </section>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -141,20 +180,14 @@ function home(ctx: Ctx) {
         heightClassName="min-h-[calc(100svh-5rem)]"
         fallbackClassName="bg-noir"
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
+        // Video gelene kadar zeminde loş bir ünite fotoğrafı (temsilî, kişi yok).
+        // Ortadaki yazı okunur kalsın diye üstüne koyu örtü ve ortada yumuşak bir gölge.
         backdrop={
-          <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="presentation">
-            <defs>
-              <radialGradient id="noir-spot" cx="50%" cy="38%" r="60%">
-                <stop offset="0" stopColor="#3a3126" />
-                <stop offset="1" stopColor="#0a0908" />
-              </radialGradient>
-            </defs>
-            <rect width="1200" height="700" fill="url(#noir-spot)" />
-            {/* Mermer damarları */}
-            <path d="M0 520 C200 440 320 600 560 470 S900 380 1200 480" stroke="#c8a45e" strokeOpacity="0.28" strokeWidth="1.5" fill="none" />
-            <path d="M0 160 C240 220 360 90 640 190 S980 260 1200 150" stroke="#efe8da" strokeOpacity="0.1" strokeWidth="1" fill="none" />
-            <path d="M260 700 C340 520 500 560 620 360 S900 240 1100 0" stroke="#c8a45e" strokeOpacity="0.16" strokeWidth="1" fill="none" />
-          </svg>
+          <>
+            <Photo name="unite" alt="" priority sizes="100vw" position="70% 50%" />
+            <div className="absolute inset-0 bg-gradient-to-t from-noir via-noir/65 to-noir/40" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,rgba(10,9,8,0.7),rgba(10,9,8,0)_65%)]" />
+          </>
         }
       >
         <Container className="w-full pb-24 text-center">
@@ -185,7 +218,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.treatments.title,
     render: ({ c }) => (
       <>
-        <PageTop title={c.treatments.title} lead={c.treatments.lead} />
+        <PageTop title={c.treatments.title} lead={c.treatments.lead} photo="aletler" position="60% 55%" />
         <Container className="pb-24">
           <ul className="grid gap-px bg-line md:grid-cols-2">
             {c.treatments.items.map((t, i) => (
@@ -210,11 +243,17 @@ export const site = makeSite(content, home, [
         <Container className="space-y-px bg-line pb-0">
           {c.studio.rooms.map((r, i) => (
             <section key={r.title} className="grid items-center gap-8 bg-noir py-14 md:grid-cols-2">
-              <div
-                aria-hidden="true"
-                className={`flex aspect-[4/3] items-center justify-center border border-line bg-gradient-to-br from-marble to-noir font-display text-6xl italic text-signal/70 ${i % 2 ? "md:order-2" : ""}`}
-              >
-                {i + 1}
+              <div className={`relative aspect-[4/3] overflow-hidden border border-line bg-marble ${i % 2 ? "md:order-2" : ""}`}>
+                <Photo
+                  name={studioPhotos[i % studioPhotos.length].name}
+                  alt={r.title}
+                  sizes="(min-width: 1152px) 35rem, (min-width: 768px) 50vw, 100vw"
+                  position={studioPhotos[i % studioPhotos.length].position}
+                />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-noir/75 via-transparent to-transparent" />
+                <span aria-hidden="true" className="absolute bottom-3 left-5 font-display text-5xl italic text-signal">
+                  {i + 1}
+                </span>
               </div>
               <div>
                 <h2 className="font-display text-4xl italic">{r.title}</h2>
@@ -259,7 +298,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.contact.title,
     render: (ctx) => (
       <>
-        <PageTop title={ctx.c.contact.title} lead={ctx.c.contact.lead} />
+        <PageTop title={ctx.c.contact.title} lead={ctx.c.contact.lead} photo="kose" position="65% 50%" />
         <Container className="grid gap-14 pb-24 md:grid-cols-2">
           <ContactForm ctx={ctx} />
           <MapBlock site={siteConfig} labels={ctx.dict.map} />

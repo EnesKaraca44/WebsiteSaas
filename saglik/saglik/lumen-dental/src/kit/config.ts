@@ -40,6 +40,6 @@ export const siteConfig: SiteConfig = {
   schemaType: "Dentist",
   analyticsId: undefined,
   isConcept: true,
-  aiVideoNote: true,
+  aiVideoNote: false, // Açılışta yapay zekâ görseli yok: hero gerçek (Unsplash) fotoğraf.
   sector: "dis-klinigi",
 };

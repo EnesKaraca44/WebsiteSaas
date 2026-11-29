@@ -2,9 +2,10 @@
 // Yasal kurallar (plan, bölüm 9): menüde servis, kuver veya masa ücreti ifadesi yok;
 // sitedeki fiyat işletmedekiyle aynı olmalıdır.
 import type { Locale } from "@/kit/locales";
+import type { PhotoKey } from "./Photo";
 
 export type L = Record<Locale, string>;
-export type MenuItem = { name: L; note?: L; price: number; fav?: boolean };
+export type MenuItem = { name: L; note?: L; price: number; fav?: boolean; photo?: PhotoKey };
 export type MenuCategory = { id: string; title: L; items: MenuItem[] };
 
 export const menu: MenuCategory[] = [
@@ -14,9 +15,9 @@ export const menu: MenuCategory[] = [
     items: [
       { name: { tr: "Espresso", en: "Espresso" }, price: 90 },
       { name: { tr: "Americano", en: "Americano" }, price: 110 },
-      { name: { tr: "Flat white", en: "Flat white" }, note: { tr: "Çift shot, ipeksi süt", en: "Double shot, silky milk" }, price: 135, fav: true },
+      { name: { tr: "Flat white", en: "Flat white" }, note: { tr: "Çift shot, ipeksi süt", en: "Double shot, silky milk" }, price: 135, fav: true, photo: "flat-white" },
       { name: { tr: "Latte", en: "Latte" }, price: 140 },
-      { name: { tr: "Filtre kahve", en: "Filter coffee" }, note: { tr: "Günün çekirdeği", en: "Bean of the day" }, price: 120, fav: true },
+      { name: { tr: "Filtre kahve", en: "Filter coffee" }, note: { tr: "Günün çekirdeği", en: "Bean of the day" }, price: 120, fav: true, photo: "filter-coffee" },
       { name: { tr: "Türk kahvesi", en: "Turkish coffee" }, note: { tr: "Közde", en: "On the embers" }, price: 100 },
     ],
   },
@@ -33,7 +34,7 @@ export const menu: MenuCategory[] = [
     id: "atistirmalik",
     title: { tr: "Tatlı ve atıştırmalık", en: "Sweet and savoury" },
     items: [
-      { name: { tr: "Tereyağlı kruvasan", en: "Butter croissant" }, price: 130, fav: true },
+      { name: { tr: "Tereyağlı kruvasan", en: "Butter croissant" }, price: 130, fav: true, photo: "croissant" },
       { name: { tr: "Brownie", en: "Brownie" }, note: { tr: "Bitter çikolata", en: "Dark chocolate" }, price: 140 },
       { name: { tr: "Limonlu cheesecake", en: "Lemon cheesecake" }, price: 175 },
       { name: { tr: "Kaşarlı tost", en: "Cheese toastie" }, price: 190 },
@@ -58,6 +59,8 @@ export type Texts = {
   about: { title: string; lead: string; paragraphs: string[]; points: { title: string; text: string }[] };
   contact: { title: string; lead: string; formTitle: string; submit: string; hoursTitle: string };
   legal: { prices: string; concept: string; render: string };
+  // Fotoğrafların alternatif metinleri (ekran okuyucular için)
+  photos: { interior: string; points: [string, string, string] };
 };
 
 const tr: Texts = {
@@ -111,6 +114,10 @@ const tr: Texts = {
     concept: "Mola Kahve bir konsept çalışmadır. İsim, adres ve fiyatlar örnektir.",
     render: "Görseller temsilidir.",
   },
+  photos: {
+    interior: "Ahşap masalı, çiçekli, sıcak ışıklı kafe salonu",
+    points: ["Kavurma kazanında taze kavrulmuş çekirdekler", "Tahta üstünde tereyağlı kruvasanlar", "Güneş alan sakin bir köşe masa"],
+  },
 };
 
 const en: Texts = {
@@ -163,6 +170,10 @@ const en: Texts = {
     prices: "Prices are in Turkish lira and the same as in the café.",
     concept: "Mola Kahve is a concept work. The name, address and prices are examples.",
     render: "Images are representative.",
+  },
+  photos: {
+    interior: "A warm café room with wooden tables and flowers",
+    points: ["Freshly roasted beans in the roaster", "Butter croissants on a wooden board", "A quiet sunlit corner table"],
   },
 };
 

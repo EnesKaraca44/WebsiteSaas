@@ -40,7 +40,12 @@ export default async function Treatment({
 
   return (
     <>
-      <PageTitle title={treatment.title} lead={treatment.summary} />
+      <PageTitle
+        title={treatment.title}
+        lead={treatment.summary}
+        photo="oda"
+        position="60% 55%"
+      />
       <Container className="grid gap-14 py-16 md:grid-cols-[1.4fr_1fr]">
         <div className="space-y-10">
           <p className="text-lg leading-relaxed text-ink/85">

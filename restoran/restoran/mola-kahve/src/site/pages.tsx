@@ -6,10 +6,13 @@ import { LeadForm } from "@/kit/components/LeadForm";
 import { MapBlock } from "@/kit/components/MapBlock";
 import { siteConfig } from "@/kit/config";
 import { makeSite, type PageCtx } from "@/kit/site";
-import { CupScene } from "./Art";
 import { content, formatTRY, menu, type Texts } from "./content";
+import { Photo, type PhotoKey } from "./Photo";
 
 type Ctx = PageCtx<Texts>;
+
+// Hakkımızda sayfasındaki üç kartın fotoğrafları (alt metinler: c.photos.points, aynı sırayla)
+const pointPhotos: PhotoKey[] = ["roasting", "croissants", "sunlit-corner"];
 
 function Container({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-5xl px-4 ${className}`}>{children}</div>;
@@ -126,14 +129,15 @@ function home(ctx: Ctx) {
         //                                       mobileSrc="/video/acilis-9x16.mp4"
         heightClassName="min-h-[70svh]"
         fallbackClassName="kraft"
-        backdrop={<CupScene />}
+        backdrop={<Photo name="latte" alt="" priority position="72% 45%" />}
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
       >
+        {/* Telefonda alttan, geniş ekranda soldan kraft rengi geçiş: yazı her zaman açık zeminde durur. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#e3cfa9] via-[#e3cfa9]/60 to-transparent"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-[#e3cfa9] from-55% via-[#e3cfa9]/85 via-70% to-transparent md:via-50% md:bg-gradient-to-r md:from-[#e3cfa9] md:from-30% md:via-[#e3cfa9]/80 md:to-transparent"
         />
-        <Container className="w-full pb-16">
+        <Container className="w-full pb-16 pt-56 md:pt-16">
           <p className="mb-2 text-sm font-bold uppercase tracking-widest text-tomato">{c.hero.eyebrow}</p>
           <h1 className="max-w-lg font-display text-7xl font-bold leading-[0.95] md:text-9xl">{c.hero.title}</h1>
           <p className="mt-5 max-w-md text-xl">{c.hero.text}</p>
@@ -149,14 +153,25 @@ function home(ctx: Ctx) {
           {favs.map((f, i) => (
             <li
               key={f.name.tr}
-              className={`kraft rounded-2xl p-6 shadow-[4px_4px_0_#3b2616] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
+              className={`kraft rounded-2xl p-3 pb-6 shadow-[4px_4px_0_#3b2616] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
             >
-              <h3 className="font-display text-4xl font-bold">{f.name[lang]}</h3>
-              <p className="mt-2 font-display text-3xl text-tomato">{formatTRY(f.price, lang)}</p>
+              {f.photo ? (
+                <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-xl bg-roast">
+                  <Photo name={f.photo} alt={f.name[lang]} sizes="(min-width: 640px) 20rem, 100vw" />
+                </div>
+              ) : null}
+              <h3 className="px-3 font-display text-4xl font-bold">{f.name[lang]}</h3>
+              <p className="mt-2 px-3 font-display text-3xl text-tomato">{formatTRY(f.price, lang)}</p>
             </li>
           ))}
         </ul>
       </Container>
+
+      <section className="relative isolate mb-20 flex min-h-[55svh] items-end overflow-hidden bg-bean">
+        <Photo name="cafe-interior" alt={c.photos.interior} position="50% 60%" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bean/60 to-transparent" />
+        <Container className="relative w-full pb-6 text-sm text-paper/90">{c.legal.render}</Container>
+      </section>
 
       <Container className="pb-20">
         <Heading title={c.menuPage.title} lead={c.menuPage.lead} />
@@ -197,10 +212,15 @@ export const site = makeSite(content, home, [
           ))}
         </div>
         <ul className="mt-12 grid gap-5 sm:grid-cols-3">
-          {c.about.points.map((p) => (
-            <li key={p.title} className="kraft rounded-2xl p-6">
-              <h3 className="font-display text-4xl font-bold">{p.title}</h3>
-              <p className="mt-1">{p.text}</p>
+          {c.about.points.map((p, i) => (
+            <li key={p.title} className="kraft overflow-hidden rounded-2xl">
+              <div className="relative aspect-[4/3] bg-roast">
+                <Photo name={pointPhotos[i]} alt={c.photos.points[i]} sizes="(min-width: 640px) 20rem, 100vw" />
+              </div>
+              <div className="p-6">
+                <h3 className="font-display text-4xl font-bold">{p.title}</h3>
+                <p className="mt-1">{p.text}</p>
+              </div>
             </li>
           ))}
         </ul>

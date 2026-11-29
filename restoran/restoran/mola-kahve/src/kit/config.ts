@@ -18,6 +18,6 @@ export const siteConfig: SiteConfig = {
   schemaType: "CafeOrCoffeeShop",
   analyticsId: undefined,
   isConcept: true,
-  aiVideoNote: true,
+  aiVideoNote: false,
   sector: "kafe",
 };
