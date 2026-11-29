@@ -6,36 +6,37 @@ import { siteConfig } from "@/kit/config";
 import type { ChromeProps } from "@/kit/layout";
 import type { Texts } from "./content";
 
-// Sade, ortalı logo; menü iki yanda ince, büyük harfli bağlantılar.
+// Ortalı marka ve dengeli navigasyon; randevu bağlantısı masaüstünde daima görünür.
 export function Header({ lang, dict, c }: ChromeProps<Texts>) {
   const half = Math.ceil(c.nav.items.length / 2);
   const left = c.nav.items.slice(0, half);
   const right = c.nav.items.slice(half);
-  const link = "text-xs uppercase tracking-[0.3em] text-steel hover:text-signal";
+  const link = "text-[10px] uppercase tracking-[0.2em] text-steel transition hover:text-signal";
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-noir/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-line bg-noir/95 backdrop-blur-xl">
       <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto_1fr] items-center px-4">
-        <nav aria-label="Ana menü" className="hidden gap-8 lg:flex">
+        <nav aria-label="Ana menü" className="hidden gap-6 xl:flex">
           {left.map((l) => (
             <Link key={l.slug} href={`/${lang}/${l.slug}`} className={link}>
               {l.label}
             </Link>
           ))}
         </nav>
-        <Link href={`/${lang}`} className="col-start-2 text-center font-display text-3xl italic">
-          Noir
-          <span className="block font-sans text-[9px] not-italic uppercase tracking-[0.5em] text-signal">Dental Studio</span>
+        <Link href={`/${lang}`} className="col-start-2 text-center font-display text-[27px] italic leading-none tracking-wide">
+          Noir<span className="ml-1 text-signal">.</span>
+          <span className="mt-1 block font-sans text-[8px] not-italic uppercase tracking-[0.38em] text-steel">Dental Studio</span>
         </Link>
         <div className="col-start-3 flex items-center justify-end gap-8">
-          <nav aria-label="İkinci menü" className="hidden gap-8 lg:flex">
+          <nav aria-label="İkinci menü" className="hidden gap-6 xl:flex">
             {right.map((l) => (
               <Link key={l.slug} href={`/${lang}/${l.slug}`} className={link}>
                 {l.label}
               </Link>
             ))}
           </nav>
+          <Link href={`/${lang}/iletisim`} className="hidden min-h-10 items-center border border-signal px-4 text-[9px] uppercase tracking-[0.18em] text-signal transition hover:bg-signal hover:text-noir lg:inline-flex">{c.nav.cta}</Link>
           <LanguageSwitcher current={lang} label={dict.common.language} />
-          <MobileMenu className="relative lg:hidden">
+          <MobileMenu className="relative xl:hidden">
             <summary className="cursor-pointer list-none text-xs uppercase tracking-[0.3em] underline underline-offset-4">{c.nav.menu}</summary>
             <nav aria-label="Telefon menüsü" className="absolute right-0 mt-3 w-60 border border-line bg-marble p-2 shadow-2xl">
               {c.nav.items.map((l) => (
@@ -73,7 +74,7 @@ export function Footer({ lang, dict, c }: ChromeProps<Texts>) {
             </li>
           ))}
         </ul>
-        <div className="space-y-1 text-sm text-steel">
+        <div className="space-y-2 text-xs leading-6 text-steel">
           <p>{c.legal.disclaimer}</p>
           {c.legal.authorization ? <p>{c.legal.authorization}</p> : null}
           <p>{c.legal.updated}</p>

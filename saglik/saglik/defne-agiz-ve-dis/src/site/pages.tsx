@@ -118,22 +118,42 @@ const servicePaths: Record<ServiceIcon, ReactNode> = {
   urgent: <path d="M13 2 5 13h6l-1 9 8-11h-6l1-9Z" />,
 };
 
-function ServiceList({ t }: { t: Texts["services"] }) {
+function ServiceList({ t, conceptLabel }: { t: Texts["services"]; conceptLabel: string }) {
+  const photos: Record<ServiceIcon, PhotoKey> = {
+    check: "service-exam",
+    filling: "service-restorative",
+    child: "service-pediatric",
+    sparkle: "service-aesthetic",
+    implant: "service-implant",
+    urgent: "service-urgent",
+  };
+
   return (
-    <ul className="divide-y divide-ink/10 border-y border-ink/10">
+    <ul className="grid gap-5 sm:grid-cols-2">
       {t.items.map((s, i) => (
-        <li key={s.title} className="grid grid-cols-[auto_1fr] items-start gap-5 py-7 md:gap-7">
-          <span
-            aria-hidden="true"
-            className={`flex h-14 w-14 items-center justify-center rounded-2xl ${i % 3 === 0 ? "bg-blush text-clay" : i % 3 === 1 ? "bg-sage text-olive" : "bg-butter/60 text-ink"}`}
-          >
-            <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              {servicePaths[s.icon]}
-            </svg>
-          </span>
-          <div>
-            <h3 className="font-display text-2xl">{s.title}</h3>
-            <p className="mt-1.5 text-lg text-muted">{s.text}</p>
+        <li key={s.title} className="group overflow-hidden rounded-[1.75rem] border border-ink/10 bg-paper shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+          <div className="relative aspect-[16/10] overflow-hidden bg-sage/30">
+            <Photo
+              name={photos[s.icon]}
+              alt=""
+              sizes="(min-width: 1024px) 28rem, (min-width: 640px) 45vw, 100vw"
+              className="transition duration-500 group-hover:scale-105"
+            />
+            <span className="absolute bottom-3 left-3 rounded-full border border-white/60 bg-ink/65 px-3 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-sm">
+              {conceptLabel}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-2xl shadow-sm ${i % 3 === 0 ? "bg-blush text-clay" : i % 3 === 1 ? "bg-sage text-olive" : "bg-butter text-ink"}`}
+            >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                {servicePaths[s.icon]}
+              </svg>
+            </span>
+          </div>
+          <div className="p-5 md:p-6">
+            <h3 className="font-display text-2xl leading-tight">{s.title}</h3>
+            <p className="mt-2 text-base leading-relaxed text-muted">{s.text}</p>
           </div>
         </li>
       ))}
@@ -334,7 +354,7 @@ function Neighborhood({ ctx }: { ctx: Ctx }) {
 }
 
 // İç sayfaların üstü: solda başlık, sağda kemer biçimli temsilî fotoğraf.
-function PageTop({ eyebrow, title, lead, photo, position }: { eyebrow: string; title: string; lead?: string; photo: PhotoKey; position?: string }) {
+function PageTop({ eyebrow, title, lead, photo, position, photoLabel }: { eyebrow: string; title: string; lead?: string; photo: PhotoKey; position?: string; photoLabel?: string }) {
   return (
     <Container className="grid items-center gap-10 pt-10 pb-16 md:pt-14 lg:grid-cols-12 lg:pb-20">
       <div className="lg:col-span-7">
@@ -344,6 +364,11 @@ function PageTop({ eyebrow, title, lead, photo, position }: { eyebrow: string; t
       </div>
       <div className="relative aspect-[5/4] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-blush lg:col-span-5">
         <Photo name={photo} alt="" priority sizes="(min-width: 1024px) 30rem, 100vw" position={position} />
+        {photoLabel ? (
+          <span className="absolute bottom-4 left-4 rounded-full border border-white/60 bg-ink/65 px-3 py-1.5 text-xs font-semibold text-white shadow backdrop-blur-sm">
+            {photoLabel}
+          </span>
+        ) : null}
       </div>
     </Container>
   );
@@ -387,7 +412,10 @@ function home(ctx: Ctx) {
         </div>
         <div className="relative lg:col-span-5">
           <div className="relative ml-auto aspect-[4/5] w-[88%] max-w-[500px] overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] bg-blush">
-            <Photo name="bekleme-gunes" alt="" priority sizes="(min-width: 1024px) 34rem, 88vw" position="62% 60%" />
+            <Photo name="hero" alt="" priority sizes="(min-width: 1024px) 34rem, 88vw" position="67% 55%" />
+            <span className="absolute bottom-5 right-5 rounded-full border border-white/60 bg-ink/60 px-3 py-1.5 text-xs font-semibold text-white shadow backdrop-blur-sm">
+              {lang === "tr" ? "Temsili klinik konsepti" : "Illustrative clinic concept"}
+            </span>
           </div>
           <div className="absolute bottom-6 left-0 aspect-square w-[40%] max-w-[220px] overflow-hidden rounded-full border-[10px] border-paper bg-sage">
             <Photo name="bekleme" alt="" sizes="(min-width: 1024px) 14rem, 40vw" position="40% 60%" />
@@ -419,7 +447,7 @@ function home(ctx: Ctx) {
           </div>
         </div>
         <div className="lg:col-span-7">
-          <ServiceList t={c.services} />
+          <ServiceList t={c.services} conceptLabel={lang === "tr" ? "Temsili konsept görsel" : "Illustrative concept visual"} />
           <p className="mt-6 text-sm text-muted">{c.legal.disclaimer}</p>
         </div>
       </Container>
@@ -439,7 +467,10 @@ function home(ctx: Ctx) {
             </p>
           </div>
           <div className="relative min-h-[300px]">
-            <Photo name="fircalar" alt="" sizes="(min-width: 768px) 40rem, 100vw" position="40% 50%" />
+            <Photo name="service-pediatric" alt="" sizes="(min-width: 768px) 40rem, 100vw" position="50% 50%" />
+            <span className="absolute bottom-4 right-4 rounded-full border border-white/60 bg-ink/60 px-3 py-1.5 text-xs font-semibold text-white shadow backdrop-blur-sm">
+              {lang === "tr" ? "Temsili konsept görsel" : "Illustrative concept visual"}
+            </span>
           </div>
         </div>
       </Container>
@@ -485,10 +516,10 @@ export const site = makeSite(content, home, [
     title: (c) => c.nav.items[0].label,
     render: ({ lang, c }) => (
       <>
-        <PageTop eyebrow={c.services.eyebrow} title={c.services.title} lead={c.services.lead} photo="muayene" position="45% 60%" />
+        <PageTop eyebrow={c.services.eyebrow} title={c.services.title} lead={c.services.lead} photo="hero" position="67% 55%" photoLabel={lang === "tr" ? "Temsili klinik konsepti" : "Illustrative clinic concept"} />
         <Container className="grid gap-12 pb-24 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <ServiceList t={c.services} />
+            <ServiceList t={c.services} conceptLabel={lang === "tr" ? "Temsili konsept görsel" : "Illustrative concept visual"} />
             <p className="mt-6 max-w-2xl text-sm text-muted">{c.legal.disclaimer}</p>
           </div>
           <aside className="space-y-6 lg:col-span-4">
@@ -578,7 +609,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.nav.items[3].label,
     render: (ctx) => (
       <>
-        <PageTop eyebrow={ctx.c.contact.eyebrow} title={ctx.c.nav.items[3].label} lead={ctx.c.contact.lead} photo="bekleme-gunes" position="62% 60%" />
+        <PageTop eyebrow={ctx.c.contact.eyebrow} title={ctx.c.nav.items[3].label} lead={ctx.c.contact.lead} photo="hero" position="67% 55%" photoLabel={ctx.lang === "tr" ? "Temsili klinik konsepti" : "Illustrative clinic concept"} />
         <Container className="pb-24">
           <Appointment ctx={ctx} />
         </Container>

@@ -32,7 +32,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
         // Video gelene kadar zeminde aydınlık klinik fotoğrafı (temsilî, kişi yok).
         backdrop={
-          <Photo name="klinik" alt="" priority sizes="100vw" position="62% 50%" />
+          <Photo name="hero" alt="" priority sizes="100vw" position="62% 50%" />
         }
       >
         {/* Yazı okunur kalsın diye açık renkli örtü: telefonda alttan (yazı altta),
@@ -58,6 +58,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </div>
           </div>
         </Container>
+        <span className="absolute bottom-4 right-4 rounded-full border border-white/60 bg-ink/55 px-3 py-1.5 text-xs text-white shadow backdrop-blur">
+          {lang === "tr" ? "Konsept klinik görseli" : "Concept clinic visual"}
+        </span>
       </HeroVideo>
 
       <Container className="py-20">
@@ -96,17 +99,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             />
             <p className="text-sm text-ink/70">{c.legal.disclaimer}</p>
           </div>
-          <BeforeAfter
-            title={ba.title}
-            before={c.beforeAfter.before}
-            after={c.beforeAfter.after}
-            procedureDate={ba.procedureDate}
-            photoDate={ba.photoDate}
-            procedureLabel={c.beforeAfter.procedureDate}
-            photoLabel={c.beforeAfter.photoDate}
-            placeholder={c.beforeAfter.placeholder}
-            locale={lang}
-          />
+          <div>
+            <BeforeAfter
+              title={ba.title}
+              before={c.beforeAfter.before}
+              after={c.beforeAfter.after}
+              procedureDate={ba.procedureDate}
+              photoDate={ba.photoDate}
+              procedureLabel={c.beforeAfter.procedureDate}
+              photoLabel={c.beforeAfter.photoDate}
+              placeholder={c.beforeAfter.placeholder}
+              locale={lang}
+              beforeImage="compareBefore"
+              afterImage="compareAfter"
+              conceptOnly
+            />
+            <div className="mt-6">
+              <ButtonLink href={`/${lang}/iletisim`}>{c.hero.cta}</ButtonLink>
+            </div>
+          </div>
         </Container>
       </div>
 

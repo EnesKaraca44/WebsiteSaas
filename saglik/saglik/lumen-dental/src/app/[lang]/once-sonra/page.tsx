@@ -21,7 +21,7 @@ export default async function BeforeAfterPage({
         lead={c.sections.beforeAfterLead}
       />
       <Container className="py-16">
-        <div className="grid gap-10 md:grid-cols-2">
+        <div className="mx-auto max-w-4xl">
           {c.beforeAfter.items.map((item) => (
             <BeforeAfter
               key={item.title}
@@ -34,6 +34,9 @@ export default async function BeforeAfterPage({
               photoLabel={c.beforeAfter.photoDate}
               placeholder={c.beforeAfter.placeholder}
               locale={lang}
+              beforeImage="compareBefore"
+              afterImage="compareAfter"
+              conceptOnly
             />
           ))}
         </div>

@@ -1,4 +1,4 @@
-:HL["/demo/defne-agiz-ve-dis/_next/static/chunks/3qvzkzadkpv4q.css","style"]
+:HL["/demo/defne-agiz-ve-dis/_next/static/chunks/21ywnfp7xi-ax.css","style"]
 :HL["/demo/defne-agiz-ve-dis/_next/static/media/07cc5d121db97c53-s.p.3r11t8qn1bk6_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/defne-agiz-ve-dis/_next/static/media/4032351b19cb998e-s.p.19g-lkcx7iw64.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/defne-agiz-ve-dis/_next/static/media/cb4b92673aedbbad-s.p.0-95eo-012xnf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"page","t":"d","k":"ekibimiz","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"jJ5I65-GWMb-5z9BwOeuw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"LrHZdqhEIn0nAK07PENXK","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

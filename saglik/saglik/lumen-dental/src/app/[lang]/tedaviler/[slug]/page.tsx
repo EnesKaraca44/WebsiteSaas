@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isLocale, locales } from "@/kit/locales";
 import { content } from "@/lumen/content";
 import { ButtonLink, Container, PageTitle } from "@/lumen/components/sections";
+import type { PhotoKey } from "@/lumen/components/Photo";
 import { loadPage } from "@/lumen/page-helpers";
 
 export function generateStaticParams() {
@@ -37,14 +38,21 @@ export default async function Treatment({
   const { lang, c } = await loadPage(params);
   const treatment = c.treatments.find((t) => t.slug === slug);
   if (!treatment) notFound();
+  const treatmentPhoto: Record<string, PhotoKey> = {
+    implant: "implant",
+    "gulus-tasarimi": "smile",
+    beyazlatma: "whitening",
+    "seffaf-plak": "aligner",
+    dolgu: "filling",
+  };
 
   return (
     <>
       <PageTitle
         title={treatment.title}
         lead={treatment.summary}
-        photo="oda"
-        position="60% 55%"
+        photo={treatmentPhoto[slug] ?? "klinik"}
+        photoLabel={lang === "tr" ? "Temsili 3D konsept" : "Illustrative 3D concept"}
       />
       <Container className="grid gap-14 py-16 md:grid-cols-[1.4fr_1fr]">
         <div className="space-y-10">

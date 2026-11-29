@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Photo, type PhotoKey } from "./Photo";
 
 type Props = {
   title: string;
@@ -11,6 +12,9 @@ type Props = {
   procedureLabel: string;
   photoLabel: string;
   placeholder?: string;
+  beforeImage: PhotoKey;
+  afterImage: PhotoKey;
+  priority?: boolean;
   locale: string;
 };
 
@@ -24,27 +28,26 @@ function formatDate(iso: string, locale: string) {
 }
 
 // Önce/sonra karşılaştırma. Yasal kural: işlem tarihi ve çekim tarihi doldurulmadan görsel gösterilmez.
-export function BeforeAfter({ title, before, after, procedureDate, photoDate, procedureLabel, photoLabel, placeholder, locale }: Props) {
+export function BeforeAfter({ title, before, after, procedureDate, photoDate, procedureLabel, photoLabel, placeholder, beforeImage, afterImage, priority = false, locale }: Props) {
   const [position, setPosition] = useState(50);
   const id = useId();
-  if (!procedureDate || !photoDate) return null;
+  const hasDates = Boolean(procedureDate && photoDate);
 
   return (
     <figure className="space-y-3">
-      <div className="relative aspect-[4/3] select-none overflow-hidden rounded-xl border border-line">
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#2a2520] to-[#171310]">
-          <span className="font-display text-3xl text-signal">{after}</span>
+      <div className="relative aspect-[4/3] select-none overflow-hidden border border-line sm:aspect-[16/10]">
+        <Photo name={afterImage} alt={`${title} — ${after}`} sizes="(min-width: 1024px) 55vw, 100vw" priority={priority} className="select-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-noir/45 via-transparent to-noir/20" />
+        <span className="absolute right-3 top-3 border border-white/20 bg-noir/65 px-3 py-2 text-[9px] uppercase tracking-[0.18em] text-silver backdrop-blur sm:right-5 sm:top-5 sm:px-4">{after}</span>
+        <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
+          <Photo name={beforeImage} alt={`${title} — ${before}`} sizes="(min-width: 1024px) 55vw, 100vw" className="select-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-noir/45 via-transparent to-noir/20" />
         </div>
-        <div
-          className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1c1815] to-[#0d0b0a]"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-        >
-          <span className="font-display text-3xl text-steel">{before}</span>
+        <span className="pointer-events-none absolute left-3 top-3 z-10 border border-white/20 bg-noir/65 px-3 py-2 text-[9px] uppercase tracking-[0.18em] text-silver backdrop-blur sm:left-5 sm:top-5 sm:px-4">{before}</span>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 z-10 w-px bg-signal shadow-[0_0_18px_rgba(200,164,94,0.65)]" style={{ left: `${position}%` }}>
+          <span className="absolute -left-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full border border-signal bg-noir font-sans text-[10px] text-signal">↔</span>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 bg-signal" style={{ left: `${position}%` }} />
-        <label htmlFor={id} className="sr-only">
-          {title}
-        </label>
+        <label htmlFor={id} className="sr-only">{title}: {before} / {after}</label>
         <input
           id={id}
           type="range"
@@ -56,10 +59,8 @@ export function BeforeAfter({ title, before, after, procedureDate, photoDate, pr
         />
       </div>
       <figcaption className="text-sm text-steel">
-        <p className="font-medium text-silver">{title}</p>
-        <p className="font-mono text-xs">
-          {procedureLabel}: {formatDate(procedureDate, locale)} · {photoLabel}: {formatDate(photoDate, locale)}
-        </p>
+        <p className="font-display text-2xl italic text-silver">{title}</p>
+        {hasDates ? <p className="mt-1 font-mono text-xs">{procedureLabel}: {formatDate(procedureDate, locale)} · {photoLabel}: {formatDate(photoDate, locale)}</p> : null}
         {placeholder ? <p className="mt-1 italic">{placeholder}</p> : null}
       </figcaption>
     </figure>

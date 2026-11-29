@@ -145,7 +145,7 @@ const tr: Texts = {
     updated: "Son güncelleme: 29 Kasım 2026",
     editor: "İçerik editörü iletişim: randevu@defne-dis.example",
     concept: "Defne Ağız ve Diş bir konsept çalışmadır. İsim, adres ve rakamlar örnektir.",
-    photos: "Fotoğraflar temsilidir; mekân ve ekipman görselleridir.",
+    photos: "Mekân fotoğrafları temsilidir; hizmet alanındaki diş modelleri bilgilendirme amaçlı 3D konsept görselleridir.",
   },
 };
 
@@ -263,7 +263,7 @@ const en: Texts = {
     updated: "Last updated: 29 November 2026",
     editor: "Content editor contact: randevu@defne-dis.example",
     concept: "Defne Dental is a concept work. The name, address and figures are examples.",
-    photos: "Photos are representative and show the space and equipment only.",
+    photos: "Clinic interiors are representative; the tooth models in service sections are illustrative 3D concepts.",
   },
 };
 

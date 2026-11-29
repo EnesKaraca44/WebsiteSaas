@@ -45,12 +45,14 @@ export function PageTitle({
   title,
   lead,
   photo,
+  photoLabel,
   position,
   photoClassName,
 }: {
   title: string;
   lead?: string;
   photo?: PhotoKey;
+  photoLabel?: string;
   position?: string;
   photoClassName?: string; // örn. yakınlaştırma: "origin-bottom scale-125"
 }) {
@@ -73,7 +75,7 @@ export function PageTitle({
           ) : null}
         </div>
         {photo ? (
-          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl md:aspect-[4/3]">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-ink/5 shadow-xl md:aspect-[4/3]">
             <Photo
               name={photo}
               alt=""
@@ -82,6 +84,11 @@ export function PageTitle({
               position={position}
               className={photoClassName}
             />
+            {photoLabel ? (
+              <span className="absolute bottom-4 left-4 rounded-full border border-white/50 bg-ink/70 px-3 py-1.5 text-xs font-medium text-white shadow-sm backdrop-blur">
+                {photoLabel}
+              </span>
+            ) : null}
           </div>
         ) : null}
       </Container>
@@ -112,19 +119,40 @@ export function TreatmentCards({
   items: Treatment[];
   more: string;
 }) {
+  const treatmentPhotos: Record<string, PhotoKey> = {
+    implant: "implant",
+    "gulus-tasarimi": "smile",
+    beyazlatma: "whitening",
+    "seffaf-plak": "aligner",
+    dolgu: "filling",
+  };
+
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((t) => (
         <li key={t.slug}>
           <Link
             href={`/${lang}/tedaviler/${t.slug}`}
-            className="group flex h-full flex-col rounded-2xl border border-ink/10 bg-white p-6 transition hover:border-gold hover:shadow-md"
+            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-xl"
           >
-            <h3 className="font-display text-2xl font-semibold">{t.title}</h3>
-            <p className="mt-2 flex-1 text-ink/75">{t.summary}</p>
-            <span className="mt-5 text-sm font-semibold text-oak underline-offset-4 group-hover:underline">
-              {more} →
-            </span>
+            <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+              <Photo
+                name={treatmentPhotos[t.slug] ?? "klinik"}
+                alt=""
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="transition duration-500 group-hover:scale-105"
+              />
+              <span className="absolute bottom-3 left-3 rounded-full bg-white/85 px-3 py-1 text-[11px] font-medium text-ink shadow-sm backdrop-blur">
+                {lang === "tr" ? "3D konsept görsel" : "3D concept visual"}
+              </span>
+            </div>
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="font-display text-2xl font-semibold">{t.title}</h3>
+              <p className="mt-2 flex-1 text-ink/75">{t.summary}</p>
+              <span className="mt-5 text-sm font-semibold text-oak underline-offset-4 group-hover:underline">
+                {more} →
+              </span>
+            </div>
           </Link>
         </li>
       ))}

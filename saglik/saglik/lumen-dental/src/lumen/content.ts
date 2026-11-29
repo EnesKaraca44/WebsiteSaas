@@ -312,7 +312,7 @@ export const content: Record<Locale, Content> = {
         "Örnek profiller. Gerçek klinikte doktor fotoğrafı, diploma ve sicil bilgileri eklenir.",
       beforeAfterTitle: "Önce / Sonra",
       beforeAfterLead:
-        "Her görselin yanında işlem tarihi ve fotoğraf tarihi yazılır. Görseller filtresiz ve rötuşsuzdur.",
+        "Kaydırıcıdaki 3D model sunum konseptidir; gerçek hasta veya tedavi sonucu değildir. Gerçek vaka görselleri, klinik onayı ve tarih bilgileriyle eklenebilir.",
       processTitle: "Süreç ve seyahat",
       processLead:
         "Yurt dışından gelenler için uçmadan önce başlayıp dönüşten sonra da süren bir süreç.",
@@ -351,12 +351,12 @@ export const content: Record<Locale, Content> = {
       procedureDate: "İşlem tarihi",
       photoDate: "Fotoğraf tarihi",
       placeholder:
-        "Örnek yerleşim. Bu bir hasta görseli değildir; gerçek görseller klinikten alınır.",
+        "Temsili 3D eğitim modeli — gerçek hasta veya tedavi sonucu değildir.",
       items: [
         {
-          title: "Gülüş tasarımı (örnek yerleşim)",
-          procedureDate: "2026-03-12",
-          photoDate: "2026-04-30",
+          title: "Diş görünümü için 3D konsept sunumu",
+          procedureDate: "",
+          photoDate: "",
         },
       ],
     },
@@ -457,7 +457,7 @@ export const content: Record<Locale, Content> = {
         "Sample profiles. A real clinic adds doctor photos, diplomas and registration details.",
       beforeAfterTitle: "Before / After",
       beforeAfterLead:
-        "Every image shows the treatment date and the photo date. Images are unfiltered and unretouched.",
+        "The 3D model in this slider is a presentation concept, not a real patient or treatment result. Verified clinic cases can be added with approval and dates.",
       processTitle: "Process & travel",
       processLead:
         "A process that starts before you fly and continues after you return.",
@@ -497,12 +497,12 @@ export const content: Record<Locale, Content> = {
       procedureDate: "Treatment date",
       photoDate: "Photo date",
       placeholder:
-        "Sample layout. This is not a patient image; real images come from the clinic.",
+        "Illustrative 3D teaching model — not a real patient or treatment result.",
       items: [
         {
-          title: "Smile design (sample layout)",
-          procedureDate: "2026-03-12",
-          photoDate: "2026-04-30",
+          title: "3D concept presentation of a smile",
+          procedureDate: "",
+          photoDate: "",
         },
       ],
     },
