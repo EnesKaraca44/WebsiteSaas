@@ -21,11 +21,11 @@ npm run build    # yayın öncesi kontrol
 | Adres | İçerik |
 | --- | --- |
 | `/tr` | Ana sayfa: örnek siteleri döndüren vitrin, "İşletmeniz hangi sektörde?" kartları, 4 adım, örnekler, sitede neler var, sözümüz, SSS, demo formu |
-| `/tr/ornek-siteler` | 18 örnek site (sektör ve görünüme göre süzme, "Telefonda gör", "Bu tasarımı istiyorum") + sorun/çözüm örnekleri |
+| `/tr/ornek-siteler` | 19 örnek site (sektör ve görünüme göre süzme, "Telefonda gör", "Bu tasarımı istiyorum") + sorun/çözüm örnekleri |
 | `/tr/nasil-calisiyoruz` | 4 adım, sizden istediklerimiz, hazır site kurucularla fark, "merak edenler için" teknoloji notu |
 | `/tr/paketler` | Standart / Premium / Aylık bakım ("Kimler için?") + SSS |
 | `/tr/iletisim` | Kısa demo formu (sektör + iletişim bilgileri), WhatsApp, iletişim bilgileri, SSS |
-| `/tr/dis-klinigi` … `/tr/dugun-mekani` | 7 sektör sayfası; restoran, otel ve beach club'da komisyon hesaplayıcı var |
+| `/tr/dis-klinigi` … `/tr/kres-anaokulu` | 8 sektör sayfası; restoran, otel ve beach club'da komisyon hesaplayıcı var |
 
 "Bu tasarımı istiyorum" sektör sayfasındaki forma `?tasarim=<slug>` ile gider; formda sektör
 seçili gelir, seçilen tasarım kayda "beğenilen tasarım" olarak düşer.
@@ -38,20 +38,21 @@ Her sayfanın İngilizcesi `/en/...` altında.
   `whatsappNumbers` içinde birden çok hat varsa her ziyaretçi bunlardan birine rastgele yönlenir;
   aynı ziyaretçi hep aynı hatta düşer (`src/kit/components/WhatsAppSplit.tsx`).
 - **Tüm metinler (TR + EN):** `src/site/content.ts`.
-- **Demo listesi (18 tasarım):** `src/site/works.ts`. Demolar yayına alınınca
+- **Demo listesi (19 tasarım):** `src/site/works.ts`. Demolar yayına alınınca
   `.env` içine `NEXT_PUBLIC_DEMO_BASE=https://{slug}.alanadiniz.com` yazılır, kartlarda "Siteyi aç" bağlantısı çıkar.
 - **Renkler ve yazı tipleri:** `src/app/globals.css` ve `src/site/layout.tsx`.
 - **Demo ekran görüntüleri:** `public/works/<slug>.jpg` (1440×900) ve `<slug>-m.jpg` (390×844).
+  `node scripts/shot-demo.mjs` ile Chrome'dan çekilir (kullanım dosyanın başında; çerez kutusu görünmez).
   Görüntü yoksa kartta demonun renkleriyle şematik önizleme çizilir.
 
 ## Örnek siteleri gezilebilir yapmak (`npm run demos`)
 
-18 örnek site ayrı projelerdir (`../saglik`, `../insaat`, `../restoran` …). Ziyaretçinin onları gerçekten
+19 örnek site ayrı projelerdir (`../saglik`, `../insaat`, `../restoran`, `../kres` …). Ziyaretçinin onları gerçekten
 gezebilmesi için her biri statik olarak derlenip bu sitenin içine konur:
 `/demo/nara-residence/tr`, `/demo/lumen-dental/tr` … Kartlardaki "Siteyi gez" düğmesi buraya, yeni sekmede açılır.
 
 ```bash
-npm run demos                                 # 18 demonun hepsi (her biri ~30 sn)
+npm run demos                                 # 19 demonun hepsi (her biri ~30 sn)
 npm run demos -- nara-residence lumen-dental  # sadece değişenler
 ```
 

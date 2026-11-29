@@ -154,6 +154,20 @@
         "3620"
       ],
       "port": 3620
+    },
+    {
+      "name": "ucurtma-anaokulu",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "kres/kres/ucurtma-anaokulu",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3621"
+      ],
+      "port": 3621
     }
   ]
 }

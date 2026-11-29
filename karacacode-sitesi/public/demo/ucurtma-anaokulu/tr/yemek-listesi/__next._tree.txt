@@ -1,0 +1,11 @@
+:HL["/demo/ucurtma-anaokulu/_next/static/chunks/0l5jznm5s2vk0.css","style"]
+:HL["/demo/ucurtma-anaokulu/_next/static/media/29e2a75af8e45044-s.p.2kjei9psvcorz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ucurtma-anaokulu/_next/static/media/44c9372a001b48d5-s.p.0yczt4r3j28ff.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ucurtma-anaokulu/_next/static/media/61715dc81dd9b4e8-s.p.0ez3bnoxb63ra.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ucurtma-anaokulu/_next/static/media/648e19a466ec92f1-s.p.2demiz2t05dx4.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ucurtma-anaokulu/_next/static/media/b0852124ba524680-s.p.2vmmgrn49vwu2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ucurtma-anaokulu/_next/static/media/bbbeb3eb1c763348-s.p.3pbn4y-3_un3d.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"yemek-listesi","s":[]},"h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"GdGHQZPqexE3xNWPzSSa8","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

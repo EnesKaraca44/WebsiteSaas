@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Uçurtma: sıcak ve neşeli. Krem kâğıt, gece mavisi yazı, uçurtmanın dört rengi. */
+:root {
+  --background: #fff8ee;
+  --foreground: #1f2b45;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: #fff8ee;
+  --color-cream: #fbeedb;
+  --color-ink: #1f2b45;
+  --color-slate: #4d5a75;
+  --color-sky: #2f5fd0;
+  --color-mist: #e6eeff;
+  --color-sun: #ffc93c;
+  --color-coral: #ff7a59;
+  --color-leaf: #3fa66b;
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+  --font-hand: var(--font-brush);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #ffc93c;
+  color: #1f2b45;
+}
+
+/* Defter kâğıdı: hafif kareli zemin */
+.grid-paper {
+  background-color: #fff8ee;
+  background-image:
+    linear-gradient(rgba(61, 111, 224, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(61, 111, 224, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Uçurtma ipi: süzülen kesikli çizgi */
+.kite-float {
+  animation: kite-float 6s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+@keyframes kite-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate(6px, -10px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

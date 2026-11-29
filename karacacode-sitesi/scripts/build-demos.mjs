@@ -1,8 +1,8 @@
-// Örnek siteleri (18 demo) statik olarak derleyip public/demo/<slug>/ altına koyar.
+// Örnek siteleri (19 demo) statik olarak derleyip public/demo/<slug>/ altına koyar.
 // Böylece ziyaretçi ajans sitesinden çıkmadan gerçek demoları gezebilir: /demo/nara-residence
 //
 // Kullanım (karacacode-sitesi klasöründe):
-//   npm run demos                                 → 18 demonun hepsi
+//   npm run demos                                 → 19 demonun hepsi
 //   npm run demos -- nara-residence lumen-dental  → sadece seçilenler
 //
 // Her demo kendi klasöründe DEMO_EXPORT=1 ile derlenir (bkz. demonun next.config.ts dosyası),
@@ -36,6 +36,7 @@ const demos = {
   "selene-beach": "beach/beach/selene-beach",
   "lavanta-bahce": "dugun/dugun/lavanta-bahce",
   "beyaz-kosk": "dugun/dugun/beyaz-kosk",
+  "ucurtma-anaokulu": "kres/kres/ucurtma-anaokulu",
 };
 
 const wanted = process.argv.slice(2);

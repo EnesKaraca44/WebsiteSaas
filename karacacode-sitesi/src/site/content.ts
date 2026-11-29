@@ -14,6 +14,7 @@ export const sectorSlugs: Record<SectorKey, string> = {
   otel: "otel",
   beach: "beach-club",
   dugun: "dugun-mekani",
+  kres: "kres-anaokulu",
 };
 
 // Rezervasyon komisyonu hesaplayıcısı yalnızca bu sektörlerin sayfasında görünür.
@@ -202,7 +203,7 @@ const tr: Texts = {
     titleA: "İşletmenizin web sitesini önce",
     titleAccent: "ücretsiz",
     titleB: "hazırlıyoruz.",
-    text: "Diş kliniği, restoran, otel, konut projesi, beach club ve düğün mekânları için hazır tasarımlarımız var. İşletmenize özel bir örnek site (demo) hazırlayıp gösteriyoruz. Beğenirseniz yayına alıyoruz; beğenmezseniz hiçbir ücret ödemiyorsunuz.",
+    text: "Diş kliniği, restoran, otel, konut projesi, beach club, düğün mekânı, kreş ve anaokulları için hazır tasarımlarımız var. İşletmenize özel bir örnek site (demo) hazırlayıp gösteriyoruz. Beğenirseniz yayına alıyoruz; beğenmezseniz hiçbir ücret ödemiyorsunuz.",
     cta: "Ücretsiz Demo İste",
     secondary: "Örnek Siteleri Gör",
     points: ["Ücret yok, taahhüt yok", "1–2 günde size özel örnek", "Telefonda hızlı açılır"],
@@ -258,7 +259,7 @@ const tr: Texts = {
       { q: "Teknik bilgim yok, sorun olur mu?", a: "Hayır. Alan adı, kurulum ve yayına alma gibi tüm teknik işleri biz yaparız. Sizden yalnızca işletmenizin bilgilerini isteriz." },
       { q: "Siteyi sonradan değiştirebilir miyim?", a: "Aylık bakım paketinde değişiklikleri biz yaparız; bize yazmanız yeterli. Kendisi düzenlemek isteyen işletmeler için ayrıca yönetim paneli kurulabilir." },
       { q: "Fiyatlar ne kadar?", a: "Fiyat; sektörünüze, seçtiğiniz pakete ve istediğiniz ek özelliklere göre değişir. Demoyu gördükten sonra görüşmede birlikte netleştiririz." },
-      { q: "Hangi sektörlerle çalışıyorsunuz?", a: "Diş kliniği, saç ekimi, konut projesi, restoran ve kafe, otel, beach club ve düğün mekânları. Başka bir sektördeyseniz formda \"Diğer\"i seçin, konuşalım." },
+      { q: "Hangi sektörlerle çalışıyorsunuz?", a: "Diş kliniği, saç ekimi, konut projesi, restoran ve kafe, otel, beach club, düğün mekânı, kreş ve anaokulu. Başka bir sektördeyseniz formda \"Diğer\"i seçin, konuşalım." },
     ],
   },
   contactBlock: {
@@ -354,6 +355,15 @@ const tr: Texts = {
       premium: ["\"Tarihim boş mu?\" doluluk takvimi", "360° sanal tur"],
       legal: ["Online ödeme alınıyorsa ETBİS kaydı yapılır"],
     },
+    kres: {
+      title: "Kreş & anaokulu",
+      short: "Sınıflar, günlük program, okul gezisi",
+      headline: "Velileri okul gezisine getiren kreş ve anaokulu sitesi.",
+      pitch: "Sınıflarınız, günlük programınız ve yemek listeniz açıkça görünür. Veli, çocuğunun hangi sınıfa uygun olduğunu sitede görür ve okul gezisi için randevu ister.",
+      standard: ["Yaşa göre sınıf sayfaları ve kontenjan durumu", "Günlük program ve haftalık yemek listesi", "Okul gezisi randevu formu ve WhatsApp butonu", "Kayıt adımları, gerekli belgeler ve sık sorulanlar"],
+      premium: ["Doğum tarihine göre sınıf bulucu", "\"Şu an okulda\" canlı günlük akış", "Veli duyuruları ve etkinlik takvimi"],
+      legal: ["Kurum izin bilgisi (MEB ya da Aile ve Sosyal Hizmetler Bakanlığı) sitede görünür", "Çocuk fotoğrafları yalnızca velinin yazılı izniyle kullanılır (KVKK)", "Formlarda çocuğa ait gereğinden fazla bilgi istenmez"],
+    },
   },
   sectorPage: {
     crumb: "Sektörler",
@@ -392,7 +402,7 @@ const tr: Texts = {
       { title: "Telefona uyumlu", text: "Telefonda, tablette ve bilgisayarda düzgün görünür." },
       { title: "Kişisel verilere saygılı", text: "Çerezler yalnızca ziyaretçi izin verirse çalışır (KVKK)." },
       { title: "Google'a uygun", text: "İşletme adınız, adresiniz ve çalışma saatleriniz Google'da doğru görünür." },
-      { title: "Sektör kurallarına uygun", text: "Sağlık, turizm, gayrimenkul ve yeme-içme kuralları yayından önce kontrol edilir." },
+      { title: "Sektör kurallarına uygun", text: "Sağlık, turizm, gayrimenkul, yeme-içme ve eğitim kuralları yayından önce kontrol edilir." },
     ],
     ctaTitle: "Bir sonraki site sizinki olsun",
     ctaText: "Sektörünüzü ve işletmenizi yazın; size özel örneği ücretsiz hazırlayalım.",
@@ -544,7 +554,7 @@ const en: Texts = {
     titleA: "We build your business website",
     titleAccent: "for free",
     titleB: "first.",
-    text: "We have ready-made designs for dental clinics, restaurants, hotels, housing projects, beach clubs and wedding venues. We prepare a sample site (demo) for your business and show it to you. If you like it, we put it live; if not, you pay nothing.",
+    text: "We have ready-made designs for dental clinics, restaurants, hotels, housing projects, beach clubs, wedding venues and nurseries. We prepare a sample site (demo) for your business and show it to you. If you like it, we put it live; if not, you pay nothing.",
     cta: "Get a Free Demo",
     secondary: "See Sample Sites",
     points: ["No fee, no commitment", "Your own sample in 1–2 days", "Fast on phones"],
@@ -600,7 +610,7 @@ const en: Texts = {
       { q: "I'm not technical. Is that a problem?", a: "Not at all. We do all the technical work: domain, setup and launch. We only ask for your business details." },
       { q: "Can I change the site later?", a: "With the monthly care package we make the changes; just message us. A management panel can be set up for businesses that want to edit themselves." },
       { q: "How much does it cost?", a: "The price depends on your sector, the package and any extra features. We agree on it together after you see the demo." },
-      { q: "Which sectors do you work with?", a: "Dental clinics, hair transplant, housing projects, restaurants and cafés, hotels, beach clubs and wedding venues. In another sector? Choose \"Other\" on the form and let's talk." },
+      { q: "Which sectors do you work with?", a: "Dental clinics, hair transplant, housing projects, restaurants and cafés, hotels, beach clubs, wedding venues, nurseries and preschools. In another sector? Choose \"Other\" on the form and let's talk." },
     ],
   },
   contactBlock: {
@@ -696,6 +706,15 @@ const en: Texts = {
       premium: ["\"Is my date free?\" availability calendar", "360° virtual tour"],
       legal: ["ETBİS registration if online payment is taken"],
     },
+    kres: {
+      title: "Nursery & preschool",
+      short: "Classes, daily routine, school tours",
+      headline: "A nursery and preschool site that brings parents to a school tour.",
+      pitch: "Your classes, daily routine and meal menu are clearly visible. Parents see which class suits their child and request a school tour.",
+      standard: ["Class pages by age with available places", "Daily routine and weekly meal menu", "School tour booking form and WhatsApp button", "Admission steps, required documents and FAQ"],
+      premium: ["Class finder by date of birth", "Live \"at school right now\" daily timeline", "Parent announcements and event calendar"],
+      legal: ["Licence details (Ministry of Education or Ministry of Family and Social Services) shown on the site", "Children's photos only used with parents' written consent", "Forms never ask for more about the child than needed"],
+    },
   },
   sectorPage: {
     crumb: "Sectors",
@@ -734,7 +753,7 @@ const en: Texts = {
       { title: "Works on phones", text: "Looks right on phones, tablets and computers." },
       { title: "Respects privacy", text: "Cookies only run if the visitor agrees." },
       { title: "Google-friendly", text: "Your business name, address and hours show correctly on Google." },
-      { title: "Sector rules followed", text: "Health, tourism, real estate and food rules are checked before launch." },
+      { title: "Sector rules followed", text: "Health, tourism, real estate, food and education rules are checked before launch." },
     ],
     ctaTitle: "Let the next site be yours",
     ctaText: "Tell us your sector and business; we'll build your sample for free.",

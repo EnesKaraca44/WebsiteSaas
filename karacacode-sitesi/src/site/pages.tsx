@@ -30,10 +30,11 @@ const sectorIcons: Record<SectorKey, IconName> = {
   otel: "bed",
   beach: "sun",
   dugun: "heart",
+  kres: "kite",
 };
 
 // Ana sayfa vitrini ve "örneklerden bazıları" için seçilen siteler
-const showcaseSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "mavra-beach-club", "lavanta-bahce", "norvia-hair-clinic"];
+const showcaseSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "mavra-beach-club", "lavanta-bahce", "norvia-hair-clinic", "ucurtma-anaokulu"];
 const homeSampleSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "lavanta-bahce", "mavra-beach-club"];
 
 function sectorNames(c: Texts): Record<SectorKey, string> {
@@ -264,7 +265,7 @@ function ContactSection({ ctx, id, sector, tag, title, lead }: { ctx: Ctx; id: s
 function SectorTiles({ ctx }: { ctx: Ctx }) {
   const { lang, c } = ctx;
   return (
-    <Reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <Reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
       {sectorKeys.map((k) => {
         const count = works.filter((w) => w.sector === k).length;
         return (
@@ -287,7 +288,7 @@ function SectorTiles({ ctx }: { ctx: Ctx }) {
       })}
       <Link
         href={`/${lang}/iletisim`}
-        className="group flex flex-col rounded-lg border border-dashed border-white/15 p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-low"
+        className="group col-span-2 flex flex-col rounded-lg border border-dashed border-white/15 p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-low lg:col-span-1"
       >
         <span className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-lg bg-white/5 text-mute">
           <Icon name="grid" className="h-6 w-6" />

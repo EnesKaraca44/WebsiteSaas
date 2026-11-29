@@ -17,6 +17,7 @@ const sectorIcons: Record<SectorKey | "diger", IconName> = {
   otel: "bed",
   beach: "sun",
   dugun: "heart",
+  kres: "kite",
   diger: "grid",
 };
 
@@ -120,6 +121,8 @@ export function IntakeForm({
                 <label
                   key={s.key}
                   className={`flex cursor-pointer items-center gap-3 rounded border p-3.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky/50 ${
+                    s.key === "diger" && sectors.length % 2 ? "sm:col-span-2" : ""
+                  } ${
                     on ? "border-sky bg-sky/10" : "border-white/[0.1] bg-card/60 hover:border-white/25"
                   }`}
                 >
