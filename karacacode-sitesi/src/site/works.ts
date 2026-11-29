@@ -1,7 +1,7 @@
-// 19 tasarım. Her biri ayrı bir proje klasörüdür (web_altyapı/<slug>).
+// 20 tasarım. Her biri ayrı bir proje klasörüdür (web_altyapı/<slug>).
 // Yayına alınınca demo adresi NEXT_PUBLIC_DEMO_BASE ile kurulur. Örn: https://{slug}.ajansadi.com
 
-export type SectorKey = "dis" | "sac" | "konut" | "restoran" | "otel" | "beach" | "dugun" | "kres";
+export type SectorKey = "dis" | "sac" | "konut" | "restoran" | "otel" | "beach" | "dugun" | "kres" | "surucu";
 export type StyleKey = "dark" | "light" | "warm";
 
 export type Work = {
@@ -34,6 +34,7 @@ export const works: Work[] = [
   { slug: "lavanta-bahce", name: "Lavanta Bahçe", sector: "dugun", style: "warm", main: true, colors: ["#fbf6ee", "#7b6aa6", "#3d3454"], pages: 8 },
   { slug: "beyaz-kosk", name: "Beyaz Köşk", sector: "dugun", style: "light", main: false, colors: ["#ffffff", "#1f3a5f", "#1f3a5f"], pages: 5 },
   { slug: "ucurtma-anaokulu", name: "Uçurtma Kreş & Anaokulu", sector: "kres", style: "warm", main: true, colors: ["#fff8ee", "#2f5fd0", "#1f2b45"], pages: 7 },
+  { slug: "serit-surucu-kursu", name: "Şerit Sürücü Kursu", sector: "surucu", style: "dark", main: true, colors: ["#14161b", "#ffc400", "#f3f1ec"], pages: 1 },
 ];
 
 // Örnek siteler bu sitenin içinde /demo/<slug>/<dil> adresinde durur ("npm run demos" üretir).

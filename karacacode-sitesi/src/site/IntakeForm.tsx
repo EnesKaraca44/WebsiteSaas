@@ -18,6 +18,7 @@ const sectorIcons: Record<SectorKey | "diger", IconName> = {
   beach: "sun",
   dugun: "heart",
   kres: "kite",
+  surucu: "wheel",
   diger: "grid",
 };
 

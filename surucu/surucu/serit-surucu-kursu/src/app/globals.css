@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Şerit: asfalt, yol çizgisi sarısı ve trafik ışığı. Koyu zemin, net beyaz yazı, sarı vurgu. */
+:root {
+  --background: #f3f1ec;
+  --foreground: #14161b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-asphalt: #14161b;
+  --color-tar: #1d2027;
+  --color-road: #2a2e37;
+  --color-concrete: #f3f1ec;
+  --color-chalk: #e6e2d9;
+  --color-ink: #14161b;
+  --color-mute: #5c6270;
+  --color-fog: #a3a9b6;
+  --color-lane: #ffc400;
+  --color-lane-soft: #fff3c4;
+  --color-go: #19b05c;
+  --color-stop: #e5332a;
+  --color-sign: #1f5fbf;
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-condensed);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem;
+}
+
+::selection {
+  background: #ffc400;
+  color: #14161b;
+}
+
+/* Asfalt dokusu: koyu zeminde çok hafif taneler */
+.asphalt {
+  background-color: #14161b;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1.2px),
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1.2px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* Yol çizgisi: bölümler arasında kesik beyaz şerit */
+.lane-line {
+  height: 6px;
+  background-image: linear-gradient(90deg, currentColor 0 56%, transparent 56% 100%);
+  background-size: 64px 6px;
+}
+
+/* Açılıştaki yol: perspektifte uzanan asfalt, kenarlarda sarı çizgi, ortada akan kesik şerit */
+.road-3d {
+  background:
+    linear-gradient(90deg, transparent 0 4%, #ffc400 4% 6%, transparent 6% 94%, #ffc400 94% 96%, transparent 96%),
+    linear-gradient(90deg, transparent 0 2%, #23262e 2% 98%, transparent 98%);
+  transform: perspective(700px) rotateX(52deg);
+  transform-origin: 50% 100%;
+}
+
+.road-3d::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  margin-left: -5px;
+  background-image: linear-gradient(#ffffff 0 50%, transparent 50% 100%);
+  background-size: 10px 90px;
+  animation: lane-flow 0.8s linear infinite;
+}
+
+@keyframes lane-flow {
+  to {
+    background-position: 0 90px;
+  }
+}
+
+/* Kalkış panosu: satırlar sırayla belirir */
+.board-row {
+  animation: board-in 0.5s ease-out both;
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: rotateX(70deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Trafik ışığı: yeşil ışık hafifçe parlar */
+.glow-go {
+  box-shadow: 0 0 0 3px rgba(25, 176, 92, 0.18), 0 0 18px rgba(25, 176, 92, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

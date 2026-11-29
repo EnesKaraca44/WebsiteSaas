@@ -31,10 +31,11 @@ const sectorIcons: Record<SectorKey, IconName> = {
   beach: "sun",
   dugun: "heart",
   kres: "kite",
+  surucu: "wheel",
 };
 
 // Ana sayfa vitrini ve "örneklerden bazıları" için seçilen siteler
-const showcaseSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "mavra-beach-club", "lavanta-bahce", "norvia-hair-clinic", "ucurtma-anaokulu"];
+const showcaseSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "mavra-beach-club", "lavanta-bahce", "norvia-hair-clinic", "ucurtma-anaokulu", "serit-surucu-kursu"];
 const homeSampleSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "lavanta-bahce", "mavra-beach-club"];
 
 function sectorNames(c: Texts): Record<SectorKey, string> {
@@ -262,6 +263,13 @@ function ContactSection({ ctx, id, sector, tag, title, lead }: { ctx: Ctx; id: s
 
 /* ───────────────────────── Ana sayfa ───────────────────────── */
 
+// Sektör sayısına göre "Diğer" kartının kaç sütun kaplayacağı (Tailwind sınıfları açıkça yazılı olmalı)
+const otherSpan = {
+  mobile: sectorKeys.length % 2 ? "col-span-1" : "col-span-2",
+  lg: (["lg:col-span-3", "lg:col-span-2", "lg:col-span-1"] as const)[sectorKeys.length % 3],
+  wide: sectorKeys.length % 3 === 0,
+};
+
 function SectorTiles({ ctx }: { ctx: Ctx }) {
   const { lang, c } = ctx;
   return (
@@ -286,16 +294,20 @@ function SectorTiles({ ctx }: { ctx: Ctx }) {
           </Link>
         );
       })}
+      {/* "Diğer" kartı son satırı tamamlar: telefonda 2, geniş ekranda 3 sütun. Geniş ekranda tek başına
+          kalırsa tam satır olur ve yatay dizilir. */}
       <Link
         href={`/${lang}/iletisim`}
-        className="group col-span-2 flex flex-col rounded-lg border border-dashed border-white/15 p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-low lg:col-span-1"
+        className={`group flex flex-col rounded-lg border border-dashed border-white/15 p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-low ${otherSpan.mobile} ${otherSpan.lg} ${otherSpan.wide ? "lg:flex-row lg:items-center lg:gap-6" : ""}`}
       >
-        <span className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-lg bg-white/5 text-mute">
+        <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-lg bg-white/5 text-mute">
           <Icon name="grid" className="h-6 w-6" />
         </span>
-        <h3 className="mt-4 font-display text-[17px] sm:text-xl font-semibold text-ink">{c.intake.other.title}</h3>
-        <p className="mt-1 text-[13px] text-mute sm:text-[15px]">{c.intake.other.short}</p>
-        <p className="mt-auto flex items-center gap-1.5 pt-4 text-[14px] sm:text-[15px] font-semibold text-sky">
+        <span className="block">
+          <h3 className={`mt-4 font-display text-[17px] sm:text-xl font-semibold text-ink ${otherSpan.wide ? "lg:mt-0" : ""}`}>{c.intake.other.title}</h3>
+          <p className="mt-1 text-[13px] text-mute sm:text-[15px]">{c.intake.other.short}</p>
+        </span>
+        <p className={`mt-auto flex items-center gap-1.5 pt-4 text-[14px] sm:text-[15px] font-semibold text-sky ${otherSpan.wide ? "lg:ml-auto lg:mt-0 lg:pt-0" : ""}`}>
           {c.nav.items[3].label}
           <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
         </p>

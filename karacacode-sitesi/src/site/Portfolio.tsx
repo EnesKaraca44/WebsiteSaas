@@ -51,7 +51,7 @@ export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMob
         <p className="text-sm font-semibold text-sky">{sectorName}</p>
         <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">{w.name}</h3>
         <p className="mt-1 text-sm text-dim">
-          {t.styles[w.style]} · {w.pages} {pagesLabel}
+          {t.styles[w.style]} · {w.pages === 1 ? t.onePage : `${w.pages} ${pagesLabel}`}
         </p>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
           {url ? (

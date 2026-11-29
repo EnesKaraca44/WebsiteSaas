@@ -168,6 +168,20 @@
         "3621"
       ],
       "port": 3621
+    },
+    {
+      "name": "serit-surucu-kursu",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "surucu/surucu/serit-surucu-kursu",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3622"
+      ],
+      "port": 3622
     }
   ]
 }
