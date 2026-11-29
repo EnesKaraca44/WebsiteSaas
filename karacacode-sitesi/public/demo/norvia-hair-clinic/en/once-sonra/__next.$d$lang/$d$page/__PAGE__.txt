@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/demo/norvia-hair-clinic/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/norvia-hair-clinic/_next/static/chunks/0dh6g49_s1xoi.js"
+c:"/demo/norvia-hair-clinic/_next/static/chunks/36h6ihj9t88dd.js"
+d:I[29514,["$b","$c"],"BeforeAfter"]
+e:I[97367,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"grid-bg border-b border-line","children":["$","div",null,{"className":"mx-auto max-w-7xl px-4 py-14 md:py-20","children":[["$","h1",null,{"className":"font-display text-4xl font-bold uppercase tracking-wide md:text-6xl","children":"Before / After"}],["$","p",null,{"className":"mt-4 max-w-2xl text-lg text-steel","children":"Every image shows the treatment date and the photo date. Images are unfiltered and unretouched."}]]}]}],["$","div",null,{"className":"mx-auto max-w-7xl px-4 py-16","children":[["$","div",null,{"className":"grid gap-8 md:grid-cols-2","children":[["$","$Ld","Hairline (sample layout)",{"title":"Hairline (sample layout)","before":"Before","after":"After","procedureDate":"2026-02-10","photoDate":"2026-11-12","procedureLabel":"Treatment date","photoLabel":"Photo date","placeholder":"Sample layout. This is not a patient image; real images come from the clinic.","locale":"en"}]]}],["$","p",null,{"className":"mt-8 max-w-2xl text-sm text-steel","children":"Results vary from person to person. Information on this site does not replace diagnosis or treatment; contact the clinic for an examination."}]]}]],[["$","script","script-0",{"src":"/demo/norvia-hair-clinic/_next/static/chunks/36h6ihj9t88dd.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"once-sonra","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Before / After · Norvia Hair Clinic"}],["$","meta","1",{"name":"description","content":"We assess your hairline, your donor area and what you expect, together. We write down how many grafts you need and what happens when, before anything starts."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/en/once-sonra"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/once-sonra"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/once-sonra"}],["$","link","5",{"rel":"icon","href":"/demo/norvia-hair-clinic/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"DYR_gnP-KS6iGRi23mQx9"}
+10:null
+19:true
+9:300
+9:C
+18:0
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

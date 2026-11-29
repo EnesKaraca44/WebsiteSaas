@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Defne Ağız ve Diş: sıcak ve doğal. Keten, kil kırmızısı, zeytin yeşili; mahalle kliniği samimiyeti. */
+:root {
+  --background: #f8f1e5;
+  --foreground: #3d2c22;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-linen: #f8f1e5;
+  --color-sand: #ecdfc6;
+  --color-bark: #3d2c22;
+  --color-clay: #a8553a;
+  --color-clay-dark: #8a4129;
+  --color-olive: #5f6e36;
+  --color-cream: #fffaf0;
+  --font-sans: var(--font-mulish);
+  --font-display: var(--font-bitter);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

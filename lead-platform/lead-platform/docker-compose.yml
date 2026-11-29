@@ -1,0 +1,72 @@
+# Geliştirme/pilot ortamı. Gerçek anahtarlar .env dosyasından gelir (.env.example'ı kopyalayın).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-leadgen}
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env içinde tanımlı olmalı}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [backend-net]
+
+  backend-api:
+    build: ./backend
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      ConnectionStrings__DefaultConnection: Host=postgres;Database=${POSTGRES_DB:-leadgen};Username=${POSTGRES_USER:-app};Password=${POSTGRES_PASSWORD}
+      Admin__Email: ${ADMIN_EMAIL:-admin@local}
+      Admin__Password: ${ADMIN_PASSWORD:?ADMIN_PASSWORD .env içinde tanımlı olmalı}
+      Jwt__Key: ${JWT_KEY:-}
+      Discovery__Provider: ${DISCOVERY_PROVIDER:-mock}
+      GooglePlaces__ApiKey: ${GOOGLE_PLACES_API_KEY:-}
+      Analyzer__Provider: ${ANALYZER_PROVIDER:-worker}
+      BrowserWorker__BaseUrl: http://browser-worker:8001
+      BrowserWorker__SharedSecret: ${WORKER_SHARED_SECRET:-}
+      Llm__Provider: ${AI_PROVIDER:-mock}
+      Llm__ApiKey: ${LLM_API_KEY:-}
+      Llm__Model: ${LLM_MODEL:-claude-sonnet-5-5}
+      App__OutreachSendingEnabled: ${OUTREACH_SENDING_ENABLED:-false}
+      App__MonthlyDiscoveryRequestLimit: ${MONTHLY_DISCOVERY_REQUEST_LIMIT:-300}
+      App__MaxConcurrentDiscoveryJobs: ${MAX_CONCURRENT_DISCOVERY_JOBS:-2}
+      App__MaxConcurrentBrowserJobs: ${MAX_CONCURRENT_BROWSER_JOBS:-2}
+      Cors__Origins: http://localhost:8080,http://localhost:5173
+      Swagger__Enabled: "true"
+    ports: ["5080:8080"]
+    networks: [backend-net, worker-net]
+
+  browser-worker:
+    build: ./workers/browser-worker
+    environment:
+      WORKER_SHARED_SECRET: ${WORKER_SHARED_SECRET:-}
+      BROWSER_PAGE_TIMEOUT_SECONDS: ${BROWSER_PAGE_TIMEOUT_SECONDS:-20}
+      BROWSER_MAX_PAGES_PER_BUSINESS: ${BROWSER_MAX_PAGES_PER_BUSINESS:-5}
+      MAX_CONCURRENT_BROWSER_JOBS: ${MAX_CONCURRENT_BROWSER_JOBS:-2}
+      # Konteyner içinde Chromium sandbox'ı için gerekli; izolasyon konteyner sınırlarıyla sağlanır.
+      BROWSER_NO_SANDBOX: "true"
+    # Düşük yetkili ve kaynak sınırlı; veritabanı ağına erişimi yok (yalnızca worker-net).
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1536m
+    cpus: 2.0
+    pids_limit: 512
+    networks: [worker-net]
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend-api]
+    ports: ["8080:8080"]
+    networks: [backend-net]
+
+volumes:
+  pgdata:
+
+networks:
+  backend-net:
+  worker-net:

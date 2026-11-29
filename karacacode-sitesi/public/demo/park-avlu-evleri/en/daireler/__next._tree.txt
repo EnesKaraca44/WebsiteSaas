@@ -1,0 +1,9 @@
+:HL["/demo/park-avlu-evleri/_next/static/chunks/3fabt9e2ozalk.css","style"]
+:HL["/demo/park-avlu-evleri/_next/static/media/4032351b19cb998e-s.p.19g-lkcx7iw64.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/park-avlu-evleri/_next/static/media/75cb990346c55dc4-s.p.40bho2kviej2o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/park-avlu-evleri/_next/static/media/cb4b92673aedbbad-s.p.0-95eo-012xnf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/park-avlu-evleri/_next/static/media/ebba1bee165cb80a-s.p.3ex3j6ahhvjry.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"daireler","s":[]},"h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"6DpzZkcN8dfFK_X1iBLAC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

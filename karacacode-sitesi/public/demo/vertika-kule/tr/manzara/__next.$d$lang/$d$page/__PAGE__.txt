@@ -1,0 +1,30 @@
+3:"$Sreact.fragment"
+4:"/demo/vertika-kule/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/vertika-kule/_next/static/chunks/1ewa056ogs3mc.js"
+c:"/demo/vertika-kule/_next/static/chunks/2rmhd1dr88b73.js"
+d:I[5500,["$b","$c"],"Image"]
+e:I[62283,["$b","$c"],"ViewByFloor"]
+f:I[97367,["$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$4"],"$15"]
+17:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","section",null,{"className":"relative isolate flex min-h-[58svh] items-end overflow-hidden bg-deep","children":[["$","$Ld",null,{"src":"/demo/vertika-kule/img/facade.jpg","alt":"","fill":true,"sizes":"100vw","priority":true,"quality":75,"className":"object-cover ","style":{"objectPosition":"50% 40%"}}],["$","div",null,{"aria-hidden":"true","className":"absolute inset-0 bg-gradient-to-t from-night via-night/30 to-night/40"}],["$","div",null,{"className":"mx-auto max-w-[90rem] px-5 lg:px-10 relative w-full pb-12 pt-44","children":[["$","h1",null,{"className":"rise max-w-4xl text-5xl md:text-8xl","children":"Kat kat manzara"}],["$","p",null,{"className":"mt-5 max-w-xl text-lg text-snow/85","children":"Sağdaki kat cetvelinden bir kat seç. Yükseldikçe şehir küçülür, gökyüzü açılır."}]]}]]}],["$","div",null,{"className":"mx-auto max-w-[90rem] px-5 lg:px-10 py-16","children":["$","$Le",null,{"floors":[{"floor":8,"photo":"dusk","position":"50% 60%"},{"floor":20,"photo":"hero","position":"50% 55%"},{"floor":32,"photo":"rooftop-pool2","position":"50% 50%"},{"floor":46,"photo":"view","position":"50% 40%"}],"captions":["Şehrin ritmi hâlâ yakında: sokaklar ve ışıklar.","Komşu kuleler gözünüzün hizasına gelir.","Şehir bir harita gibi açılır, boğaz belirir.","Gökyüzü ve gece ışıkları. Şehrin üstündesiniz."],"floorLabel":"Kat","rulerLabel":"Kat seçici","render":"Görseller temsilidir."}]}]],[["$","script","script-0",{"src":"/demo/vertika-kule/_next/static/chunks/2rmhd1dr88b73.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"manzara","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Manzara · Vertika Kule"}],["$","meta","1",{"name":"description","content":"46 katlı bir kulede, her katın kendine ait bir manzarası. Gece ışıkları, boğaz ve gökyüzü aynı çerçevede."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/tr/manzara"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/manzara"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/manzara"}],["$","link","5",{"rel":"icon","href":"/demo/vertika-kule/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L17","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$9"}},"a":"$@19","u":"$@1a","b":"FbaFzUHtdOdm0rzJTRF4Q"}
+11:null
+1a:true
+9:300
+9:C
+19:0
+7:"$undefined"
+18:"$undefined"
+12:"$undefined"

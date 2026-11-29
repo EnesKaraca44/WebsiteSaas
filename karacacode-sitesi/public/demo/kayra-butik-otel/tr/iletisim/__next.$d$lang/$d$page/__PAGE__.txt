@@ -1,0 +1,26 @@
+3:"$Sreact.fragment"
+4:"/demo/kayra-butik-otel/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:I[97367,["$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$4"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$4"],"$11"]
+13:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"bg-sand","children":["$","div",null,{"className":"mx-auto max-w-7xl px-4 py-16 md:py-20","children":[["$","h1",null,{"className":"font-display text-5xl italic md:text-6xl","children":"İletişim"}],["$","p",null,{"className":"mt-4 max-w-2xl text-lg text-soft","children":"Adres, saatler ve yol tarifi."}]]}]}],["$","div",null,{"className":"mx-auto max-w-7xl px-4 max-w-xl space-y-6 py-16","children":[["$","div",null,{"className":"space-y-4 text-sm","children":[["$","div",null,{"children":[["$","h3",null,{"className":"font-semibold","children":"Adres"}],["$","address",null,{"className":"not-italic","children":["Koy Yolu No: 3, Gümüşlük",", ","Bodrum, Muğla"]}]]}],["$","div",null,{"children":[["$","h3",null,{"className":"font-semibold","children":"Çalışma saatleri"}],["$","ul",null,{"children":[["$","li","Mo-Su",{"children":["Mo-Su",": ","08:00"," – ","22:00"]}]]}]]}],["$","a",null,{"href":"https://www.google.com/maps/dir/?api=1&destination=37.0553%2C27.2325","target":"_blank","rel":"noopener noreferrer","className":"inline-flex h-11 items-center rounded-md border border-black/30 px-4 font-semibold","children":"Yol tarifi al"}]]}],["$","p",null,{"className":"text-sm text-soft","children":"Turizm İşletme Belgesi No: 0000 (örnek)"}]]}]],[["$","script","script-0",{"src":"/demo/kayra-butik-otel/_next/static/chunks/1-nl6ksddm5gg.js","async":true}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"iletisim","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"İletişim · Kayra Butik Otel"}],["$","meta","1",{"name":"description","content":"Begonvillerle çevrili on dört oda, sessiz bir koy ve sabahları denize bakan bir kahvaltı masası."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/tr/iletisim"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/iletisim"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/iletisim"}],["$","link","5",{"rel":"icon","href":"/demo/kayra-butik-otel/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L13","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$9"}},"a":"$@15","u":"$@16","b":"nJPvi8ZDl2EQ1g2eIsrBC"}
+d:null
+16:true
+9:300
+9:C
+15:0
+7:"$undefined"
+14:"$undefined"
+e:"$undefined"

@@ -1,0 +1,26 @@
+# Sırlar
+.env
+*.env.local
+
+# .NET
+backend/**/bin/
+backend/**/obj/
+*.user
+
+# Python
+workers/**/.venv/
+workers/**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Yerel veritabanları
+*.db
+*.db-shm
+*.db-wal
+
+# Yerel deneme veritabani/log
+.local/

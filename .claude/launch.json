@@ -1,0 +1,47 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "karacacode-sitesi",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "karacacode-sitesi", "run", "dev", "--", "-p", "3000"],
+      "port": 3000
+    },
+    {
+      "name": "mola-kahve",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "restoran/restoran/mola-kahve", "run", "dev", "--", "-p", "3611"],
+      "port": 3611
+    },
+    {
+      "name": "lavanta-bahce",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "dugun/dugun/lavanta-bahce", "run", "dev", "--", "-p", "3612"],
+      "port": 3612
+    },
+    {
+      "name": "vertika-kule",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "insaat/insaat/vertika-kule", "run", "dev", "--", "-p", "3613"],
+      "port": 3613
+    },
+    {
+      "name": "ates-steakhouse",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "restoran/restoran/ates-steakhouse", "run", "dev", "--", "-p", "3614"],
+      "port": 3614
+    },
+    {
+      "name": "lumen-dental",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "saglik/saglik/lumen-dental", "run", "dev", "--", "-p", "3615"],
+      "port": 3615
+    },
+    {
+      "name": "defne-agiz-ve-dis",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "saglik/saglik/defne-agiz-ve-dis", "run", "dev", "--", "-p", "3616"],
+      "port": 3616
+    }
+  ]
+}

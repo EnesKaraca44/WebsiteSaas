@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/demo/ates-steakhouse/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/ates-steakhouse/_next/static/chunks/0dh6g49_s1xoi.js"
+c:"/demo/ates-steakhouse/_next/static/chunks/2zi0oner6rt8m.js"
+d:I[98213,["$b","$c"],"LeadForm"]
+e:I[97367,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"border-b border-smoke bg-ash","children":["$","div",null,{"className":"mx-auto max-w-7xl px-4 py-16 md:py-24","children":[["$","h1",null,{"className":"font-display text-6xl uppercase tracking-wide md:text-8xl","children":"Özel davetler"}],["$","span",null,{"aria-hidden":"true","className":"mt-5 block h-0.5 w-20 bg-ember"}],["$","p",null,{"className":"mt-6 max-w-2xl text-lg text-muted","children":"Doğum günü, şirket yemeği ya da tüm salonu kapatma."}]]}]}],["$","div",null,{"className":"mx-auto max-w-7xl px-4 grid gap-16 py-16 md:grid-cols-2","children":[["$","ul",null,{"className":"space-y-8","children":[["$","li","Doğum günü ve kutlama",{"className":"border-l-2 border-ember pl-6","children":[["$","h2",null,{"className":"font-display text-3xl uppercase tracking-wide","children":"Doğum günü ve kutlama"}],["$","p",null,{"className":"mt-2 text-lg text-muted","children":"Masaya özel menü ve düzen."}]]}],["$","li","Şirket yemeği",{"className":"border-l-2 border-ember pl-6","children":[["$","h2",null,{"className":"font-display text-3xl uppercase tracking-wide","children":"Şirket yemeği"}],["$","p",null,{"className":"mt-2 text-lg text-muted","children":"Sessiz salon, kısa konuşmalara uygun düzen."}]]}],["$","li","Salonu kapatma",{"className":"border-l-2 border-ember pl-6","children":[["$","h2",null,{"className":"font-display text-3xl uppercase tracking-wide","children":"Salonu kapatma"}],["$","p",null,{"className":"mt-2 text-lg text-muted","children":"32 kişiye kadar tüm salon sana ait."}]]}]]}],["$","$Ld",null,{"locale":"tr","sector":"restoran","kind":"özel davet","title":"Davet talebi","submitLabel":"Talep gönder","labels":{"title":"Ücretsiz bilgi al","name":"Ad soyad","phone":"Telefon (ülke koduyla)","message":"Mesajın (isteğe bağlı)","consent":"Bilgilerimin sana ulaşmak amacıyla işlenmesini kabul ediyorum.","submit":"Gönder","sending":"Gönderiliyor…","success":"Teşekkürler, en kısa sürede dönüş yapacağız.","error":"Gönderilemedi. Lütfen tekrar dene ya da WhatsApp'tan yaz.","invalid":"Lütfen alanları kontrol et."},"extra":[{"name":"davet türü","label":"Davet türü","type":"select","options":["Doğum günü","Şirket yemeği","Salonu kapatma","Diğer"],"required":true},{"name":"kişi sayısı","label":"Kişi sayısı","type":"number","min":8,"max":32,"required":true},{"name":"kişi başı bütçe","label":"Kişi başı bütçe","type":"select","options":["3.000–4.500 TL","4.500–6.500 TL","6.500 TL ve üzeri"]}],"classes":{"title":"font-display text-4xl uppercase tracking-wide","label":"block text-sm uppercase tracking-widest text-muted","input":"mt-1 w-full border border-smoke bg-ash px-4 py-3 text-base normal-case tracking-normal text-cream","button":"h-12 w-full bg-copper px-6 font-display text-base uppercase tracking-widest text-coal hover:bg-ember disabled:opacity-60","form":"space-y-5","status":"text-sm text-copper"}}]]}]],[["$","script","script-0",{"src":"/demo/ates-steakhouse/_next/static/chunks/2zi0oner6rt8m.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["children",{"s":"ozel-davetler","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Özel davetler · Ateş Steakhouse"}],["$","meta","1",{"name":"description","content":"Kuru olgunlaştırılmış dana, odun közünde. Az masa, sabırlı bir mutfak, yavaş geçen bir akşam."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/tr/ozel-davetler"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/ozel-davetler"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/ozel-davetler"}],["$","link","5",{"rel":"icon","href":"/demo/ates-steakhouse/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"3COs4_ZGAOCH_iK5HD3Xa"}
+10:null
+19:true
+9:300
+9:C
+18:0
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

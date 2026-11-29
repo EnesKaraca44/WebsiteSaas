@@ -1,0 +1,42 @@
+# saasotomasyon — kök ignore (alt projelerin kendi .gitignore dosyaları da geçerli)
+
+# Büyük arşivler (proje klasörlerinin zip yedekleri, şablon zip'leri)
+*.zip
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+bin/
+obj/
+
+# Sırlar: gerçek .env dosyaları asla depoya girmez, örnekleri girer
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Yerel veriler, veritabanları, günlükler, araçlar
+.data/
+.local/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
+*.exe
+
+# Kişisel Claude ayarları ve işletim sistemi dosyaları
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store

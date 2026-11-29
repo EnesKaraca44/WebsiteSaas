@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/demo/lumen-dental/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/lumen-dental/_next/static/chunks/0dh6g49_s1xoi.js"
+c:"/demo/lumen-dental/_next/static/chunks/2zi0oner6rt8m.js"
+d:I[98213,["$b","$c"],"LeadForm"]
+e:I[97367,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"border-b border-ink/10 bg-sand","children":["$","div",null,{"className":"mx-auto max-w-6xl px-4 py-16 md:py-20","children":[["$","h1",null,{"className":"font-display text-5xl font-semibold md:text-6xl","children":"Contact"}],["$","span",null,{"aria-hidden":"true","className":"mt-5 block h-px w-20 bg-gold"}],["$","p",null,{"className":"mt-5 max-w-2xl text-lg text-ink/75","children":"Fill in the form or write on WhatsApp. After your examination we share the plan with you."}]]}]}],["$","div",null,{"className":"mx-auto max-w-6xl px-4 grid gap-14 py-16 md:grid-cols-2","children":[["$","$Ld",null,{"locale":"en","sector":"dis-klinigi","labels":{"title":"Get a free assessment","name":"Full name","phone":"Phone (with country code)","message":"Your message (optional)","consent":"I agree to my details being processed so you can contact me.","submit":"Send","sending":"Sending…","success":"Thank you, we will get back to you shortly.","error":"Could not send. Please try again or write on WhatsApp.","invalid":"Please check the fields."}}],["$","div",null,{"className":"space-y-6","children":[["$","div",null,{"className":"space-y-4 text-sm","children":[["$","div",null,{"children":[["$","h3",null,{"className":"font-semibold","children":"Address"}],["$","address",null,{"className":"not-italic","children":["Örnek Cad. No: 12, Şişli",", ","İstanbul"]}]]}],["$","div",null,{"children":[["$","h3",null,{"className":"font-semibold","children":"Opening hours"}],["$","ul",null,{"children":[["$","li","Mo-Fr",{"children":["Mo-Fr",": ","09:00"," – ","19:00"]}],["$","li","Sa",{"children":["Sa",": ","10:00"," – ","17:00"]}]]}]]}],["$","a",null,{"href":"https://www.google.com/maps/dir/?api=1&destination=41.0602%2C28.9877","target":"_blank","rel":"noopener noreferrer","className":"inline-flex h-11 items-center rounded-md border border-black/30 px-4 font-semibold","children":"Get directions"}]]}],["$","p",null,{"className":"text-sm text-ink/70","children":"Results vary from person to person. Information on this site does not replace diagnosis or treatment; contact the clinic for an examination."}]]}]]}]],[["$","script","script-0",{"src":"/demo/lumen-dental/_next/static/chunks/2zi0oner6rt8m.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["children",{"s":"iletisim","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Contact · Lumen Dental İstanbul"}],["$","meta","1",{"name":"description","content":"We listen first, then examine. We explain what will be done, how, and how long it will take, before anything starts."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/en/iletisim"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/iletisim"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/iletisim"}],["$","link","5",{"rel":"icon","href":"/demo/lumen-dental/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"i-jEZp90RkhbQnidfbsru"}
+10:null
+19:true
+9:300
+9:C
+18:0
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

@@ -1,0 +1,26 @@
+3:"$Sreact.fragment"
+4:"/demo/mola-kahve/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:I[97367,["$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$4"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$4"],"$11"]
+13:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"mx-auto max-w-5xl px-4 py-16","children":[["$","div",null,{"className":"mb-8","children":[["$","h2",null,{"className":"font-display text-5xl font-bold md:text-6xl","children":"About"}],["$","p",null,{"className":"mt-1 text-lg text-roast","children":"A twenty-seat café on the corner of the neighbourhood."}]]}],["$","div",null,{"className":"max-w-2xl space-y-4 text-xl","children":[["$","p","Mola opened to be a place you drop into on the way to work and sit with a book in the afternoon.",{"children":"Mola opened to be a place you drop into on the way to work and sit with a book in the afternoon."}],["$","p","We buy our beans from a small roaster. We make the sweets ourselves every morning.",{"children":"We buy our beans from a small roaster. We make the sweets ourselves every morning."}]]}],["$","ul",null,{"className":"mt-12 grid gap-5 sm:grid-cols-3","children":[["$","li","Fresh roast",{"className":"kraft rounded-2xl p-6","children":[["$","h3",null,{"className":"font-display text-4xl font-bold","children":"Fresh roast"}],["$","p",null,{"className":"mt-1","children":"New beans arrive every week."}]]}],["$","li","Homemade",{"className":"kraft rounded-2xl p-6","children":[["$","h3",null,{"className":"font-display text-4xl font-bold","children":"Homemade"}],["$","p",null,{"className":"mt-1","children":"Croissants, brownies and cheesecake from our own kitchen."}]]}],["$","li","No hurry",{"className":"kraft rounded-2xl p-6","children":[["$","h3",null,{"className":"font-display text-4xl font-bold","children":"No hurry"}],["$","p",null,{"className":"mt-1","children":"A table frees up when you get up, not when your coffee is done."}]]}]]}]]}],[["$","script","script-0",{"src":"/demo/mola-kahve/_next/static/chunks/1-nl6ksddm5gg.js","async":true}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"hakkimizda","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"About · Mola Kahve"}],["$","meta","1",{"name":"description","content":"A small neighbourhood café. Freshly roasted beans, homemade sweets and tables with no hurry."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/en/hakkimizda"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/hakkimizda"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/hakkimizda"}],["$","link","5",{"rel":"icon","href":"/demo/mola-kahve/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L13","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$9"}},"a":"$@15","u":"$@16","b":"2tkAt6VPv0oudA9pI1Pbx"}
+d:null
+16:true
+9:300
+9:C
+15:0
+7:"$undefined"
+14:"$undefined"
+e:"$undefined"

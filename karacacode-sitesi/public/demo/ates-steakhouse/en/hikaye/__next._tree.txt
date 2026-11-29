@@ -1,0 +1,13 @@
+:HL["/demo/ates-steakhouse/_next/static/chunks/0s-tsroon20z2.css","style"]
+:HL["/demo/ates-steakhouse/_next/static/media/31dd1d13888dfd30-s.p.3sup9rdq9grs5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ates-steakhouse/_next/static/media/47bc4ee240b788ba-s.p.3nglv5iys3s0a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ates-steakhouse/_next/static/media/5ae7380d7a1df7f9-s.p.0evsli58wo2lo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ates-steakhouse/_next/static/media/8d472e246568d62d-s.p.22ggkaf3lyu8c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ates-steakhouse/_next/static/media/b5363c3b0545cfa1-s.p.0s4utfvp8prsy.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ates-steakhouse/_next/static/media/bc9aeb10d4e2aad9-s.p.1qsgyx-tuq4mu.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ates-steakhouse/_next/static/media/be73ba277ecdcba3-s.p.00hyb-x0mjr9g.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/ates-steakhouse/_next/static/media/c52d0a8a47055bb1-s.p.2p4adm_386h58.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"hikaye","h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"3COs4_ZGAOCH_iK5HD3Xa","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

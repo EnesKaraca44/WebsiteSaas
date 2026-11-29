@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* KaracaCode — "Obsidian Engineering" tasarım sistemi (sticler/ajans-sitesi1/şablon2).
+   Koyu obsidyen zemin, elektrik mavisi vurgu, nane yeşili durum rengi. */
+:root {
+  --background: #0f131c;
+  --foreground: #dfe2ef;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Zemin katmanları (alttan üste) */
+  --color-code: #05080e; /* kod pencereleri */
+  --color-lowest: #0a0e17;
+  --color-canvas: #0f131c; /* sayfa zemini */
+  --color-low: #181b25;
+  --color-card: #1c1f29; /* kartlar */
+  --color-high: #262a34;
+  --color-highest: #31353f;
+
+  /* Yazı ve çizgiler */
+  --color-ink: #dfe2ef; /* ana yazı */
+  --color-mute: #bdc8d1; /* ikincil yazı */
+  --color-dim: #87929a; /* etiket, açıklama */
+  --color-edge: #3e484f; /* belirgin çizgi */
+
+  /* Vurgular */
+  --color-sky: #38bdf8; /* ana vurgu, butonlar */
+  --color-sky-soft: #8ed5ff;
+  --color-on-sky: #04263a;
+  --color-mint: #4edea3; /* canlı / durum */
+  --color-cobalt: #2563eb;
+  --color-periwinkle: #bccbff;
+  --color-danger: #ffb4ab;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+::selection {
+  background: #38bdf8;
+  color: #04263a;
+}
+
+/* Kıl çizgisi: kart ve bölüm kenarları (%7 beyaz) */
+@utility hairline {
+  border: 1px solid rgb(255 255 255 / 0.07);
+}
+
+/* Küçük etiket: büyük harf, aralıklı. Kod görünümü vermesin diye normal yazı tipiyle. */
+@utility label {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Arka plan ızgarası: mimari çizim hissi */
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+}
+
+/* Üstten gelen mavi aydınlatma */
+.top-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 0%, rgb(56 189 248 / 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 10%, rgb(37 99 235 / 0.14), transparent 70%);
+}
+
+/* Birincil buton parıltısı */
+.glow {
+  box-shadow: 0 0 20px rgb(56 189 248 / 0.25);
+}
+.glow:hover {
+  box-shadow: 0 0 32px rgb(56 189 248 / 0.45);
+}
+
+/* Kart: üzerine gelince üst kenar maviye döner */
+.card-tint {
+  position: relative;
+}
+.card-tint::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(56 189 248 / 0.9), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.card-tint:hover::before {
+  opacity: 1;
+}
+
+/* Canlı nokta: yanıp söner */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Terminal imleci */
+@keyframes caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "▋";
+  margin-left: 2px;
+  color: #38bdf8;
+  animation: caret 1s steps(1) infinite;
+}
+
+/* Kayan teknoloji şeridi */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+
+/* Aralık kaydırıcısı (hesaplayıcı) */
+input[type="range"].range {
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8 var(--fill, 50%), #31353f var(--fill, 50%));
+  outline: none;
+}
+input[type="range"].range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #4edea3;
+  border: 3px solid #0f131c;
+  box-shadow: 0 0 0 1px #4edea3;
+  cursor: pointer;
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #4edea3;
+  border: 3px solid #0f131c;
+  cursor: pointer;
+}
+input[type="range"].range:focus-visible {
+  box-shadow: 0 0 0 3px rgb(56 189 248 / 0.35);
+}
+
+/* Odak halkası: klavye kullanıcıları için */
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

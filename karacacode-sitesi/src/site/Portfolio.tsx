@@ -1,0 +1,173 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import type { Texts } from "./content";
+import { Shot } from "./Shot";
+import { Icon } from "./ui";
+import { demoUrl, works, type SectorKey, type StyleKey, type Work } from "./works";
+
+type CardProps = {
+  w: Work;
+  t: Texts["works"];
+  pagesLabel: string;
+  sectorName: string;
+  sectorHref: string; // sektör sayfası; "Bu tasarımı istiyorum" oradaki forma götürür
+  has: boolean;
+  hasMobile: boolean;
+  hasDemo: boolean; // gezilebilir kopyası var mı (public/demo/<slug>)
+  lang: string;
+  newTab: string;
+};
+
+// Örnek site kartı: büyük ekran görüntüsü, "Siteyi gez", "Bu tasarımı istiyorum", "Telefonda gör".
+export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMobile, hasDemo, lang, newTab }: CardProps) {
+  const [phone, setPhone] = useState(false);
+  const url = hasDemo ? demoUrl(w, lang) : null;
+  return (
+    <li className="card-tint flex flex-col overflow-hidden rounded-lg border border-white/[0.07] bg-low transition-colors hover:border-white/15">
+      <div className="group/shot relative aspect-[16/10] overflow-hidden bg-lowest">
+        {url ? (
+          <a href={url} target="_blank" rel="noopener" className="absolute inset-0 z-10" aria-label={`${w.name} — ${t.live} (${newTab})`}>
+            <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-2 bg-canvas/85 py-2.5 text-sm font-semibold text-ink backdrop-blur transition-transform group-hover/shot:translate-y-0">
+              {t.live}
+              <Icon name="arrow" className="h-4 w-4" />
+            </span>
+          </a>
+        ) : null}
+        {phone && hasMobile ? (
+          <div className="flex h-full items-center justify-center bg-gradient-to-b from-card to-lowest">
+            <div className="relative aspect-[390/844] h-[92%] overflow-hidden rounded-[14px] border-[4px] border-[#05080e] shadow-lg">
+              <Image src={`/works/${w.slug}-m.jpg`} alt={`${w.name} — telefon görünümü`} fill sizes="180px" className="object-cover object-top" />
+            </div>
+          </div>
+        ) : (
+          <Shot work={w} has={has} ratio="h-full" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" />
+        )}
+        {w.main ? <span className="absolute left-3 top-3 rounded bg-canvas/85 px-2 py-1 text-[12px] font-semibold text-sky backdrop-blur">{t.main}</span> : null}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-sm font-semibold text-sky">{sectorName}</p>
+        <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">{w.name}</h3>
+        <p className="mt-1 text-sm text-dim">
+          {t.styles[w.style]} · {w.pages} {pagesLabel}
+        </p>
+        <div className="mt-auto flex flex-wrap gap-2 pt-5">
+          {url ? (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener"
+              title={newTab}
+              className="inline-flex h-10 items-center gap-1.5 rounded bg-sky px-4 text-sm font-semibold text-on-sky transition-colors hover:bg-sky-soft"
+            >
+              {t.live}
+              <Icon name="arrow" className="h-3.5 w-3.5" />
+            </a>
+          ) : null}
+          <Link
+            href={`${sectorHref}?tasarim=${w.slug}#demo-formu`}
+            className="inline-flex h-10 items-center rounded border border-sky/40 bg-sky/10 px-4 text-sm font-semibold text-sky transition-colors hover:bg-sky hover:text-on-sky"
+          >
+            {t.want}
+          </Link>
+          {hasMobile ? (
+            <button
+              type="button"
+              aria-pressed={phone}
+              onClick={() => setPhone((p) => !p)}
+              className="inline-flex h-10 items-center rounded border border-white/15 px-3 text-sm text-mute transition-colors hover:border-white/30 hover:text-ink"
+            >
+              {phone ? t.desktop : t.phone}
+            </button>
+          ) : null}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+type Props = {
+  t: Texts["works"];
+  pagesLabel: string;
+  sectorNames: Record<SectorKey, string>;
+  sectorHrefs: Record<SectorKey, string>;
+  shots: Record<string, boolean>;
+  mobileShots: Record<string, boolean>;
+  liveDemos: Record<string, boolean>;
+  lang: string;
+  newTab: string;
+  filters?: boolean;
+  only?: SectorKey; // sektör sayfasında yalnızca o sektör
+  slugs?: string[]; // ana sayfada seçili birkaç örnek
+};
+
+export function Portfolio({ t, pagesLabel, sectorNames, sectorHrefs, shots, mobileShots, liveDemos, lang, newTab, filters = true, only, slugs }: Props) {
+  const [sector, setSector] = useState<SectorKey | "all">("all");
+  const [style, setStyle] = useState<StyleKey | "all">("all");
+
+  const sectors = Object.keys(sectorNames) as SectorKey[];
+  const styles = Object.keys(t.styles) as StyleKey[];
+
+  const list = slugs
+    ? slugs.map((s) => works.find((w) => w.slug === s)!).filter(Boolean)
+    : works.filter((w) => (only ? w.sector === only : sector === "all" || w.sector === sector) && (style === "all" || w.style === style));
+
+  const pill = (active: boolean) =>
+    `h-10 rounded-full border px-4 text-[15px] transition-colors ${
+      active ? "border-sky bg-sky text-on-sky font-semibold" : "border-white/15 text-mute hover:border-white/30 hover:text-ink"
+    }`;
+
+  return (
+    <div>
+      {filters ? (
+        <div className="mb-8 space-y-4 rounded-lg border border-white/[0.07] bg-lowest p-4 md:p-5">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.sector}>
+            <span className="mr-2 w-20 text-sm font-semibold text-mute">{t.sector}:</span>
+            <button type="button" aria-pressed={sector === "all"} onClick={() => setSector("all")} className={pill(sector === "all")}>
+              {t.all}
+            </button>
+            {sectors.map((s) => (
+              <button key={s} type="button" aria-pressed={sector === s} onClick={() => setSector(s)} className={pill(sector === s)}>
+                {sectorNames[s]}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.style}>
+            <span className="mr-2 w-20 text-sm font-semibold text-mute">{t.style}:</span>
+            <button type="button" aria-pressed={style === "all"} onClick={() => setStyle("all")} className={pill(style === "all")}>
+              {t.all}
+            </button>
+            {styles.map((s) => (
+              <button key={s} type="button" aria-pressed={style === s} onClick={() => setStyle(s)} className={pill(style === s)}>
+                {t.styles[s]}
+              </button>
+            ))}
+          </div>
+          <p aria-live="polite" className="text-sm text-mint">
+            {list.length} {t.count}
+          </p>
+        </div>
+      ) : null}
+
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((w) => (
+          <WorkCard
+            key={w.slug}
+            w={w}
+            t={t}
+            pagesLabel={pagesLabel}
+            sectorName={sectorNames[w.sector]}
+            sectorHref={sectorHrefs[w.sector]}
+            has={shots[w.slug] ?? false}
+            hasMobile={mobileShots[w.slug] ?? false}
+            hasDemo={liveDemos[w.slug] ?? false}
+            lang={lang}
+            newTab={newTab}
+          />
+        ))}
+      </ul>
+    </div>
+  );
+}

@@ -1,0 +1,8 @@
+:HL["/demo/selene-beach/_next/static/chunks/191jfsa6k_m8b.css","style"]
+:HL["/demo/selene-beach/_next/static/media/0ad59077d07cbed7-s.p.07tvg3tgusgux.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/selene-beach/_next/static/media/237858b39a32779d-s.p.2cyn07wtgehh0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/selene-beach/_next/static/media/2b81eeca71e9850c-s.p.3vm0tq4e-zz_5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/selene-beach/_next/static/media/92b6de9cb55945e2-s.p.2eksvhm1z0jwa.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":128}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"1UpoDKrEPM2g5q6BmqMqg","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

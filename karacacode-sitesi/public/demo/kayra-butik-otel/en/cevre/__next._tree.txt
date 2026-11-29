@@ -1,0 +1,11 @@
+:HL["/demo/kayra-butik-otel/_next/static/chunks/1l13dd0bswgyh.css","style"]
+:HL["/demo/kayra-butik-otel/_next/static/media/1854c6960aa5e9fd-s.p.2qdkzeru_ecot.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/kayra-butik-otel/_next/static/media/8bcddb47c8219945-s.p.1spbknb88wd48.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/kayra-butik-otel/_next/static/media/9becf0b31f7a60cb-s.p.3ae_sj8z3fykx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/kayra-butik-otel/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/kayra-butik-otel/_next/static/media/c3d9c74ef0d9c07b-s.p.23aeddxv5enbo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/kayra-butik-otel/_next/static/media/f36d61f2f30b50ce-s.p.22x-ws2e_cdqh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"cevre","s":[]},"h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"nJPvi8ZDl2EQ1g2eIsrBC","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

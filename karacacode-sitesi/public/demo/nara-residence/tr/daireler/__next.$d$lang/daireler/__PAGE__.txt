@@ -1,0 +1,33 @@
+3:"$Sreact.fragment"
+4:"/demo/nara-residence/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/nara-residence/_next/static/chunks/3b6jv_optjj_5.js"
+c:"/demo/nara-residence/_next/static/chunks/1lsch77m2gcv_.js"
+d:"/demo/nara-residence/_next/static/chunks/0d18-83rjbnle.js"
+e:I[5500,["$b","$c","$d"],"Image"]
+f:I[2638,["$b","$c","$d"],"UnitSelector"]
+10:I[36380,["$b","$c","$d"],"FloorPlans"]
+11:I[36931,["$b","$c","$d"],"PaymentCalc"]
+12:I[97367,["$4"],"OutletBoundary"]
+13:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[97367,["$4"],"$16"]
+18:"MetadataBoundary"
+19:I[97367,["$4"],"$18"]
+1a:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","section",null,{"className":"relative isolate flex min-h-[56svh] items-end overflow-hidden bg-olive-dark","children":[["$","$Le",null,{"src":"/demo/nara-residence/img/arch.jpg","alt":"","fill":true,"sizes":"100vw","priority":true,"quality":75,"className":"object-cover ","style":{"objectPosition":"50% 40%"}}],["$","div",null,{"aria-hidden":"true","className":"absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/30"}],["$","div",null,{"className":"mx-auto max-w-[88rem] px-5 lg:px-10 relative w-full pb-12 pt-40 text-white","children":[["$","h1",null,{"className":"rise max-w-3xl text-6xl leading-[0.98] md:text-8xl","children":"Daireler"}],["$","p",null,{"className":"mt-5 max-w-xl text-lg text-white/90","children":"Üç daire tipi. Fiyatlar başlangıç fiyatıdır; kat ve cepheye göre değişir."}]]}]]}],["$","div",null,{"className":"mx-auto max-w-[88rem] px-5 lg:px-10 py-24","children":[["$","div",null,{"className":"max-w-2xl mb-12","children":[["$","h2",null,{"className":"text-5xl leading-[1.02] md:text-6xl","children":"Daireni seç"}],["$","p",null,{"className":"mt-5 text-lg text-ink/75","children":"Blok ve kat üzerinde bir daireye tıkla. Renk, dairenin durumunu gösterir."}]]}],["$","$Lf",null,{"t":{"title":"Daireni seç","lead":"Blok ve kat üzerinde bir daireye tıkla. Renk, dairenin durumunu gösterir.","block":"Blok","floors":["Zemin kat","1. kat","2. kat"],"legend":{"available":"Müsait","reserved":"Opsiyonlu","sold":"Satıldı"},"detailsTitle":"Daire bilgisi","empty":"Ayrıntıları görmek için bir daire seç.","labels":{"unit":"Daire","type":"Tip","floor":"Kat","net":"Net","gross":"Brüt","price":"Fiyat","status":"Durum"},"cta":"Bu daire için randevu al","roof":"Çatı"},"lang":"tr"}]]}],["$","div",null,{"className":"bg-chalk py-24","children":["$","div",null,{"className":"mx-auto max-w-[88rem] px-5 lg:px-10 ","children":[["$","div",null,{"className":"max-w-2xl mb-12","children":[["$","h2",null,{"className":"text-5xl leading-[1.02] md:text-6xl","children":"Kat planı"}],null]}],["$","$L10",null,{"t":{"from":"Başlayan fiyat","net":"Net","gross":"Brüt","balcony":"Balkon","pdf":"Kat planını indir (PDF)","rooms":{"living":"Salon","kitchen":"Mutfak","bath":"Banyo","bed1":"Yatak odası 1","bed2":"Yatak odası 2","bed3":"Yatak odası 3","hall":"Hol"},"other":"Antre, koridor ve diğer","totalNet":"Net alan","totalGross":"Brüt alan","planTitle":"Kat planı"},"lang":"tr"}],["$","p",null,{"className":"mt-10 max-w-2xl text-sm text-ink/65","children":"Fiyatlar TL cinsinden başlangıç fiyatıdır; kat ve cepheye göre değişir. Alanlar brüt ve net olarak birlikte verilmiştir."}]]}]}],["$","div",null,{"className":"mx-auto max-w-[88rem] px-5 lg:px-10 py-24","children":[["$","div",null,{"className":"max-w-2xl mb-12","children":[["$","h2",null,{"className":"text-5xl leading-[1.02] md:text-6xl","children":"Ödeme planı hesapla"}],["$","p",null,{"className":"mt-5 text-lg text-ink/75","children":"Peşinatı ve vadeyi kaydır, aylık taksiti gör."}]]}],["$","$L11",null,{"t":{"title":"Ödeme planı hesapla","lead":"Peşinatı ve vadeyi kaydır, aylık taksiti gör.","type":"Daire tipi","down":"Peşinat","term":"Vade","months":"ay","downAmount":"Peşinat tutarı","financed":"Taksitlendirilen tutar","monthly":"Aylık taksit","price":"Fiyat","note":"Örnek hesaptır, faizsiz taksit varsayılmıştır. Gerçek ödeme planı satış ofisinde belirlenir."},"lang":"tr"}]]}]],[["$","script","script-0",{"src":"/demo/nara-residence/_next/static/chunks/1lsch77m2gcv_.js","async":true}],["$","script","script-1",{"src":"/demo/nara-residence/_next/static/chunks/0d18-83rjbnle.js","async":true}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":"$@15","v":null,"s":"$9"}}]]
+2:[["children",{"s":"daireler","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L17",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Daireler · Nara Residence"}],["$","meta","1",{"name":"description","content":"Zeytin ağaçları arasında, iki blokta toplam 24 daire. Taş, beyaz ve geniş balkonlarla Ege'nin ritmine uyan bir proje."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/tr/daireler"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/daireler"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/daireler"}],["$","link","5",{"rel":"icon","href":"/demo/nara-residence/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L1a","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1b","v":null,"s":"$9"}},"a":"$@1c","u":"$@1d","b":"JcjpRl2JkpXjVl3thobCE"}
+14:null
+1d:true
+9:300
+9:C
+1c:0
+7:"$undefined"
+1b:"$undefined"
+15:"$undefined"

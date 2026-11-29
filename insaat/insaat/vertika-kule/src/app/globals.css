@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Vertika Kule: Emaar ve Omniyat çizgisinde sıcak siyah zemin, kırık beyaz yazı, tek vurgu: pirinç/şampanya.
+   Başlıklar Optima benzeri Belleza (Tenor Sans 'ı' harfini noktalı, 'Ş'yi virgüllü çiziyordu). Rengi gece fotoğrafları taşır. */
+:root {
+  --background: #0e0d0c;
+  --foreground: #efebe4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-night: #0e0d0c;
+  --color-deep: #151412;
+  --color-panel: #1d1b18;
+  --color-line: #33302b;
+  --color-snow: #efebe4;
+  --color-mist: #a49d92;
+  --color-champagne: #b99c6b;
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-belleza);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display), "Optima", serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hareket: yalnızca destekleyen tarayıcılarda çalışır, diğerlerinde içerik olduğu gibi görünür. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  from { transform: translateY(-7%) scale(1.14); }
+  to { transform: translateY(7%) scale(1.14); }
+}
+.rise { animation: rise-in 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.15s; }
+.rise-3 { animation-delay: 0.3s; }
+.rise-4 { animation-delay: 0.45s; }
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 40%;
+  }
+  .parallax > img {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+}
+.zoom { overflow: hidden; }
+.zoom img { transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.zoom:hover img { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .rise, .parallax > img { animation: none !important; }
+  .zoom:hover img { transform: none; }
+}
+
+/* Wow katmanı: açılış slaytı, kelime kelime başlık, kayan bant, perde açılışı. */
+@keyframes kb {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+.kb-zoom { animation: kb 8s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+@keyframes kb-fill {
+  from { height: 0; }
+  to { height: 100%; }
+}
+.kb-progress { animation: kb-fill linear both; }
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.word-in { display: inline-block; animation: word-up 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@keyframes word-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes unveil {
+  from { clip-path: inset(14% 10% 14% 10%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@supports (animation-timeline: view()) {
+  .unveil {
+    animation: unveil linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-zoom, .kb-progress, .word-in, .marquee-track, .unveil { animation: none !important; }
+}

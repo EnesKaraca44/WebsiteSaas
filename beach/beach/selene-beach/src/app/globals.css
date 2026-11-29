@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Selene Beach: koyu ve lüks. Gün batımı turuncusu, kor, mor gece; afiş tadında. */
+:root {
+  --background: #14081f;
+  --foreground: #f6ece1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-dusk: #14081f;
+  --color-plum: #26103a;
+  --color-mauve: #6b3a78;
+  --color-ember: #ff6a3d;
+  --color-sunset: #ffb25a;
+  --color-bone: #f6ece1;
+  --color-haze: #c9b6c9; /* ikincil yazı (koyu zeminde okunur) */
+  --font-sans: var(--font-grotesk);
+  --font-display: var(--font-syne);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

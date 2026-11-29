@@ -1,0 +1,12 @@
+:HL["/demo/tashan-konak-otel/_next/static/chunks/1c_omumrq7t7_.css","style"]
+:HL["/demo/tashan-konak-otel/_next/static/media/00ee5b4487506171-s.p.24ir78z669k58.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/tashan-konak-otel/_next/static/media/1da7971befa2e0ab-s.p.0gcpnt4m-5s5j.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/tashan-konak-otel/_next/static/media/6873f4f49904bdbd-s.p.2adce56gso3ku.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/tashan-konak-otel/_next/static/media/a3e5777798c5e4b9-s.p.411aav-9w-aoh.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/tashan-konak-otel/_next/static/media/adac34f79c5dec90-s.p.17bkc83it2-u9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/tashan-konak-otel/_next/static/media/d3ca09bdef9637ff-s.p.34pxs3l5kt36m.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/tashan-konak-otel/_next/static/media/f8ce1f1dfe1de081-s.p.15241mr5-1s6i.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/tashan-konak-otel/_next/static/media/fc305d0af336f700-s.p.15b7ujq1icu3o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":128}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"Ib_mR7eNOZxZEtUitzKI2","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

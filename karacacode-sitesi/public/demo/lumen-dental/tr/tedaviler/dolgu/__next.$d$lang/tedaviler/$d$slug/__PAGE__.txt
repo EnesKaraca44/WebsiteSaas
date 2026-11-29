@@ -1,0 +1,30 @@
+3:"$Sreact.fragment"
+4:"/demo/lumen-dental/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+d:"/demo/lumen-dental/_next/static/chunks/0dh6g49_s1xoi.js"
+e:I[22016,["$d"],""]
+f:I[97367,["$4"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$4"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$4"],"$15"]
+17:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"border-b border-ink/10 bg-sand","children":["$","div",null,{"className":"mx-auto max-w-6xl px-4 py-16 md:py-20","children":[["$","h1",null,{"className":"font-display text-5xl font-semibold md:text-6xl","children":"Estetik dolgu"}],["$","span",null,{"aria-hidden":"true","className":"mt-5 block h-px w-20 bg-gold"}],["$","p",null,{"className":"mt-5 max-w-2xl text-lg text-ink/75","children":"Çürük ve kırıklar için diş renginde onarım."}]]}]}],["$","div",null,{"className":"mx-auto max-w-6xl px-4 grid gap-14 py-16 md:grid-cols-[1.4fr_1fr]","children":[["$","div",null,{"className":"space-y-10","children":[["$","p",null,{"className":"text-lg leading-relaxed text-ink/85","children":"Çürüyen ya da kırılan dişler diş renginde malzemelerle onarılır. Amaç, dişi korurken doğal görünümü sürdürmektir."}],["$","section",null,{"children":[["$","h2",null,{"className":"font-display text-3xl font-semibold","children":"Süreç"}],["$","ol",null,{"className":"mt-5 space-y-3","children":[["$","li","Muayene ve röntgen",{"className":"flex gap-4","children":[["$","span",null,{"aria-hidden":"true","className":"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-cream","children":1}],["$","span",null,{"className":"pt-1","children":"Muayene ve röntgen"}]]}],["$","li","Çürüğün temizlenmesi",{"className":"flex gap-4","children":[["$","span",null,{"aria-hidden":"true","className":"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-cream","children":2}],["$","span",null,{"className":"pt-1","children":"Çürüğün temizlenmesi"}]]}],["$","li","Dolgunun yapılması",{"className":"flex gap-4","children":[["$","span",null,{"aria-hidden":"true","className":"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-cream","children":3}],["$","span",null,{"className":"pt-1","children":"Dolgunun yapılması"}]]}],["$","li","Renk ve kapanış kontrolü",{"className":"flex gap-4","children":[["$","span",null,{"aria-hidden":"true","className":"flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-sm font-semibold text-cream","children":4}],["$","span",null,{"className":"pt-1","children":"Renk ve kapanış kontrolü"}]]}]]}]]}]]}],["$","aside",null,{"className":"space-y-8 rounded-2xl bg-sand p-7 md:self-start","children":[["$","section",null,{"children":[["$","h2",null,{"className":"font-display text-2xl font-semibold","children":"Kimler için"}],["$","ul",null,{"className":"mt-3 list-disc space-y-2 pl-5 text-ink/80","children":[["$","li","Çürüğü olanlar",{"children":"Çürüğü olanlar"}],["$","li","Dişinde küçük kırık ya da çatlak olanlar",{"children":"Dişinde küçük kırık ya da çatlak olanlar"}]]}]]}],["$","p",null,{"className":"text-sm text-ink/75","children":"Dolgu türü, dişin durumuna göre seçilir."}],["$","p",null,{"className":"text-sm italic text-ink/65","children":"Sonuçlar kişiden kişiye değişir. Bu sitedeki bilgiler tanı veya tedavi yerine geçmez; muayene için klinikle iletişime geç."}],["$","$Le",null,{"href":"/tr/iletisim","className":"inline-flex h-12 items-center rounded-full px-7 text-base font-semibold transition bg-ink text-cream hover:bg-oak","children":"Ücretsiz değerlendirme al"}]]}]]}]],null,["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$9"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"dolgu","s":[]},"h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@b","v":"$8","s":"$9"},"c":"$Qc"}]]
+2:[["children",{"s":"tedaviler","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Estetik dolgu · Lumen Dental İstanbul"}],["$","meta","1",{"name":"description","content":"Çürük ve kırıklar için diş renginde onarım."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/tr/tedaviler/dolgu"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/tedaviler/dolgu"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/tedaviler/dolgu"}],["$","link","5",{"rel":"icon","href":"/demo/lumen-dental/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L17","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$9"}},"a":"$@19","u":"$@1a","b":"i-jEZp90RkhbQnidfbsru"}
+11:null
+1a:true
+9:300
+9:C
+19:0
+b:"$undefined"
+7:"$undefined"
+18:"$undefined"
+12:"$undefined"

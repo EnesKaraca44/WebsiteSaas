@@ -1,0 +1,26 @@
+3:"$Sreact.fragment"
+4:"/demo/defne-agiz-ve-dis/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:I[97367,["$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$4"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$4"],"$11"]
+13:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"bg-sand","children":["$","div",null,{"className":"mx-auto max-w-6xl px-4 py-14 md:py-20","children":[["$","h1",null,{"className":"font-display text-4xl font-bold text-clay-dark md:text-6xl","children":"Ekibimiz"}],["$","p",null,{"className":"mt-4 max-w-2xl text-xl","children":"Birbirini yıllardır tanıyan küçük bir ekip."}]]}]}],["$","div",null,{"className":"mx-auto max-w-6xl px-4 py-14","children":["$","div",null,{"children":[["$","ul",null,{"className":"grid gap-6 md:grid-cols-3","children":[["$","li","Dt. Defne Yaman",{"className":"rounded-3xl bg-cream p-6 text-center shadow-sm ring-1 ring-bark/10","children":[["$","div",null,{"aria-hidden":"true","className":"mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-sand font-display text-3xl font-bold text-clay","children":"DY"}],["$","h3",null,{"className":"mt-4 font-display text-xl font-bold","children":"Dt. Defne Yaman"}],["$","p",null,{"className":"text-sm font-bold uppercase tracking-wider text-olive","children":"Kurucu diş hekimi"}],["$","p",null,{"className":"mt-2 text-bark/80","children":"Genel diş hekimliği ve çocuk hastalarla ilgilenir."}]]}],["$","li","Dt. Cem Tuna",{"className":"rounded-3xl bg-cream p-6 text-center shadow-sm ring-1 ring-bark/10","children":[["$","div",null,{"aria-hidden":"true","className":"mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-sand font-display text-3xl font-bold text-clay","children":"CT"}],["$","h3",null,{"className":"mt-4 font-display text-xl font-bold","children":"Dt. Cem Tuna"}],["$","p",null,{"className":"text-sm font-bold uppercase tracking-wider text-olive","children":"Diş hekimi"}],["$","p",null,{"className":"mt-2 text-bark/80","children":"Dolgu, kanal ve protez tedavilerini yürütür."}]]}],["$","li","Aylin Kara",{"className":"rounded-3xl bg-cream p-6 text-center shadow-sm ring-1 ring-bark/10","children":[["$","div",null,{"aria-hidden":"true","className":"mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-sand font-display text-3xl font-bold text-clay","children":"AK"}],["$","h3",null,{"className":"mt-4 font-display text-xl font-bold","children":"Aylin Kara"}],["$","p",null,{"className":"text-sm font-bold uppercase tracking-wider text-olive","children":"Asistan ve hasta koordinatörü"}],["$","p",null,{"className":"mt-2 text-bark/80","children":"Randevuları ve ilk karşılamayı yönetir."}]]}]]}],["$","p",null,{"className":"mt-4 text-sm italic text-bark/70","children":"Örnek profiller. Gerçek klinikte ekip fotoğrafları, diploma ve sicil bilgileri eklenir."}]]}]}]],[["$","script","script-0",{"src":"/demo/defne-agiz-ve-dis/_next/static/chunks/1-nl6ksddm5gg.js","async":true}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"ekibimiz","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Ekibimiz · Defne Ağız ve Diş"}],["$","meta","1",{"name":"description","content":"Küçük bir klinik, tanıdık yüzler. Çocuğundan büyüğüne her yaş için, acele etmeden ve her adımı anlatarak."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/tr/ekibimiz"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/ekibimiz"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/ekibimiz"}],["$","link","5",{"rel":"icon","href":"/demo/defne-agiz-ve-dis/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L13","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@14","v":null,"s":"$9"}},"a":"$@15","u":"$@16","b":"BQKQQAtwUktNjEd1GfzwA"}
+d:null
+16:true
+9:300
+9:C
+15:0
+7:"$undefined"
+14:"$undefined"
+e:"$undefined"

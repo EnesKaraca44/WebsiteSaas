@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/demo/kayra-butik-otel/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/kayra-butik-otel/_next/static/chunks/0dh6g49_s1xoi.js"
+c:"/demo/kayra-butik-otel/_next/static/chunks/1-nl6ksddm5gg.js"
+d:I[98213,["$b","$c"],"LeadForm"]
+e:I[97367,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","div",null,{"className":"bg-sand","children":["$","div",null,{"className":"mx-auto max-w-7xl px-4 py-16 md:py-20","children":[["$","h1",null,{"className":"font-display text-5xl italic md:text-6xl","children":"Book"}],["$","p",null,{"className":"mt-4 max-w-2xl text-lg text-soft","children":"Tell us your dates and we will confirm availability by WhatsApp or email."}]]}]}],["$","div",null,{"className":"mx-auto max-w-7xl px-4 space-y-12 py-16","children":[["$","div",null,{"className":"rounded-3xl bg-sea-dark p-8 text-stone md:p-10","children":[["$","h2",null,{"className":"font-display text-3xl italic","children":"Book direct and enjoy"}],["$","ul",null,{"className":"mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4","children":[["$","li","Best price guarantee",{"className":"flex gap-3","children":[["$","span",null,{"aria-hidden":"true","children":"✓"}],"Best price guarantee"]}],["$","li","Free breakfast",{"className":"flex gap-3","children":[["$","span",null,{"aria-hidden":"true","children":"✓"}],"Free breakfast"]}],["$","li","Late check-out (subject to availability)",{"className":"flex gap-3","children":[["$","span",null,{"aria-hidden":"true","children":"✓"}],"Late check-out (subject to availability)"]}],["$","li","A welcome treat",{"className":"flex gap-3","children":[["$","span",null,{"aria-hidden":"true","children":"✓"}],"A welcome treat"]}]]}]]}],["$","div",null,{"className":"max-w-xl","children":["$","div",null,{"children":[["$","$Ld",null,{"locale":"en","sector":"otel","kind":"müsaitlik","title":"Availability request","submitLabel":"Send request","labels":{"title":"Get free information","name":"Full name","phone":"Phone (with country code)","message":"Your message (optional)","consent":"I agree to my details being processed so you can contact me.","submit":"Send","sending":"Sending…","success":"Thank you, we will get back to you shortly.","error":"Could not send. Please try again or write on WhatsApp.","invalid":"Please check the fields."},"extra":[{"name":"giriş","label":"Check-in date","type":"date","required":true},{"name":"çıkış","label":"Check-out date","type":"date","required":true},{"name":"kişi sayısı","label":"Guests","type":"number","min":1,"max":6,"required":true},{"name":"oda tipi","label":"Room type","type":"select","options":["Garden room","Sea-view room","Bougainvillea suite","Family suite","Terrace suite"]}],"classes":{"title":"font-display text-3xl italic","label":"block text-sm text-soft","input":"mt-1 w-full rounded-xl border border-ink/25 bg-white px-4 py-3 text-base","button":"h-12 w-full rounded-full bg-bougain px-6 font-medium text-stone hover:bg-bougain-dark disabled:opacity-60","form":"space-y-5"}}],["$","p",null,{"className":"mt-4 text-sm text-soft","children":"This is an availability request. The booking is confirmed when the hotel approves it."}]]}]}]]}]],[["$","script","script-0",{"src":"/demo/kayra-butik-otel/_next/static/chunks/1-nl6ksddm5gg.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"rezervasyon","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Book · Kayra Butik Otel"}],["$","meta","1",{"name":"description","content":"Fourteen rooms wrapped in bougainvillea, a quiet bay and a breakfast table that looks out to sea."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/en/rezervasyon"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/rezervasyon"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/rezervasyon"}],["$","link","5",{"rel":"icon","href":"/demo/kayra-butik-otel/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"nJPvi8ZDl2EQ1g2eIsrBC"}
+10:null
+19:true
+9:300
+9:C
+18:0
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

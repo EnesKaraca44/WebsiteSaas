@@ -1,0 +1,10 @@
+:HL["/demo/noir-dental-studio/_next/static/chunks/0w7n-s_r7m_ef.css","style"]
+:HL["/demo/noir-dental-studio/_next/static/media/7665c2bcc9077b83-s.p.40dltcfnogx35.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/noir-dental-studio/_next/static/media/a79089bce1b24273-s.p.44dak0sams9f0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/noir-dental-studio/_next/static/media/b8dfa3d21eb22018-s.p.3lxpqujs87tck.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/noir-dental-studio/_next/static/media/cd9c266256ef2177-s.p.0utccxs2wm2qn.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/noir-dental-studio/_next/static/media/d90dd95b053d9495-s.p.3r2y_bth_sjsm.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/noir-dental-studio/_next/static/media/dcfedef55b10026d-s.p.40m0sdlh8l0dz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":128}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"OTnp2UQ60fJNLGisTyTgU","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

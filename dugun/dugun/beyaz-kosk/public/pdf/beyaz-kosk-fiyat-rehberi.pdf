@@ -1,0 +1,37 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 451 >>
+stream
+BT /F1 20 Tf 60 780 Td (Beyaz Kosk - Price guide \(sample\)) Tj ET
+BT /F1 12 Tf 60 740 Td (Glass Hall: from 3,200 TL per guest \(up to 300 guests\)) Tj ET
+BT /F1 12 Tf 60 720 Td (Waterside Garden: from 2,700 TL per guest \(up to 180 guests\)) Tj ET
+BT /F1 12 Tf 60 700 Td (Crystal Hall: from 3,800 TL per guest \(up to 120 guests\)) Tj ET
+BT /F1 12 Tf 60 680 Td () Tj ET
+BT /F1 12 Tf 60 660 Td (Concept work. Names and prices are examples only.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000743 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+813
+%%EOF

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/* Mavra Beach Club: aydınlık ve modern, yaz enerjisi. Turkuaz, güneş sarısı, mercan. */
+:root {
+  --background: #fffaf0;
+  --foreground: #0d3b44;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-shell: #fffaf0;
+  --color-deep: #0d3b44;
+  --color-teal: #0b7a88;
+  --color-aqua: #36c2cf;
+  --color-foam: #d8f3f3;
+  --color-sun: #ffc83d;
+  --color-coral: #e5533d;
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-unbounded);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

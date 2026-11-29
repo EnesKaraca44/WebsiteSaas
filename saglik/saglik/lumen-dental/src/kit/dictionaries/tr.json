@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "description": "Örnek işletme için başlangıç kiti. Bu metin her projede değiştirilir."
+  },
+  "common": {
+    "call": "Ara",
+    "whatsapp": "WhatsApp",
+    "language": "Dil"
+  },
+  "whatsappMessage": "Merhaba, siteden yazıyorum. Ücretsiz değerlendirme almak istiyorum.",
+  "consent": {
+    "title": "Çerez tercihleri",
+    "text": "Siteyi çalıştırmak için gerekli çerezleri kullanırız. İstatistik ve reklam çerezleri yalnızca sen izin verirsen çalışır.",
+    "acceptAll": "Tümünü kabul et",
+    "rejectAll": "Tümünü reddet",
+    "settings": "Ayarlar",
+    "save": "Tercihlerimi kaydet",
+    "necessary": "Gerekli çerezler",
+    "necessaryDesc": "Sitenin çalışması için şart, kapatılamaz.",
+    "analytics": "İstatistik",
+    "analyticsDesc": "Siteyi nasıl kullandığını anonim ölçer.",
+    "marketing": "Reklam",
+    "marketingDesc": "Reklam ve yeniden hedefleme için kullanılır.",
+    "reopen": "Çerez tercihleri"
+  },
+  "form": {
+    "title": "Ücretsiz değerlendirme al",
+    "name": "Ad soyad",
+    "phone": "Telefon (ülke koduyla)",
+    "message": "Mesajın (isteğe bağlı)",
+    "consent": "Bilgilerimin sana ulaşmak amacıyla işlenmesini kabul ediyorum.",
+    "submit": "Gönder",
+    "sending": "Gönderiliyor…",
+    "success": "Teşekkürler, en kısa sürede dönüş yapacağız.",
+    "error": "Gönderilemedi. Lütfen tekrar dene ya da WhatsApp'tan yaz.",
+    "invalid": "Lütfen alanları kontrol et."
+  },
+  "notes": {
+    "ai": "Yapay zekâ ile üretilmiştir",
+    "concept": "Konsept çalışma"
+  },
+  "map": {
+    "address": "Adres",
+    "hours": "Çalışma saatleri",
+    "directions": "Yol tarifi al"
+  },
+  "demo": {
+    "heroTitle": "Başlangıç kiti çalışıyor",
+    "heroText": "Bu sayfa sadece kitin parçalarını gösterir. Gerçek projelerde tamamen yeniden tasarlanır."
+  }
+}

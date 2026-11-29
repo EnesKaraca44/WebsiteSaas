@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/demo/nara-residence/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/nara-residence/_next/static/chunks/3b6jv_optjj_5.js"
+c:"/demo/nara-residence/_next/static/chunks/1tcla8avr4rl_.js"
+d:I[5500,["$b","$c"],"Image"]
+e:I[97367,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","section",null,{"className":"relative isolate flex min-h-[56svh] items-end overflow-hidden bg-olive-dark","children":[["$","$Ld",null,{"src":"/demo/nara-residence/img/site-kaba.jpg","alt":"","fill":true,"sizes":"100vw","priority":true,"quality":75,"className":"object-cover ","style":{"objectPosition":"50% 40%"}}],["$","div",null,{"aria-hidden":"true","className":"absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/30"}],["$","div",null,{"className":"mx-auto max-w-[88rem] px-5 lg:px-10 relative w-full pb-12 pt-40 text-white","children":[["$","h1",null,{"className":"rise max-w-3xl text-6xl leading-[0.98] md:text-8xl","children":"Site progress"}],["$","p",null,{"className":"mt-5 max-w-xl text-lg text-white/90","children":"How construction is going, with dates."}]]}]]}],["$","div",null,{"className":"mx-auto max-w-[88rem] px-5 lg:px-10 max-w-4xl py-24","children":[["$","div",null,{"className":"mb-20","children":[["$","div",null,{"className":"mb-3 flex items-baseline justify-between","children":[["$","span",null,{"children":"Overall progress"}],["$","span",null,{"className":"font-display text-5xl","children":["%",38]}]]}],["$","div",null,{"role":"progressbar","aria-valuenow":38,"aria-valuemin":0,"aria-valuemax":100,"aria-label":"Overall progress","className":"h-1.5 bg-stone","children":["$","div",null,{"className":"h-1.5 bg-olive","style":{"width":"38%"}}]}]]}],["$","ol",null,{"className":"space-y-20","children":[["$","li","2026-11-02",{"className":"grid gap-6 md:grid-cols-[11rem_1fr]","children":[["$","time",null,{"dateTime":"2026-11-02","className":"text-ink/70 md:pt-2","children":"2 November 2026"}],["$","div",null,{"children":[["$","h2",null,{"className":"text-4xl leading-tight md:text-5xl","children":"Block A rough construction"}],["$","p",null,{"className":"mt-3 max-w-xl text-ink/75","children":"The second-floor slab of Block A has been poured."}],["$","div",null,{"className":"relative mt-6 aspect-[16/10] overflow-hidden bg-stone","children":["$","$Ld",null,{"src":"/demo/nara-residence/img/site-kaba.jpg","alt":"Block A rough construction","fill":true,"sizes":"(min-width: 768px) 60vw, 100vw","priority":false,"quality":75,"className":"object-cover ","style":{"objectPosition":"center"}}]}]]}]]}],["$","li","2026-09-14",{"className":"grid gap-6 md:grid-cols-[11rem_1fr]","children":[["$","time",null,{"dateTime":"2026-09-14","className":"text-ink/70 md:pt-2","children":"14 September 2026"}],["$","div",null,{"children":[["$","h2",null,{"className":"text-4xl leading-tight md:text-5xl","children":"Foundation works"}],["$","p",null,{"className":"mt-3 max-w-xl text-ink/75","children":"The foundations of both blocks are complete."}],["$","div",null,{"className":"relative mt-6 aspect-[16/10] overflow-hidden bg-stone","children":["$","$Ld",null,{"src":"/demo/nara-residence/img/site-temel.jpg","alt":"Foundation works","fill":true,"sizes":"(min-width: 768px) 60vw, 100vw","priority":false,"quality":75,"className":"object-cover ","style":{"objectPosition":"center"}}]}]]}]]}],["$","li","2026-06-20",{"className":"grid gap-6 md:grid-cols-[11rem_1fr]","children":[["$","time",null,{"dateTime":"2026-06-20","className":"text-ink/70 md:pt-2","children":"20 June 2026"}],["$","div",null,{"children":[["$","h2",null,{"className":"text-4xl leading-tight md:text-5xl","children":"Ground survey and excavation"}],["$","p",null,{"className":"mt-3 max-w-xl text-ink/75","children":"Excavation and ground improvement are finished."}],null]}]]}]]}],["$","p",null,{"className":"mt-16 text-sm text-ink/65","children":"Images are representative."}]]}]],[["$","script","script-0",{"src":"/demo/nara-residence/_next/static/chunks/1tcla8avr4rl_.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["children",{"s":"santiye","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Site progress · Nara Residence"}],["$","meta","1",{"name":"description","content":"Twenty-four homes in two blocks, set among olive trees. Stone, white and wide balconies, made to match the pace of the Aegean."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/en/santiye"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/santiye"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/santiye"}],["$","link","5",{"rel":"icon","href":"/demo/nara-residence/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"JcjpRl2JkpXjVl3thobCE"}
+10:null
+19:true
+9:300
+9:C
+18:0
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

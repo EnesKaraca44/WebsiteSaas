@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Mola Kahve: sıcak ve doğal. Kraft kâğıdı, kahve kahvesi, tebeşir tahtası yeşili. */
+:root {
+  --background: #f6ecd9;
+  --foreground: #3b2616;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: #f6ecd9;
+  --color-kraft: #e3cfa9;
+  --color-bean: #3b2616;
+  --color-roast: #6b4426;
+  --color-board: #25322c;
+  --color-chalk: #f3efe4;
+  --color-tomato: #b24a28;
+  --font-sans: var(--font-karla);
+  --font-display: var(--font-caveat);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Kraft kâğıdı dokusu: çok hafif nokta deseni */
+.kraft {
+  background-color: #e3cfa9;
+  background-image: radial-gradient(rgba(59, 38, 22, 0.08) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

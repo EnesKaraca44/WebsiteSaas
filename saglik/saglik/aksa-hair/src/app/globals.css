@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Aksa Hair: aydınlık ve modern. Beyaz, açık gri ve tek vurgu rengi: derin nane yeşili. */
+:root {
+  --background: #ffffff;
+  --foreground: #1b2430;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: #ffffff;
+  --color-mist: #f3f5f7;
+  --color-line: #e1e5ea;
+  --color-ink: #1b2430;
+  --color-silver: #1b2430; /* güçlü yazı (BeforeAfter bileşeniyle uyum için) */
+  --color-steel: #5b6572; /* ikincil yazı */
+  --color-signal: #0a7f5f; /* tek vurgu: derin nane yeşili */
+  --color-soft: #d9f3ea;
+  --font-sans: var(--font-redhat-text);
+  --font-display: var(--font-redhat-display);
+  --font-mono: var(--font-redhat-text);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

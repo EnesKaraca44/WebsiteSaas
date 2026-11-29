@@ -1,0 +1,29 @@
+3:"$Sreact.fragment"
+4:"/demo/vertika-kule/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/demo/vertika-kule/_next/static/chunks/1ewa056ogs3mc.js"
+c:"/demo/vertika-kule/_next/static/chunks/2rmhd1dr88b73.js"
+d:I[5500,["$b","$c"],"Image"]
+e:I[97367,["$4"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$4"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$4"],"$14"]
+16:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[[["$","section",null,{"className":"relative isolate flex min-h-[58svh] items-end overflow-hidden bg-deep","children":[["$","$Ld",null,{"src":"/demo/vertika-kule/img/spa2.jpg","alt":"","fill":true,"sizes":"100vw","priority":true,"quality":75,"className":"object-cover ","style":{"objectPosition":"50% 50%"}}],["$","div",null,{"aria-hidden":"true","className":"absolute inset-0 bg-gradient-to-t from-night via-night/30 to-night/40"}],["$","div",null,{"className":"mx-auto max-w-[90rem] px-5 lg:px-10 relative w-full pb-12 pt-44","children":[["$","h1",null,{"className":"rise max-w-4xl text-5xl md:text-8xl","children":"Services"}],["$","p",null,{"className":"mt-5 max-w-xl text-lg text-snow/85","children":"Services that make tower living easy, every day."}]]}]]}],["$","div",null,{"className":"mx-auto max-w-[90rem] px-5 lg:px-10 py-24","children":[["$","ul",null,{"className":"grid gap-6 md:grid-cols-2","children":[["$","li","Sky lounge",{"className":"reveal","children":[["$","div",null,{"className":"zoom relative aspect-[4/3]","children":["$","$Ld",null,{"src":"/demo/vertika-kule/img/rooftop-pool2.jpg","alt":"Sky lounge","fill":true,"sizes":"(min-width: 768px) 48vw, 100vw","priority":false,"quality":75,"className":"object-cover ","style":{"objectPosition":"center"}}]}],["$","h3",null,{"className":"mt-5 text-3xl","children":"Sky lounge"}],["$","p",null,{"className":"mt-2 max-w-md text-mist","children":"A shared lounge and meeting room high up, facing the city."}]]}],["$","li","Spa and fitness",{"className":"reveal","children":[["$","div",null,{"className":"zoom relative aspect-[4/3]","children":["$","$Ld",null,{"src":"/demo/vertika-kule/img/spa.jpg","alt":"Spa and fitness","fill":true,"sizes":"(min-width: 768px) 48vw, 100vw","priority":false,"quality":75,"className":"object-cover ","style":{"objectPosition":"center"}}]}],["$","h3",null,{"className":"mt-5 text-3xl","children":"Spa and fitness"}],["$","p",null,{"className":"mt-2 max-w-md text-mist","children":"An indoor pool, sauna and an equipped gym."}]]}]]}],["$","div",null,{"className":"mt-16","children":["$","dl",null,{"className":"grid gap-x-12 gap-y-8 border-t border-line pt-10 md:grid-cols-2","children":[["$","div","Concierge",{"children":[["$","dt",null,{"className":"text-xl","children":"Concierge"}],["$","dd",null,{"className":"mt-1 text-mist","children":"24/7 reception, parcels, cars and booking support."}]]}],["$","div","Valet and parking",{"children":[["$","dt",null,{"className":"text-xl","children":"Valet and parking"}],["$","dd",null,{"className":"mt-1 text-mist","children":"Secure indoor parking with valet service."}]]}],["$","div","Security",{"children":[["$","dt",null,{"className":"text-xl","children":"Security"}],["$","dd",null,{"className":"mt-1 text-mist","children":"Controlled entry, floor-level card access, 24/7 monitoring."}]]}],["$","div","Work space",{"children":[["$","dt",null,{"className":"text-xl","children":"Work space"}],["$","dd",null,{"className":"mt-1 text-mist","children":"Quiet work areas and meeting rooms."}]]}]]}]}]]}]],[["$","script","script-0",{"src":"/demo/vertika-kule/_next/static/chunks/2rmhd1dr88b73.js","async":true}]],["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"page","t":"d","k":"hizmetler","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Services · Vertika Kule"}],["$","meta","1",{"name":"description","content":"A 46-storey tower where every floor has a view of its own. City lights, the Bosphorus and the sky in one frame."}],["$","link","2",{"rel":"canonical","href":"http://localhost:3000/en/hizmetler"}],["$","link","3",{"rel":"alternate","hrefLang":"tr","href":"http://localhost:3000/tr/hizmetler"}],["$","link","4",{"rel":"alternate","hrefLang":"en","href":"http://localhost:3000/en/hizmetler"}],["$","link","5",{"rel":"icon","href":"/demo/vertika-kule/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L16","6",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"a":"$@18","u":"$@19","b":"FbaFzUHtdOdm0rzJTRF4Q"}
+10:null
+19:true
+9:300
+9:C
+18:0
+7:"$undefined"
+17:"$undefined"
+11:"$undefined"

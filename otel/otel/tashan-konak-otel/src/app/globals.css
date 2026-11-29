@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Taşhan Konak Otel: sıcak ve doğal. Parşömen, sepya, bordo ve pirinç; arşiv ve eski harita havası. */
+:root {
+  --background: #f1e7d3;
+  --foreground: #2e2118;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-parchment: #f1e7d3;
+  --color-vellum: #f8f1e2;
+  --color-ink: #2e2118;
+  --color-sepia: #6b4f33;
+  --color-burgundy: #7a2430;
+  --color-brass: #a8823a;
+  --color-stone: #cdbfa4;
+  --font-sans: var(--font-source);
+  --font-display: var(--font-caslon);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Eski kâğıt hissi: çok hafif leke dokusu */
+.paper {
+  background-color: #f8f1e2;
+  background-image: radial-gradient(rgba(107, 79, 51, 0.06) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+/* Süslü çift çizgi */
+.rule-double {
+  border-top: 3px double #a8823a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
