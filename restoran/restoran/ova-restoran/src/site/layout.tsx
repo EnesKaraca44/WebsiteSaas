@@ -12,7 +12,7 @@ const display = Newsreader({
 const sans = Work_Sans({
   variable: "--font-worksans",
   subsets: ["latin", "latin-ext"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
 });
 
 export const layout = makeLayout({

@@ -1,44 +1,62 @@
 import type { Metadata } from "next";
 import { menu, pick } from "@/site/content";
-import { Container, MenuList, PageHero, QrMenu } from "@/site/blocks";
+import { ButtonLink, Container, Doneness, MenuList, PageHero, QrMenu } from "@/site/blocks";
 import { loadPage, pageMeta } from "@/site/page";
 
-export function generateMetadata({
-  params,
-}: PageProps<"/[lang]/menu">): Promise<Metadata> {
+export function generateMetadata({ params }: PageProps<"/[lang]/menu">): Promise<Metadata> {
   return pageMeta(params, (c) => c.nav.menu, "/menu");
 }
 
 export default async function MenuPage({ params }: PageProps<"/[lang]/menu">) {
   const { lang, c } = await loadPage(params);
+  const m = c.menuPage;
 
   return (
     <>
-      <PageHero title={c.menuPage.title} lead={c.menuPage.lead} />
-      <Container className="grid gap-12 py-16 lg:grid-cols-[220px_1fr]">
-        {/* Kategori bağlantıları: sayfa içinde atlar, kaydırırken görünür kalır */}
-        <nav aria-label={c.menuPage.title} className="lg:sticky lg:top-24 lg:self-start">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 lg:flex-col lg:gap-3">
+      <PageHero title={m.title} lead={m.lead} kicker={c.hero.eyebrow} photo="ribeye" position="50% 45%" badge={c.legal.representative} />
+
+      {/* Kategori bağlantıları: kaydırırken üstte kalır, telefonda yana kayar */}
+      <nav aria-label={m.title} className="sticky top-18 z-30 border-b border-cream/10 bg-coal/90 backdrop-blur-md">
+        <Container>
+          <ul className="-mx-5 flex gap-1 overflow-x-auto px-5 py-3 [scrollbar-width:none] md:mx-0 md:px-0">
             {menu.map((cat) => (
-              <li key={cat.id}>
+              <li key={cat.id} className="shrink-0">
                 <a
                   href={`#${cat.id}`}
-                  className="font-display text-lg uppercase tracking-widest text-muted hover:text-ember"
+                  className="inline-flex h-10 items-center whitespace-nowrap border border-transparent px-4 text-[12px] font-semibold uppercase tracking-[0.2em] text-cream/70 transition hover:border-copper hover:text-copper"
                 >
                   {pick(cat.title, lang)}
                 </a>
               </li>
             ))}
           </ul>
-        </nav>
+        </Container>
+      </nav>
 
-        <div className="max-w-3xl space-y-14">
-          <MenuList lang={lang} t={c.menuPage} />
-          <p className="text-sm text-muted">
-            {c.menuPage.price} {c.menuPage.ageNote}
-          </p>
-          <QrMenu lang={lang} t={c.menuPage} />
+      <Container className="grid gap-16 py-20 lg:grid-cols-[1fr_340px]">
+        <div className="max-w-3xl">
+          <MenuList lang={lang} t={m} />
+          <div className="mt-16 space-y-1 text-sm text-muted">
+            <p>{m.price} {c.legal.prices}</p>
+            <p>{m.allergy}</p>
+            <p>{m.ageNote}</p>
+          </div>
         </div>
+
+        <aside className="space-y-8 lg:sticky lg:top-40 lg:self-start">
+          <QrMenu lang={lang} t={m} />
+          <div className="border border-copper/40 p-6">
+            <h2 className="font-display text-3xl font-medium">{m.cta.title}</h2>
+            <p className="mt-2 text-muted">{m.cta.text}</p>
+            <ButtonLink href={`/${lang}/rezervasyon`} className="mt-6">
+              {m.cta.button}
+            </ButtonLink>
+          </div>
+        </aside>
+      </Container>
+
+      <Container className="pb-8">
+        <Doneness t={m.doneness} />
       </Container>
     </>
   );

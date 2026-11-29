@@ -10,7 +10,7 @@
   "whatsappMessage": "Merhaba, siteden yazıyorum.",
   "consent": {
     "title": "Çerez tercihleri",
-    "text": "Siteyi çalıştırmak için gerekli çerezleri kullanırız. İstatistik ve reklam çerezleri yalnızca sen izin verirsen çalışır.",
+    "text": "Siteyi çalıştırmak için gerekli çerezleri kullanırız. İstatistik ve reklam çerezleri yalnızca siz izin verirseniz çalışır.",
     "acceptAll": "Tümünü kabul et",
     "rejectAll": "Tümünü reddet",
     "settings": "Ayarlar",
@@ -18,22 +18,22 @@
     "necessary": "Gerekli çerezler",
     "necessaryDesc": "Sitenin çalışması için şart, kapatılamaz.",
     "analytics": "İstatistik",
-    "analyticsDesc": "Siteyi nasıl kullandığını anonim ölçer.",
+    "analyticsDesc": "Siteyi nasıl kullandığınızı anonim olarak ölçer.",
     "marketing": "Reklam",
     "marketingDesc": "Reklam ve yeniden hedefleme için kullanılır.",
     "reopen": "Çerez tercihleri"
   },
   "form": {
-    "title": "Ücretsiz bilgi al",
+    "title": "Bize yazın",
     "name": "Ad soyad",
-    "phone": "Telefon (ülke koduyla)",
-    "message": "Mesajın (isteğe bağlı)",
-    "consent": "Bilgilerimin sana ulaşmak amacıyla işlenmesini kabul ediyorum.",
+    "phone": "Telefon",
+    "message": "Notunuz (isteğe bağlı)",
+    "consent": "Bilgilerimin talebime dönüş yapılması amacıyla işlenmesini kabul ediyorum.",
     "submit": "Gönder",
     "sending": "Gönderiliyor…",
-    "success": "Teşekkürler, en kısa sürede dönüş yapacağız.",
-    "error": "Gönderilemedi. Lütfen tekrar dene ya da WhatsApp'tan yaz.",
-    "invalid": "Lütfen alanları kontrol et."
+    "success": "Teşekkürler, talebiniz bize ulaştı. En kısa sürede size dönüş yapacağız.",
+    "error": "Gönderilemedi. Lütfen tekrar deneyin ya da WhatsApp'tan yazın.",
+    "invalid": "Lütfen alanları kontrol edin."
   },
   "notes": {
     "ai": "Yapay zekâ ile üretilmiştir",

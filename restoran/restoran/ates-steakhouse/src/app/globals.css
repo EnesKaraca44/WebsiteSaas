@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
-/* Ateş Steakhouse: karanlık ve sinematik. Kömür siyahı, bakır ve kor turuncusu. */
+/* Ateş Steakhouse: karanlık, sıcak ve sinematik. Kömür siyahı, bakır, kor turuncusu. */
 :root {
-  --background: #120f0d;
-  --foreground: #efe7dc;
+  --background: #0d0b0a;
+  --foreground: #f2e9dd;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-coal: #120f0d;
-  --color-ash: #231e1a;
-  --color-smoke: #3a322c;
-  --color-cream: #efe7dc;
-  --color-muted: #b9ab9b;
-  --color-copper: #d08445;
-  --color-ember: #e8672a;
-  --font-sans: var(--font-barlow);
-  --font-display: var(--font-oswald);
+  --color-coal: #0d0b0a;
+  --color-char: #15110f;
+  --color-ash: #1d1814;
+  --color-smoke: #3a2f28;
+  --color-cream: #f2e9dd;
+  --color-muted: #b4a594;
+  --color-copper: #c98a55;
+  --color-ember: #e0662c;
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-cormorant);
 }
 
 body {
@@ -30,18 +31,21 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Alevin hafif titreşimi. Hareket azaltma açıksa kapanır. */
-@keyframes flicker {
-  0%, 100% { transform: scaleY(1) translateY(0); opacity: 0.95; }
-  50% { transform: scaleY(1.06) translateY(-4px); opacity: 1; }
+::selection {
+  background: #c98a55;
+  color: #0d0b0a;
 }
-.flame {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: flicker 2.8s ease-in-out infinite;
+
+/* Fotoğrafların üstünde hafif film greni: sinematik his, düz dijital görüntüyü kırar. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -5; /* fotoğrafın ve karartmanın üstünde, yazının altında */
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.flame:nth-child(2n) { animation-duration: 3.4s; animation-delay: -1s; }
-.flame:nth-child(3n) { animation-duration: 2.4s; animation-delay: -0.6s; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

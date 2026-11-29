@@ -11,7 +11,12 @@ export type PhotoKey =
   | "croissants"
   | "cafe-interior"
   | "roasting"
-  | "sunlit-corner";
+  | "sunlit-corner"
+  | "barista"
+  | "cekirdek-paket"
+  | "kahvalti"
+  | "granola"
+  | "vitrin";
 
 // Kapsayıcı `relative` olmalı ve bir boyutu (aspect-*, h-*) olmalı.
 export function Photo({

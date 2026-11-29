@@ -17,7 +17,8 @@
   --color-chalk: #f3efe4;
   --color-tomato: #b24a28;
   --font-sans: var(--font-karla);
-  --font-display: var(--font-caveat);
+  --font-display: var(--font-dmserif);
+  --font-hand: var(--font-caveat);
 }
 
 body {
@@ -28,6 +29,11 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+::selection {
+  background: #b24a28;
+  color: #f6ecd9;
 }
 
 /* Kraft kâğıdı dokusu: çok hafif nokta deseni */

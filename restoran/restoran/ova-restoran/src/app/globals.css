@@ -11,8 +11,9 @@
   --color-foreground: var(--foreground);
   --color-paper: #ffffff;
   --color-ink: #1a1a18;
-  --color-quiet: #6b6b66; /* ikincil yazı (beyaz üzerinde okunur kontrast) */
+  --color-quiet: #5c5c56; /* ikincil yazı (beyaz üzerinde rahat okunur kontrast) */
   --color-hair: #e4e4df;
+  --color-mist: #f5f4f0; /* bölüm zemini: beyazdan bir ton sıcak */
   --color-sage: #5a6b55; /* tek vurgu */
   --font-sans: var(--font-worksans);
   --font-display: var(--font-newsreader);
@@ -22,7 +23,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
-  font-weight: 300;
+}
+
+::selection {
+  background: #5a6b55;
+  color: #ffffff;
 }
 
 html {

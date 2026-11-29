@@ -410,9 +410,9 @@ const tr: Texts = {
     {
       slug: "ates-steakhouse",
       title: "Ateş Steakhouse — Restoran",
-      text: "Açılış videolu, menü ve rezervasyonu bir arada sunan örnek restoran sitesi.",
+      text: "Közün sıcaklığını ilk ekranda hissettiren; menü, saat seçerek rezervasyon ve özel davetleri bir arada sunan örnek restoran sitesi.",
       problem: "Rezervasyonlar telefona ve sosyal medya mesajlarına dağılıyor; menü güncel değil, fiyatlar farklı yerlerde farklı görünüyor.",
-      solution: "Menü ve QR menü tek yerden güncelleniyor. Rezervasyon talebi kişi sayısı ve saatle birlikte WhatsApp'a düşüyor.",
+      solution: "Menü ve QR menü tek yerden güncelleniyor. Misafir açılıştaki çubuktan tarih, saat ve kişi sayısını seçiyor; talep bu bilgilerle WhatsApp'a düşüyor.",
     },
     {
       slug: "kayra-butik-otel",
@@ -752,9 +752,9 @@ const en: Texts = {
     {
       slug: "ates-steakhouse",
       title: "Ateş Steakhouse — Restaurant",
-      text: "A sample restaurant site with an opening video, menu and reservations together.",
+      text: "A sample restaurant site that conveys the warmth of the grill on the first screen, with the menu, time-slot booking requests and private dining together.",
       problem: "Reservations are scattered across calls and social media messages; the menu is outdated and prices differ from place to place.",
-      solution: "Menu and QR menu are updated from one place. Reservation requests reach WhatsApp with party size and time.",
+      solution: "Menu and QR menu are updated from one place. Guests pick a date, time and party size from the bar on the first screen; the request reaches WhatsApp with those details.",
     },
     {
       slug: "kayra-butik-otel",

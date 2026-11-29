@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Barlow, Oswald } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "../globals.css";
 import { siteConfig } from "@/kit/config";
 import { getDictionary } from "@/kit/dictionaries";
@@ -10,12 +10,14 @@ import { Footer, Header } from "@/site/Chrome";
 import { content } from "@/site/content";
 
 // latin-ext şart: ğ, ş, ı, İ gibi Türkçe harfler bu alt kümede.
-const display = Oswald({
-  variable: "--font-oswald",
+const display = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin", "latin-ext"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
 });
-const sans = Barlow({
-  variable: "--font-barlow",
+const sans = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600"],
 });
@@ -24,15 +26,13 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({
-  params,
-}: LayoutProps<"/[lang]">): Promise<Metadata> {
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
+    title: { default: `${siteConfig.name} · Karaköy`, template: `%s · ${siteConfig.name}` },
     description: content[lang].hero.text,
     alternates: {
       canonical: `/${lang}`,
@@ -41,10 +41,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function RootLayout({
-  children,
-  params,
-}: LayoutProps<"/[lang]">) {
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = await getDictionary(lang);
@@ -60,7 +57,7 @@ export default async function RootLayout({
         <Header lang={lang} t={t} languageLabel={dict.common.language} />
         <main>{children}</main>
         <Footer lang={lang} t={t} consentLabel={dict.consent.reopen} />
-        <KitShell dict={dict} />
+        <KitShell dict={dict} whatsappMessage={t.whatsappMessage} dark />
       </body>
     </html>
   );

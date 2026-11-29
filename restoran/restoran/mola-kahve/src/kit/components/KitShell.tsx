@@ -11,9 +11,11 @@ import { WhatsAppBar } from "./WhatsAppBar";
 export function KitShell({
   dict,
   whatsappMessage,
+  dark = false,
 }: {
   dict: Dictionary;
   whatsappMessage?: string; // Projeye özel hazır WhatsApp mesajı
+  dark?: boolean; // Koyu temalı sitede telefon çubuğu da koyu olur
 }) {
   return (
     <>
@@ -23,6 +25,7 @@ export function KitShell({
         phone={siteConfig.phone}
         message={whatsappMessage ?? dict.whatsappMessage}
         labels={dict.common}
+        dark={dark}
       />
       <ConsentBanner labels={dict.consent} />
       <AnalyticsGate analyticsId={siteConfig.analyticsId} />

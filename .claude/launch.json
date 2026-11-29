@@ -140,6 +140,20 @@
         "3619"
       ],
       "port": 3619
+    },
+    {
+      "name": "ova-restoran",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "restoran/restoran/ova-restoran",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3620"
+      ],
+      "port": 3620
     }
   ]
 }

@@ -7,7 +7,7 @@ export const siteConfig: SiteConfig = {
   defaultLocale: "tr",
   whatsapp: "905550000000",
   phone: "+905550000000",
-  email: "rezervasyon@ates-steakhouse.example",
+  email: "rezervasyon@ates.example",
   address: {
     street: "Örnek Sok. No: 5, Karaköy",
     city: "İstanbul",
@@ -18,6 +18,6 @@ export const siteConfig: SiteConfig = {
   schemaType: "Restaurant",
   analyticsId: undefined,
   isConcept: true,
-  aiVideoNote: true,
+  aiVideoNote: false,
   sector: "restoran",
 };

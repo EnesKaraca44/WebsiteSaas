@@ -10,7 +10,10 @@ export type PhotoKey =
   | "dish-dessert"
   | "dish-seafood"
   | "plating"
-  | "table-setting";
+  | "table-setting"
+  | "mutfak"
+  | "uretici"
+  | "sarap-eslik";
 
 // Kapsayıcı `relative` olmalı ve bir boyutu (aspect-*, h-*) olmalı.
 export function Photo({
