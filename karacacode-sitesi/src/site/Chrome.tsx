@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ConsentReopenButton } from "@/kit/components/ConsentBanner";
 import { LanguageSwitcher } from "@/kit/components/LanguageSwitcher";
@@ -11,13 +12,20 @@ import type { SectorKey } from "./works";
 
 const sectorKeys = Object.keys(sectorSlugs) as SectorKey[];
 
-function Logo({ lang }: { lang: string }) {
+// Logo: public/brand/karaca-code-logo-koyu-zemin.svg (koyu zemin için açık renkli, kenar boşluğu kırpılmış kopya).
+// Açık zemin için orijinali: public/brand/karaca-code-logo-acik-zemin.svg
+function Logo({ lang, className = "h-9 sm:h-11 md:h-14" }: { lang: string; className?: string }) {
   return (
-    <Link href={`/${lang}`} className="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight text-ink" aria-label={`${siteConfig.name} — ana sayfa`}>
-      <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded bg-sky font-display text-base font-extrabold text-on-sky">
-        K
-      </span>
-      {siteConfig.name}
+    <Link href={`/${lang}`} className="flex shrink-0 items-center" aria-label={`${siteConfig.name} — ana sayfa`}>
+      <Image
+        src="/brand/karaca-code-logo-koyu-zemin.svg"
+        alt={siteConfig.name}
+        width={571}
+        height={132}
+        unoptimized
+        priority
+        className={`w-auto ${className}`}
+      />
     </Link>
   );
 }
@@ -75,7 +83,8 @@ export function Header({ lang, dict, c }: ChromeProps<Texts>) {
               <span aria-hidden="true" className="text-lg leading-none">
                 ☰
               </span>
-              {c.nav.menu}
+              {/* Çok dar telefonlarda logo sığsın diye yazı gizlenir, ekran okuyucu yine okur */}
+              <span className="max-[389px]:sr-only">{c.nav.menu}</span>
             </summary>
             <nav
               aria-label="Telefon menüsü"
@@ -111,7 +120,7 @@ export function Footer({ lang, dict, c }: ChromeProps<Texts>) {
     <footer className="mt-24 border-t border-white/[0.07] bg-lowest">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.1fr_0.8fr_0.8fr_1fr]">
         <div>
-          <Logo lang={lang} />
+          <Logo lang={lang} className="h-14" />
           <p className="mt-4 max-w-xs text-[15px] text-mute">{f.tagline}</p>
           <Link href={`/${lang}/iletisim`} className="mt-5 inline-flex h-11 items-center rounded bg-sky px-5 text-[15px] font-semibold text-on-sky hover:bg-sky-soft">
             {c.nav.cta}
