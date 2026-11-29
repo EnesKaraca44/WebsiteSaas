@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Icon } from "./Icons";
 import { Photo, type PhotoKey } from "./Photo";
 
 type Item = { photo: PhotoKey; caption: string; cell: string; ratio: string };
@@ -37,7 +38,10 @@ export function GalleryGrid({ items, close, prev, next }: { items: Item[]; close
             <button type="button" onClick={() => setOpen(i)} className={`zoom relative block w-full cursor-zoom-in bg-stone ${g.ratio}`} aria-label={g.caption}>
               <Photo name={g.photo} alt={g.caption} sizes="(min-width: 768px) 60vw, 100vw" />
             </button>
-            <p className="mt-2 text-sm text-ink/70">{g.caption}</p>
+            <p className="mt-3 flex gap-3 text-sm text-ink/70">
+              <span className="text-terra">{String(i + 1).padStart(2, "0")}</span>
+              {g.caption}
+            </p>
           </li>
         ))}
       </ul>
@@ -55,25 +59,30 @@ export function GalleryGrid({ items, close, prev, next }: { items: Item[]; close
             <div className="relative h-[78svh] w-full max-w-6xl">
               <Photo name={cur.photo} alt={cur.caption} sizes="100vw" className="object-contain" />
             </div>
-            <p className="mt-5 text-chalk">{cur.caption}</p>
-            <button type="button" onClick={() => setOpen(null)} className="absolute right-4 top-4 h-11 border border-chalk/50 px-5 text-chalk hover:bg-chalk hover:text-ink">
+            <p className="mt-5 flex gap-4 text-chalk">
+              <span className="tabular-nums text-chalk/55">
+                {String(open! + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
+              </span>
+              {cur.caption}
+            </p>
+            <button type="button" onClick={() => setOpen(null)} className="absolute right-4 top-4 h-11 border border-chalk/50 px-5 text-[13px] uppercase tracking-[0.16em] text-chalk hover:bg-chalk hover:text-ink">
               {close}
             </button>
             <button
               type="button"
               aria-label={prev}
               onClick={() => setOpen((open! - 1 + items.length) % items.length)}
-              className="absolute left-3 top-1/2 h-12 w-12 -translate-y-1/2 border border-chalk/50 text-2xl text-chalk hover:bg-chalk hover:text-ink"
+              className="absolute left-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-chalk/50 text-chalk hover:bg-chalk hover:text-ink"
             >
-              ‹
+              <Icon name="arrow" className="h-5 w-5 rotate-180" />
             </button>
             <button
               type="button"
               aria-label={next}
               onClick={() => setOpen((open! + 1) % items.length)}
-              className="absolute right-3 top-1/2 h-12 w-12 -translate-y-1/2 border border-chalk/50 text-2xl text-chalk hover:bg-chalk hover:text-ink"
+              className="absolute right-3 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center border border-chalk/50 text-chalk hover:bg-chalk hover:text-ink"
             >
-              ›
+              <Icon name="arrow" className="h-5 w-5" />
             </button>
           </div>
         ) : null}

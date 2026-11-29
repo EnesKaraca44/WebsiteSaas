@@ -33,8 +33,18 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(siteConfig.url),
-    title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
+    title: {
+      default: `${siteConfig.name} · ${lang === "tr" ? "Urla'da denize bakan daireler" : "Sea-view homes in Urla"}`,
+      template: `%s · ${siteConfig.name}`,
+    },
     description: content[lang].hero.text,
+    openGraph: {
+      type: "website",
+      siteName: siteConfig.name,
+      title: siteConfig.name,
+      description: content[lang].hero.text,
+      locale: lang === "tr" ? "tr_TR" : "en_GB",
+    },
     alternates: {
       canonical: `/${lang}`,
       languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),
@@ -58,9 +68,9 @@ export default async function RootLayout({
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
       <body className="min-h-full pb-20 md:pb-0">
-        <Header lang={lang} t={t} languageLabel={dict.common.language} />
+        <Header lang={lang} t={t} languageLabel={dict.common.language} whatsappMessage={dict.whatsappMessage} />
         <main>{children}</main>
-        <Footer lang={lang} t={t} consentLabel={dict.consent.reopen} />
+        <Footer lang={lang} t={t} consentLabel={dict.consent.reopen} whatsappMessage={dict.whatsappMessage} />
         <KitShell dict={dict} />
       </body>
     </html>

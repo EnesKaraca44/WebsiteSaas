@@ -1,4 +1,4 @@
-:HL["/demo/nara-residence/_next/static/chunks/0vjc7mcow8q67.css","style"]
+:HL["/demo/nara-residence/_next/static/chunks/3x73c_e3xz4ow.css","style"]
 :HL["/demo/nara-residence/_next/static/media/125b6750c58ce347-s.p.1icgra-w5i50b.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/nara-residence/_next/static/media/1c299d465d3dabbc-s.p.3ur_zt1bghf9o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/nara-residence/_next/static/media/b596f47277c1e818-s.p.30a_ou6vtcpon.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -8,4 +8,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"sosyal-alanlar","h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"JcjpRl2JkpXjVl3thobCE","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"AUL34FNB5_sh1GD9cqe4K","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

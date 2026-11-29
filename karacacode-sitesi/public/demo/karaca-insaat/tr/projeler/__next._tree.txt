@@ -1,0 +1,9 @@
+:HL["/demo/karaca-insaat/_next/static/chunks/14qrlri_x91xd.css","style"]
+:HL["/demo/karaca-insaat/_next/static/media/068feab4deafcd0f-s.p.0_kz_z3o_slvt.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/karaca-insaat/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/karaca-insaat/_next/static/media/ba63f6a0e436df8e-s.p.3-6t-g6q0vh0a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/demo/karaca-insaat/_next/static/media/db545dba463279ae-s.p.1cp9-4nby68jc.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":"projeler","h":64,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
+0:{"b":"A7fjm4lfgx4n4xKZ-5jPc","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

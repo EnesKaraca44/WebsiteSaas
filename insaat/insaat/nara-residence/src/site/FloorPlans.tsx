@@ -1,132 +1,156 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useState, useSyncExternalStore } from "react";
+import type { Locale } from "@/kit/locales";
 import {
+  availableCount,
   formatTRY,
-  planShapes,
+  planPdf,
+  typeFromSlug,
+  typeKeys,
   unitTypes,
   type RoomKey,
   type Texts,
   type UnitType,
 } from "./content";
-import type { Locale } from "@/kit/locales";
+import { Icon } from "./Icons";
+import { PlanDrawing } from "./PlanDrawing";
 
-const types: UnitType[] = ["1+1", "2+1", "3+1"];
+type Key = RoomKey | "balcony";
 
+function subscribeHash(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  return () => window.removeEventListener("hashchange", onChange);
+}
+
+// Etkileşimli kat planı: tip sekmeleri, oda üzerine gelince tablo satırı (ve tersi) işaretlenir.
+// Adres #plan-1-1 gibi bitiyorsa (ana sayfadaki kartlardan gelince) o tip açık gelir.
 export function FloorPlans({ t, lang }: { t: Texts["unitCards"]; lang: Locale }) {
-  const [type, setType] = useState<UnitType>("2+1");
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => "");
+  const fromHash = typeFromSlug(hash.replace(/^#plan-/, ""));
+  const [picked, setPicked] = useState<UnitType | null>(null);
+  const [active, setActive] = useState<Key | null>(null);
+  const type = picked ?? fromHash ?? "2+1";
+
   const data = unitTypes[type];
   const roomEntries = Object.entries(data.rooms) as [RoomKey, number][];
   const roomsTotal = roomEntries.reduce((sum, [, m2]) => sum + m2, 0);
   const other = data.net - roomsTotal;
-  const labelOf = (key: RoomKey | "balcony") =>
-    key === "balcony" ? t.balcony : t.rooms[key];
+  const labels = { ...t.rooms, balcony: t.balcony };
+  const free = availableCount(type);
+
+  const row = (key: Key | null, label: string, m2: number) => (
+    <tr
+      key={label}
+      onMouseEnter={key ? () => setActive(key) : undefined}
+      onMouseLeave={key ? () => setActive(null) : undefined}
+      className={`border-b border-ink/10 transition-colors ${active && active === key ? "bg-[#ead8bd]/60" : ""}`}
+    >
+      <th scope="row" className="py-2.5 pl-2 text-left font-normal text-ink/75">
+        {label}
+      </th>
+      <td className="py-2.5 pr-2 text-right tabular-nums">{m2} m²</td>
+    </tr>
+  );
 
   return (
-    <div>
-      <div role="tablist" aria-label={t.planTitle} className="mb-8 flex gap-2">
-        {types.map((k) => (
+    <div className="relative">
+      {/* Ana sayfadaki kartların bağlantı hedefleri */}
+      {typeKeys.map((k) => (
+        <span key={k} id={`plan-${unitTypes[k].slug}`} className="absolute -top-28" aria-hidden="true" />
+      ))}
+
+      <div role="tablist" aria-label={t.planTitle} className="mb-10 flex flex-wrap gap-2">
+        {typeKeys.map((k) => (
           <button
             key={k}
+            type="button"
             role="tab"
             aria-selected={type === k}
-            onClick={() => setType(k)}
-            className={`h-11 rounded-none px-6 text-sm font-semibold transition ${
-              type === k
-                ? "bg-olive text-sand"
-                : "border border-ink/25 hover:bg-stone"
+            onClick={() => {
+              setPicked(k);
+              setActive(null);
+            }}
+            className={`flex h-14 items-center gap-3 px-6 transition ${
+              type === k ? "bg-ink text-chalk" : "border border-ink/25 hover:border-ink"
             }`}
           >
-            {k}
+            <span className="font-display text-2xl leading-none">{k}</span>
+            <span className={`text-xs ${type === k ? "text-chalk/70" : "text-ink/55"}`}>{unitTypes[k].net} m²</span>
           </button>
         ))}
       </div>
 
-      <div className="grid gap-10 lg:grid-cols-2">
-        {/* Kat planı şeması */}
-        <figure>
-          <svg
-            viewBox="-2 -2 104 74"
-            className="w-full rounded-none bg-white ring-1 ring-ink/10"
-            role="img"
-            aria-label={`${type} ${t.planTitle}`}
-          >
-            {planShapes[type].map((r) => (
-              <g key={r.key}>
-                <rect
-                  x={r.x}
-                  y={r.y}
-                  width={r.w}
-                  height={r.h}
-                  fill={r.key === "balcony" ? "#e7dccb" : "#f7f4ee"}
-                  stroke="#24211d"
-                  strokeWidth="0.7"
-                />
-                <text
-                  x={r.x + r.w / 2}
-                  y={r.y + r.h / 2}
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fontSize={r.w < 20 ? 2.6 : 3.4}
-                  fill="#24211d"
-                >
-                  {labelOf(r.key)}
-                </text>
-              </g>
-            ))}
-          </svg>
+      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+        <figure className="bg-white p-5 ring-1 ring-ink/10 md:p-8">
+          <PlanDrawing
+            key={type}
+            type={type}
+            labels={labels}
+            north={t.north}
+            active={active}
+            onEnter={setActive}
+            className="rise w-full"
+            title={`${type} ${t.planTitle}`}
+          />
+          <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-ink/55">
+            <span>{t.planLead}</span>
+            <span className="flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block h-3 w-5 border border-ink/40 bg-[repeating-linear-gradient(45deg,#c9ab84_0_1px,transparent_1px_4px)]" />
+              {t.balcony}
+            </span>
+          </figcaption>
         </figure>
 
         <div>
-          <p className="text-sm uppercase tracking-[0.2em] text-terra">
-            {t.from}
-          </p>
-          <p className="font-display text-4xl">{formatTRY(data.price, lang)}</p>
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-terra">{t.from}</p>
+              <p className="mt-1 font-display text-5xl">{formatTRY(data.price, lang)}</p>
+            </div>
+            <span className={`mt-1 px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.14em] ${free <= 1 ? "bg-terra text-white" : "bg-stone"}`}>
+              {free === 0 ? t.soldOut : free === 1 ? t.lastOne : `${free} ${t.available}`}
+            </span>
+          </div>
 
-          <table className="mt-6 w-full text-sm">
+          <table className="mt-8 w-full text-[15px]">
             <tbody>
-              {roomEntries.map(([key, m2]) => (
-                <tr key={key} className="border-b border-ink/10">
-                  <th scope="row" className="py-2 text-left font-normal text-ink/75">
-                    {t.rooms[key]}
-                  </th>
-                  <td className="py-2 text-right">{m2} m²</td>
-                </tr>
-              ))}
-              <tr className="border-b border-ink/10">
-                <th scope="row" className="py-2 text-left font-normal text-ink/75">
-                  {t.other}
-                </th>
-                <td className="py-2 text-right">{other} m²</td>
-              </tr>
-              <tr className="border-b border-ink/10">
-                <th scope="row" className="py-2 text-left font-normal text-ink/75">
-                  {t.balcony}
-                </th>
-                <td className="py-2 text-right">{data.balcony} m²</td>
-              </tr>
+              {roomEntries.map(([key, m2]) => row(key, t.rooms[key], m2))}
+              {row(null, t.other, other)}
+              {row("balcony", t.balcony, data.balcony)}
               <tr>
-                <th scope="row" className="pt-4 text-left font-semibold">
+                <th scope="row" className="pl-2 pt-5 text-left font-semibold">
                   {t.totalNet}
                 </th>
-                <td className="pt-4 text-right font-semibold">{data.net} m²</td>
+                <td className="pr-2 pt-5 text-right font-semibold tabular-nums">{data.net} m²</td>
               </tr>
               <tr>
-                <th scope="row" className="py-1 text-left font-semibold">
+                <th scope="row" className="py-1 pl-2 text-left font-semibold">
                   {t.totalGross}
                 </th>
-                <td className="py-1 text-right font-semibold">{data.gross} m²</td>
+                <td className="py-1 pr-2 text-right font-semibold tabular-nums">{data.gross} m²</td>
               </tr>
             </tbody>
           </table>
 
-          <a
-            href={data.pdf}
-            download
-            className="mt-6 inline-flex h-12 items-center rounded-none border border-olive px-6 font-semibold text-olive hover:bg-olive hover:text-sand"
-          >
-            {t.pdf}
-          </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={planPdf(type, lang)}
+              download
+              className="inline-flex h-12 items-center gap-2.5 bg-ink px-6 text-[13px] font-medium uppercase tracking-[0.16em] text-chalk transition hover:bg-terra"
+            >
+              <Icon name="download" className="h-4 w-4" />
+              {t.pdf}
+            </a>
+            <Link
+              href={`/${lang}/plan/${data.slug}`}
+              className="inline-flex h-12 items-center gap-2.5 border border-ink/30 px-6 text-[13px] font-medium uppercase tracking-[0.16em] transition hover:border-ink"
+            >
+              <Icon name="doc" className="h-4 w-4" />
+              {t.print}
+            </Link>
+          </div>
         </div>
       </div>
     </div>

@@ -7,7 +7,7 @@
     "whatsapp": "WhatsApp",
     "language": "Language"
   },
-  "whatsappMessage": "Hello, I am writing from your website.",
+  "whatsappMessage": "Hello, I would like information about Nara Residence.",
   "consent": {
     "title": "Cookie preferences",
     "text": "We use the cookies the site needs to work. Statistics and advertising cookies run only if you allow them.",
@@ -26,12 +26,12 @@
   "form": {
     "title": "Get free information",
     "name": "Full name",
-    "phone": "Phone (with country code)",
+    "phone": "Phone",
     "message": "Your message (optional)",
     "consent": "I agree to my details being processed so you can contact me.",
     "submit": "Send",
     "sending": "Sending…",
-    "success": "Thank you, we will get back to you shortly.",
+    "success": "Thank you, we have your request. Our sales team will call you shortly.",
     "error": "Could not send. Please try again or write on WhatsApp.",
     "invalid": "Please check the fields."
   },

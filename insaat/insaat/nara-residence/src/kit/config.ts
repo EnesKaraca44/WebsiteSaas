@@ -21,6 +21,6 @@ export const siteConfig: SiteConfig = {
   schemaType: "ApartmentComplex",
   analyticsId: undefined,
   isConcept: true,
-  aiVideoNote: true,
+  aiVideoNote: false, // Açılışta yapay zekâ videosu yok: slaytlar gerçek (Unsplash) fotoğraf.
   sector: "konut-projesi",
 };

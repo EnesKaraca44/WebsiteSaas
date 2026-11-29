@@ -112,6 +112,34 @@
         "3617"
       ],
       "port": 3617
+    },
+    {
+      "name": "nara-residence",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "insaat/insaat/nara-residence",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3618"
+      ],
+      "port": 3618
+    },
+    {
+      "name": "karaca-insaat",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "insaat/insaat/karaca-insaat",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3619"
+      ],
+      "port": 3619
     }
   ]
 }

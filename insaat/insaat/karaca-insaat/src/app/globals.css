@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* Karaca İnşaat: kurumsal ve sert. Beyaz / beton grisi zemin, gece laciverti yazı, tek vurgu: vinç sarısı. */
+:root {
+  --background: #f3f4f5;
+  --foreground: #0c1722;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: #f3f4f5; /* sayfa zemini: beton grisi */
+  --color-concrete: #e2e5e8;
+  --color-ink: #0c1722; /* yazı: gece laciverti */
+  --color-navy: #12263a; /* koyu bölümler */
+  --color-navy-deep: #0a1824;
+  --color-steel: #5d6c7b;
+  --color-signal: #f2a007; /* vurgu: vinç sarısı */
+  --color-signal-dark: #c98100;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-archivo);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  font-stretch: 88%;
+  letter-spacing: -0.02em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Bölüm üst etiketi: sarı kare + harf aralıklı yazı. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--color-signal);
+}
+
+/* Hareket: yalnızca destekleyen tarayıcılarda çalışır, diğerlerinde içerik olduğu gibi görünür. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drift {
+  from { transform: translateY(-6%) scale(1.12); }
+  to { transform: translateY(6%) scale(1.12); }
+}
+.rise { animation: rise-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise-2 { animation-delay: 0.15s; }
+.rise-3 { animation-delay: 0.3s; }
+.rise-4 { animation-delay: 0.45s; }
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 40%;
+  }
+  .parallax > img {
+    animation: drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+}
+.zoom { overflow: hidden; }
+.zoom img { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.zoom:hover img, .group:hover .zoom img { transform: scale(1.05); }
+
+@keyframes kb {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.kb-zoom { animation: kb 9s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
+@keyframes kb-fill {
+  from { height: 0; }
+  to { height: 100%; }
+}
+.kb-progress { animation: kb-fill linear both; }
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word-in { display: inline-block; animation: word-up 1s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+@keyframes word-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* İlerleme çubuğu ekrana girince dolar. */
+@keyframes bar-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@supports (animation-timeline: view()) {
+  .bar-fill {
+    transform-origin: left;
+    animation: bar-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .rise, .parallax > img, .kb-zoom, .kb-progress, .word-in, .marquee-track, .bar-fill { animation: none !important; }
+  .zoom:hover img, .group:hover .zoom img { transform: none; }
+}
+
+/* SSS: tarayıcının üçgen işaretini gizle */
+details > summary::-webkit-details-marker { display: none; }
+details > summary { list-style: none; }
+.faq[open] .faq-icon { transform: rotate(45deg); }
+
+/* Formlar: masaüstünde kısa alanlar ikişerli, diğerleri tam genişlik (lead-4: ilk 4 alan, lead-6: ilk 6 alan). */
+.lead-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .lead-grid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.75rem;
+  }
+  .lead-grid > * {
+    grid-column: 1 / -1;
+  }
+  .lead-4 > label:nth-of-type(-n+4),
+  .lead-6 > label:nth-of-type(-n+6) {
+    grid-column: auto;
+  }
+}
+
+@media print {
+  body > *:not(main) { display: none !important; }
+}

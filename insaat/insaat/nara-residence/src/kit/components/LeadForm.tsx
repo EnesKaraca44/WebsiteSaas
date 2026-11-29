@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 
 export type ExtraField = {
   name: string; // Kayıtta görünen anahtar, örn: "tarih"
@@ -34,6 +34,7 @@ type Props = {
   kind?: string; // Kayıtta "tür": form, rezervasyon, randevu ...
   showMessage?: boolean; // Varsayılan: mesaj kutusu görünür
   title?: string; // Başlığı projeye göre değiştirmek için
+  intro?: ReactNode; // Başlığın altında kısa açıklama (isteğe bağlı)
   submitLabel?: string;
   // Her tasarımın kendi görünümü için sınıf geçersiz kılma.
   classes?: { form?: string; label?: string; input?: string; button?: string; title?: string; status?: string };
@@ -49,6 +50,7 @@ export function LeadForm({
   kind = "form",
   showMessage = true,
   title,
+  intro,
   submitLabel,
   classes = {},
 }: Props) {
@@ -103,6 +105,7 @@ export function LeadForm({
       <h2 className={classes.title ?? "text-xl font-semibold"}>
         {title ?? labels.title}
       </h2>
+      {intro}
 
       <label className={label}>
         {labels.name}

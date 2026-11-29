@@ -315,7 +315,7 @@ const tr: Texts = {
       headline: "Daireyi seçtiren, satış ofisine randevu getiren site.",
       pitch: "Kat planları, daire seçimi ve ödeme planı sayesinde alıcı aradığını ilk ziyarette bulur; ilgilenenler randevu alır.",
       standard: ["Kat planı kartları ve indirilebilir PDF", "Konum ve çevre bilgisi", "Randevu formu ve WhatsApp butonu", "Şantiyeden güncel haberler"],
-      premium: ["Binaya tıklayarak daire seçme", "Ödeme planı hesaplayıcı", "360° sanal tur ve 3D bina (ek ücretli)"],
+      premium: ["Binaya tıklayarak daire seçme", "Ödeme planı hesaplayıcı", "İnşaat firması kurumsal sitesi ve proje portföyü", "360° sanal tur ve 3D bina (ek ücretli)"],
       legal: ["Fiyatlar Türk lirası ile yazılır", "Brüt ve net metrekare birlikte gösterilir", "Görsellerde \"temsilidir\" notu bulunur"],
     },
     restoran: {
@@ -405,7 +405,7 @@ const tr: Texts = {
       title: "Nara Residence — Konut projesi",
       text: "Satış ofisine randevu getirmek için hazırlanmış örnek konut sitesi.",
       problem: "Alıcılar kat planı, fiyat ve konum bilgisini dağınık dosya ve mesajlarla almaya çalışıyor; satış ekibi aynı soruları defalarca cevaplıyor.",
-      solution: "Kat planları, daire seçimi ve ödeme planı tek yerde. İlgilenen alıcı formdan ya da WhatsApp'tan doğrudan randevu alıyor.",
+      solution: "Kat planları (indirilebilir PDF), güncel daire durumu ve ödeme planı tek yerde. Alıcı beğendiği daireyi seçip randevu istiyor; satış ekibi hangi daireyle ilgilendiğini aramadan önce biliyor.",
     },
     {
       slug: "ates-steakhouse",
@@ -657,7 +657,7 @@ const en: Texts = {
       headline: "A site that gets units chosen and sales visits booked.",
       pitch: "With floor plans, unit selection and a payment plan, buyers find what they need on the first visit; interested buyers book a visit.",
       standard: ["Floor plan cards and downloadable PDF", "Location and neighbourhood info", "Appointment form and WhatsApp button", "Construction updates"],
-      premium: ["Pick a unit by clicking the building", "Payment plan calculator", "360° virtual tour and 3D building (extra)"],
+      premium: ["Pick a unit by clicking the building", "Payment plan calculator", "Construction company website with project portfolio", "360° virtual tour and 3D building (extra)"],
       legal: ["Prices in Turkish lira", "Gross and net square metres shown together", "\"Representative\" note on visuals"],
     },
     restoran: {
@@ -747,7 +747,7 @@ const en: Texts = {
       title: "Nara Residence — Housing project",
       text: "A sample housing site built to bring appointments to the sales office.",
       problem: "Buyers try to get floor plans, prices and location from scattered files and messages; the sales team answers the same questions again and again.",
-      solution: "Floor plans, unit selection and payment plan in one place. Interested buyers book a visit through the form or WhatsApp.",
+      solution: "Floor plans (as downloadable PDFs), live availability and the payment plan in one place. Buyers pick the apartment they like and ask for a visit; the sales team knows which one before they call.",
     },
     {
       slug: "ates-steakhouse",

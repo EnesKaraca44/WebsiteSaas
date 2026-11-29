@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "description": "Starter kit for a sample business. This text is replaced in every project."
+  },
+  "common": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "language": "Language"
+  },
+  "whatsappMessage": "Hello, I am writing from the Karaca İnşaat website.",
+  "consent": {
+    "title": "Cookie preferences",
+    "text": "We use the cookies the site needs to work. Statistics and advertising cookies run only if you allow them.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "settings": "Settings",
+    "save": "Save my choices",
+    "necessary": "Necessary cookies",
+    "necessaryDesc": "Required for the site to work, cannot be turned off.",
+    "analytics": "Statistics",
+    "analyticsDesc": "Measures anonymously how the site is used.",
+    "marketing": "Advertising",
+    "marketingDesc": "Used for advertising and retargeting.",
+    "reopen": "Cookie preferences"
+  },
+  "form": {
+    "title": "Get free information",
+    "name": "Full name",
+    "phone": "Phone",
+    "message": "Your message (optional)",
+    "consent": "I agree to my details being processed so you can contact me.",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Thank you, we have your request. Our sales team will call you shortly.",
+    "error": "Could not send. Please try again or write on WhatsApp.",
+    "invalid": "Please check the fields."
+  },
+  "notes": {
+    "ai": "Generated with AI",
+    "concept": "Concept work"
+  },
+  "map": {
+    "address": "Address",
+    "hours": "Opening hours",
+    "directions": "Get directions"
+  },
+  "demo": {
+    "heroTitle": "The starter kit works",
+    "heroText": "This page only shows the kit's parts. In real projects it is fully redesigned."
+  }
+}
