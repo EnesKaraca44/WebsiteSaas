@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/kit/config";
+import { formatPhone } from "@/kit/phone";
 import { makeSite, type PageCtx } from "@/kit/site";
 import { Calculator } from "./Calculator";
 import { calcSectors, content, sectorSlugs, type Texts } from "./content";
@@ -122,9 +123,13 @@ function ContactInfoCard({ c }: { c: Texts }) {
       <dl>
         {row(
           i.phone,
-          <a href={`tel:${siteConfig.phone}`} className="hover:text-sky">
-            {siteConfig.phone}
-          </a>,
+          <span className="flex flex-col gap-1">
+            {(siteConfig.phones ?? [siteConfig.phone]).map((p) => (
+              <a key={p} href={`tel:${p}`} className="w-fit hover:text-sky">
+                {formatPhone(p)}
+              </a>
+            ))}
+          </span>,
         )}
         {row(
           i.email,

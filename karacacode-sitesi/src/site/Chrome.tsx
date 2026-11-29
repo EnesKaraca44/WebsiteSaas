@@ -4,6 +4,7 @@ import { ConsentReopenButton } from "@/kit/components/ConsentBanner";
 import { LanguageSwitcher } from "@/kit/components/LanguageSwitcher";
 import { MobileMenu } from "@/kit/components/MobileMenu";
 import { siteConfig } from "@/kit/config";
+import { formatPhone } from "@/kit/phone";
 import type { ChromeProps } from "@/kit/layout";
 import { ActiveLink } from "./ActiveLink";
 import { sectorSlugs, type Texts } from "./content";
@@ -137,9 +138,15 @@ export function Footer({ lang, dict, c }: ChromeProps<Texts>) {
               </a>
             </li>
             <li>
-              <a href={`tel:${siteConfig.phone}`} className="hover:text-ink">
-                <span className="text-dim">{info.phone}:</span> {siteConfig.phone}
-              </a>
+              <span className="text-dim">{info.phone}:</span>{" "}
+              {(siteConfig.phones ?? [siteConfig.phone]).map((p, i) => (
+                <span key={p}>
+                  {i > 0 ? " · " : null}
+                  <a href={`tel:${p}`} className="whitespace-nowrap hover:text-ink">
+                    {formatPhone(p)}
+                  </a>
+                </span>
+              ))}
             </li>
             <li>
               <a href={`mailto:${siteConfig.email}`} className="hover:text-ink">

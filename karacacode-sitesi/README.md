@@ -34,7 +34,9 @@ Her sayfanın İngilizcesi `/en/...` altında.
 
 ## Neyi nereden değiştirirsiniz?
 
-- **Telefon, WhatsApp, e-posta, adres, alan adı:** `src/kit/config.ts` (şu an yer tutucu).
+- **Telefon, WhatsApp, e-posta, adres, alan adı:** `src/kit/config.ts` (alan adı hâlâ yer tutucu).
+  `whatsappNumbers` içinde birden çok hat varsa her ziyaretçi bunlardan birine rastgele yönlenir;
+  aynı ziyaretçi hep aynı hatta düşer (`src/kit/components/WhatsAppSplit.tsx`).
 - **Tüm metinler (TR + EN):** `src/site/content.ts`.
 - **Demo listesi (17 tasarım):** `src/site/works.ts`. Demolar yayına alınınca
   `.env` içine `NEXT_PUBLIC_DEMO_BASE=https://{slug}.alanadiniz.com` yazılır, kartlarda "Siteyi aç" bağlantısı çıkar.

@@ -5,7 +5,10 @@ export type SiteConfig = {
   url: string; // Yayın adresi, sonunda "/" yok
   defaultLocale: "tr" | "en";
   whatsapp: string; // Ülke kodlu, + işaretsiz, boşluksuz. Örn: 905551112233
+  // Birden çok WhatsApp hattı varsa: her ziyaretçi bunlardan birine rastgele yönlenir (bkz. WhatsAppSplit).
+  whatsappNumbers?: string[];
   phone: string; // tel: bağlantısı için. Örn: +905551112233
+  phones?: string[]; // Sitede gösterilen tüm telefonlar; yoksa yalnızca phone gösterilir
   email: string;
   address: { street: string; city: string; country: string };
   geo?: { lat: number; lng: number };

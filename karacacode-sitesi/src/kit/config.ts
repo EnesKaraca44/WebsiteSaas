@@ -1,20 +1,22 @@
 import type { SiteConfig } from "./config-type";
 
-// KaracaCode ajans sitesi. Telefon, e-posta, adres ve alan adı YER TUTUCUDUR:
-// gerçek bilgiler belli olunca yalnızca burada değiştirilir, tüm site güncellenir.
+// KaracaCode ajans sitesi. İletişim bilgileri yalnızca burada değiştirilir, tüm site güncellenir.
+// Alan adı (url) henüz yer tutucu.
 export const siteConfig: SiteConfig = {
   name: "KaracaCode",
   url: "http://localhost:3000",
   defaultLocale: "tr",
-  whatsapp: "905550000000",
-  phone: "+905550000000",
-  email: "merhaba@karacacode.example",
+  whatsapp: "905059841711",
+  // WhatsApp'a yazan her ziyaretçi bu iki hattan birine rastgele düşer (aynı kişi hep aynı hatta).
+  whatsappNumbers: ["905059841711", "905323595414"],
+  phone: "+905059841711",
+  phones: ["+905059841711", "+905323595414"],
+  email: "enes4421@hotmail.com",
   address: {
-    street: "Örnek Mah. Örnek Sok. No: 1",
-    city: "İstanbul",
+    street: "İnönü Mah. Mavigöz Sok. No: 4/A",
+    city: "Yeşilyurt, Malatya",
     country: "TR",
   },
-  geo: { lat: 41.0082, lng: 28.9784 },
   hours: [{ days: "Mo-Fr", opens: "09:30", closes: "18:30" }],
   schemaType: "ProfessionalService",
   analyticsId: undefined,
