@@ -1,13 +1,13 @@
-"use client";
-
-import { useId, useState } from "react";
+import Image from "next/image";
 
 type Props = {
   title: string;
   before: string;
   after: string;
-  procedureDate: string; // ISO. Boşsa görsel yayınlanmaz (yasal kural).
-  photoDate: string; // ISO. Boşsa görsel yayınlanmaz (yasal kural).
+  beforeSrc?: string;
+  afterSrc?: string;
+  procedureDate?: string;
+  photoDate?: string;
   procedureLabel: string;
   photoLabel: string;
   placeholder?: string;
@@ -23,45 +23,52 @@ function formatDate(iso: string, locale: string) {
   });
 }
 
-// Önce/sonra karşılaştırma. Yasal kural: işlem tarihi ve çekim tarihi doldurulmadan görsel gösterilmez.
-export function BeforeAfter({ title, before, after, procedureDate, photoDate, procedureLabel, photoLabel, placeholder, locale }: Props) {
-  const [position, setPosition] = useState(50);
-  const id = useId();
-  if (!procedureDate || !photoDate) return null;
+function PhotoFrame({ src, label, locale }: { src?: string; label: string; locale: string }) {
+  return (
+    <figure className="min-w-0 text-center">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#101e30]">
+        {src ? (
+          <Image src={src} alt={`${label} · ${locale === "tr" ? "yapay zekâ konsept görseli, gerçek hasta değildir" : "AI concept image, not a real patient"}`} fill sizes="(min-width: 768px) 24vw, 46vw" className="object-cover" />
+        ) : (
+          <div className="grid-bg absolute inset-0 flex flex-col items-center justify-center gap-4 p-4 text-center">
+            <div aria-hidden="true" className="flex h-14 w-14 items-center justify-center rounded-full border border-signal/25 bg-navy/70 text-signal/70">
+              <svg viewBox="0 0 32 32" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <rect x="4" y="7" width="24" height="19" rx="3" />
+                <circle cx="16" cy="16" r="4" />
+                <path d="m9 7 2-3h7l2 3M22 11h2" />
+              </svg>
+            </div>
+            <p className="max-w-40 font-mono text-[9px] uppercase leading-relaxed tracking-[0.13em] text-steel">
+              {locale === "tr" ? "Vaka fotoğrafı" : "Case photo"}
+            </p>
+          </div>
+        )}
+      </div>
+      <figcaption className="mt-3 font-display text-sm font-bold uppercase tracking-[0.22em] text-silver">{label}</figcaption>
+    </figure>
+  );
+}
+
+// Real before/after patient imagery is shown only when both photos and dates are provided.
+export function BeforeAfter({ title, before, after, beforeSrc, afterSrc, procedureDate, photoDate, procedureLabel, photoLabel, placeholder, locale }: Props) {
+  const hasPhotoPair = Boolean(beforeSrc && afterSrc);
+  const hasDates = Boolean(procedureDate && photoDate);
+  const showCaseDates = hasPhotoPair && hasDates;
 
   return (
     <figure className="space-y-3">
-      <div className="relative aspect-[4/3] select-none overflow-hidden rounded-xl border border-line">
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#1d3556] to-[#12243a]">
-          <span className="font-display text-3xl text-signal">{after}</span>
+      <div className="grid grid-cols-2 gap-3 rounded-2xl border border-line bg-ink/55 p-3 sm:gap-4 sm:p-4">
+        <PhotoFrame src={beforeSrc} label={before} locale={locale} />
+        <PhotoFrame src={afterSrc} label={after} locale={locale} />
+        <div className="col-span-2 flex flex-col gap-1 border-t border-line pt-3 text-xs text-steel sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-display font-bold uppercase tracking-[0.16em] text-silver">{title}</span>
+          {showCaseDates ? (
+            <span className="font-mono text-[10px] uppercase tracking-wider">
+              {procedureLabel}: {formatDate(procedureDate!, locale)} · {photoLabel}: {formatDate(photoDate!, locale)}
+            </span>
+          ) : placeholder ? <span>{placeholder}</span> : null}
         </div>
-        <div
-          className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#2a3a52] to-[#1a2536]"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-        >
-          <span className="font-display text-3xl text-steel">{before}</span>
-        </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 bg-signal" style={{ left: `${position}%` }} />
-        <label htmlFor={id} className="sr-only">
-          {title}
-        </label>
-        <input
-          id={id}
-          type="range"
-          min={0}
-          max={100}
-          value={position}
-          onChange={(e) => setPosition(Number(e.target.value))}
-          className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
-        />
       </div>
-      <figcaption className="text-sm text-steel">
-        <p className="font-medium text-silver">{title}</p>
-        <p className="font-mono text-xs">
-          {procedureLabel}: {formatDate(procedureDate, locale)} · {photoLabel}: {formatDate(photoDate, locale)}
-        </p>
-        {placeholder ? <p className="mt-1 italic">{placeholder}</p> : null}
-      </figcaption>
     </figure>
   );
 }

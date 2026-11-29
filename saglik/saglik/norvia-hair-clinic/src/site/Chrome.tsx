@@ -6,52 +6,44 @@ import { siteConfig } from "@/kit/config";
 import type { ChromeProps } from "@/kit/layout";
 import type { Texts } from "./content";
 
-// Üstte teknik durum çubuğu (yetki bilgisi), altında logo ve menü.
 export function Header({ lang, dict, c }: ChromeProps<Texts>) {
   return (
-    <header className="sticky top-0 z-40">
-      <p className="bg-ink px-4 py-1.5 text-center font-mono text-[11px] uppercase tracking-widest text-steel">
-        <span aria-hidden="true" className="mr-2 text-signal">
-          ●
-        </span>
-        {c.statusBar}
-      </p>
-      <div className="border-b border-line bg-navy/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4">
-          <Link href={`/${lang}`} className="font-display text-2xl font-bold uppercase tracking-[0.2em]">
-            Norvia
-            <span className="ml-2 hidden font-mono text-[10px] font-normal tracking-[0.3em] text-signal sm:inline">
-              HAIR CLINIC
-            </span>
-          </Link>
-          <nav aria-label="Ana menü" className="hidden items-center gap-5 text-sm xl:flex">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/95 shadow-[0_12px_32px_-26px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-[1600px] items-center justify-between gap-5 px-4 sm:px-6">
+        <Link href={`/${lang}`} aria-label="Norvia Hair Clinic ana sayfa" className="group flex shrink-0 items-center gap-3">
+          <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full border border-signal/70 font-display text-base font-semibold text-signal transition group-hover:bg-signal group-hover:text-ink">N</span>
+          <span className="font-display text-[22px] font-bold uppercase tracking-[0.15em] text-white">Norvia</span>
+          <span className="hidden border-l border-white/15 pl-4 font-mono text-[10px] font-medium tracking-[0.28em] text-signal sm:inline">HAIR CLINIC</span>
+        </Link>
+        <nav aria-label={lang === "tr" ? "Ana menü" : "Main navigation"} className="hidden items-center gap-2.5 2xl:flex">
             {c.nav.items.slice(0, 6).map((l) => (
-              <Link key={l.slug} href={`/${lang}/${l.slug}`} className="whitespace-nowrap text-steel hover:text-signal">
+              <Link key={l.slug} href={`/${lang}/${l.slug}`} className="whitespace-nowrap rounded-md border border-white/15 bg-panel/70 px-3.5 py-3 text-[13px] font-semibold tracking-[0.01em] text-steel shadow-[inset_0_1px_0_rgba(255,255,255,0.045)] transition-all duration-200 hover:-translate-y-0.5 hover:border-signal/70 hover:bg-signal/10 hover:text-white hover:shadow-[0_6px_18px_-12px_rgba(92,200,255,0.55)]">
                 {l.label}
               </Link>
             ))}
-          </nav>
-          <div className="flex items-center gap-4">
-            <LanguageSwitcher current={lang} label={dict.common.language} />
-            <Link
-              href={`/${lang}/iletisim`}
-              className="hidden h-10 items-center whitespace-nowrap rounded-md bg-signal px-5 font-display text-sm font-bold uppercase tracking-widest text-ink hover:bg-silver sm:inline-flex"
-            >
-              {c.nav.cta}
-            </Link>
-            <MobileMenu className="relative xl:hidden">
-              <summary className="flex h-10 cursor-pointer list-none items-center rounded-md border border-line px-4 text-sm">
-                {c.nav.menu}
-              </summary>
-              <nav aria-label="Telefon menüsü" className="absolute right-0 mt-2 w-64 rounded-lg border border-line bg-panel p-2 shadow-2xl">
-                {c.nav.items.map((l) => (
-                  <Link key={l.slug} href={`/${lang}/${l.slug}`} className="block rounded-md px-3 py-3 hover:bg-line">
-                    {l.label}
-                  </Link>
-                ))}
-              </nav>
-            </MobileMenu>
-          </div>
+        </nav>
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+          <LanguageSwitcher current={lang} label={dict.common.language} />
+          <Link
+            href={`/${lang}/iletisim`}
+            className="group hidden h-10 items-center gap-3 whitespace-nowrap rounded-md bg-signal px-5 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-ink shadow-lg shadow-signal/10 transition hover:-translate-y-0.5 hover:bg-white sm:inline-flex"
+          >
+            {c.nav.cta}
+            <span aria-hidden="true" className="text-sm transition-transform group-hover:translate-x-0.5">→</span>
+          </Link>
+          <MobileMenu className="relative xl:hidden">
+            <summary className="flex h-10 cursor-pointer list-none items-center rounded-md border border-white/15 px-4 text-sm font-medium text-white transition hover:border-signal/60 hover:text-signal">
+              {c.nav.menu}
+            </summary>
+            <nav aria-label={lang === "tr" ? "Mobil menü" : "Mobile navigation"} className="absolute right-0 mt-3 w-64 rounded-lg border border-line bg-panel p-2 shadow-2xl shadow-ink/40">
+              {c.nav.items.map((l) => (
+                <Link key={l.slug} href={`/${lang}/${l.slug}`} className="flex items-center justify-between rounded-md border border-transparent px-3 py-3 text-sm text-steel transition hover:border-line hover:bg-line/50 hover:text-white">
+                  {l.label}
+                  <span aria-hidden="true" className="text-signal">→</span>
+                </Link>
+              ))}
+            </nav>
+          </MobileMenu>
         </div>
       </div>
     </header>
@@ -63,7 +55,7 @@ export function Footer({ lang, dict, c }: ChromeProps<Texts>) {
     <footer className="mt-24 border-t border-line bg-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.2fr_1fr_1.6fr]">
         <div>
-          <p className="font-display text-3xl font-bold uppercase tracking-[0.2em]">Norvia</p>
+          <p className="flex items-center gap-3 font-display text-3xl font-bold uppercase tracking-[0.2em]"><span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-signal/60 text-base text-signal">N</span>Norvia</p>
           <p className="font-mono text-[10px] tracking-[0.3em] text-signal">HAIR CLINIC</p>
           <address className="mt-4 not-italic text-steel">
             {siteConfig.address.street}

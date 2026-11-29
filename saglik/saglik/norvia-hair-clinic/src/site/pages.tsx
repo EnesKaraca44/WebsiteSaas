@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { HeroVideo } from "@/kit/components/HeroVideo";
 import { LeadForm } from "@/kit/components/LeadForm";
@@ -49,22 +50,45 @@ function Button({ href, children, ghost = false }: { href: string; children: Rea
   );
 }
 
-function TechniqueGrid({ t }: { t: Texts["techniques"] }) {
+function TechniqueGrid({ t, lang }: { t: Texts["techniques"]; lang: string }) {
   const keys: TechniqueKey[] = ["fue", "dhi", "beard"];
+  const visuals: Record<TechniqueKey, string> = {
+    fue: "/img/norvia-fue-concept.webp",
+    dhi: "/img/norvia-dhi-concept.webp",
+    beard: "/img/norvia-beard-concept.webp",
+  };
   return (
     <ul className="grid gap-5 md:grid-cols-3">
-      {keys.map((k) => (
-        <li key={k} className="rounded-xl border border-line bg-panel p-6">
-          <h3 className="font-display text-3xl font-bold uppercase tracking-wide text-signal">{t.names[k].name}</h3>
-          <p className="mt-3 text-silver">{t.names[k].text}</p>
-          <p className="mt-5 font-mono text-xs uppercase tracking-widest text-steel">{t.steps}</p>
-          <ol className="mt-2 space-y-1 text-sm text-steel">
-            {t.names[k].steps.map((s, i) => (
-              <li key={s}>
-                <span className="font-mono text-signal">0{i + 1}</span> {s}
-              </li>
-            ))}
-          </ol>
+      {keys.map((k, index) => (
+        <li key={k} className="group relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-panel to-[#0c1a2a] p-7 transition duration-300 hover:-translate-y-1 hover:border-signal/60 hover:shadow-xl hover:shadow-black/20">
+          <div className="relative -mx-7 -mt-7 mb-6 overflow-hidden">
+            <Image
+              src={visuals[k]}
+              alt={lang === "tr" ? `${t.names[k].name} için konsept görsel` : `${t.names[k].name} hair restoration concept visual`}
+              width={900}
+              height={900}
+              sizes="(min-width: 768px) 30vw, 100vw"
+              className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            />
+            <span className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-ink/75 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-silver backdrop-blur">
+              {t.steps} · {String(index + 1).padStart(2, "0")}
+            </span>
+            <span className="absolute bottom-3 right-3 rounded-full border border-signal/30 bg-ink/75 px-3 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-signal backdrop-blur">
+              {lang === "tr" ? "Konsept görsel" : "Concept visual"}
+            </span>
+            <span aria-hidden="true" className="absolute right-4 top-3 font-display text-4xl font-bold text-white/70">0{index + 1}</span>
+          </div>
+          <div className="relative">
+            <h3 className="mt-3 font-display text-3xl font-bold uppercase tracking-wide text-signal">{t.names[k].name}</h3>
+            <p className="mt-3 min-h-20 leading-relaxed text-silver">{t.names[k].text}</p>
+            <ol className="mt-6 space-y-3 border-t border-line pt-5 text-sm text-steel">
+              {t.names[k].steps.map((s, i) => (
+                <li key={s} className="flex gap-3">
+                  <span className="font-mono text-signal">0{i + 1}</span> {s}
+                </li>
+              ))}
+            </ol>
+          </div>
         </li>
       ))}
     </ul>
@@ -122,6 +146,8 @@ function BeforeAfterBlock({ ctx }: { ctx: Ctx }) {
           title={item.title}
           before={b.before}
           after={b.after}
+          beforeSrc={item.beforeSrc}
+          afterSrc={item.afterSrc}
           procedureDate={item.procedureDate}
           photoDate={item.photoDate}
           procedureLabel={b.procedureDate}
@@ -176,26 +202,17 @@ function home(ctx: Ctx) {
         fallbackClassName="grid-bg bg-navy"
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
         backdrop={
-          <svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice" className="h-full w-full" role="presentation">
-            <defs>
-              <radialGradient id="nor-glow" cx="80%" cy="45%" r="55%">
-                <stop offset="0" stopColor="#1d4f7a" stopOpacity="0.7" />
-                <stop offset="1" stopColor="#0b1626" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="1200" height="700" fill="url(#nor-glow)" />
-            {[120, 200, 280, 360].map((r) => (
-              <circle key={r} cx="920" cy="320" r={r} fill="none" stroke="#5cc8ff" strokeOpacity={0.35 - r / 1400} strokeWidth="1" strokeDasharray="4 8" />
-            ))}
-            <line x1="920" y1="0" x2="920" y2="700" stroke="#5cc8ff" strokeOpacity="0.15" />
-            <line x1="480" y1="320" x2="1200" y2="320" stroke="#5cc8ff" strokeOpacity="0.15" />
-          </svg>
+          <div
+            className="norvia-hero-visual absolute inset-0 bg-cover bg-center"
+          />
         }
       >
         <Container className="w-full pb-20">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-signal">{c.hero.eyebrow}</p>
-          <h1 className="max-w-3xl font-display text-5xl font-bold uppercase leading-[1] tracking-wide md:text-7xl">{c.hero.title}</h1>
-          <p className="mt-6 max-w-xl text-lg text-silver">{c.hero.text}</p>
+          <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.28em] text-signal">
+            <span aria-hidden="true" className="h-px w-10 bg-signal" />{c.hero.eyebrow}
+          </p>
+          <h1 className="max-w-3xl font-display text-5xl font-bold uppercase leading-[0.98] tracking-wide md:text-7xl">{c.hero.title}</h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-silver">{c.hero.text}</p>
           <div className="mt-9 flex flex-wrap gap-4">
             <Button href={`/${lang}/iletisim`}>{c.hero.cta}</Button>
             <Button href={`/${lang}/greft-hesaplayici`} ghost>
@@ -218,9 +235,53 @@ function home(ctx: Ctx) {
         </Container>
       </div>
 
+      <div className="border-b border-line bg-[#0d1b2d] py-20 md:py-24">
+        <Container className="grid items-center gap-10 md:grid-cols-[1.05fr_.95fr] md:gap-16">
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl shadow-black/30">
+            <Image
+              src="/img/norvia-trichoscopy.webp"
+              alt={lang === "tr" ? "Saç analizi için trikoskopi cihazının konsept görseli" : "Concept image of a trichoscopy device for hair analysis"}
+              width={1000}
+              height={1500}
+              sizes="(min-width: 768px) 42vw, 100vw"
+              className="aspect-[4/3] w-full object-cover md:aspect-[5/4]"
+            />
+            <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-ink/75 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-silver backdrop-blur">
+              {lang === "tr" ? "Konsept ekipman görseli" : "Concept equipment visual"}
+            </span>
+          </div>
+          <div>
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.28em] text-signal">{lang === "tr" ? "Kişiye özel yaklaşım" : "A personal approach"}</p>
+            <h2 className="font-display text-3xl font-bold uppercase leading-tight tracking-wide md:text-5xl">
+              {lang === "tr" ? "Her plan, doğru sorularla başlar." : "Every plan starts with the right questions."}
+            </h2>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-steel">
+              {lang === "tr"
+                ? "Saç ve donör bölge değerlendirmesi, beklentilerin ve izlenecek adımlar tek bir görüşmede netleşir. İlk ekrandan itibaren güven veren, sade bir anlatım."
+                : "Hair and donor area assessment, expectations and next steps come together in one clear consultation. A calm, confident experience from the first screen."}
+            </p>
+            <ul className="mt-8 grid gap-3 text-sm text-silver sm:grid-cols-2">
+              {(lang === "tr"
+                ? ["Kişisel değerlendirme", "Yazılı işlem planı", "Açık süreç adımları", "İşlem sonrası takip"]
+                : ["Personal assessment", "Written procedure plan", "Clear process steps", "Aftercare follow-up"]
+              ).map((item) => (
+                <li key={item} className="flex items-center gap-3 border-t border-line py-3">
+                  <span aria-hidden="true" className="flex h-6 w-6 items-center justify-center rounded-full bg-signal/10 text-signal">✓</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link href={`/${lang}/surec`} className="group mt-7 inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.18em] text-signal hover:text-white">
+              {lang === "tr" ? "Süreci keşfet" : "Explore the process"}
+              <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+            </Link>
+          </div>
+        </Container>
+      </div>
+
       <Container className="py-24">
         <Heading title={c.techniques.title} lead={c.techniques.lead} tag="01" />
-        <TechniqueGrid t={c.techniques} />
+        <TechniqueGrid t={c.techniques} lang={lang} />
       </Container>
 
       <div className="grid-bg border-y border-line py-24">
@@ -257,11 +318,11 @@ export const site = makeSite(content, home, [
   {
     slug: "teknikler",
     title: (c) => c.nav.items[0].label,
-    render: ({ c }) => (
+    render: ({ lang, c }) => (
       <>
         <PageTop title={c.techniques.title} lead={c.techniques.lead} />
         <Container className="py-16">
-          <TechniqueGrid t={c.techniques} />
+          <TechniqueGrid t={c.techniques} lang={lang} />
         </Container>
       </>
     ),
@@ -281,14 +342,23 @@ export const site = makeSite(content, home, [
   {
     slug: "doktor",
     title: (c) => c.nav.items[2].label,
-    render: ({ c }) => (
+    render: ({ lang, c }) => (
       <>
         <PageTop title={c.doctor.title} lead={c.doctor.lead} />
         <Container className="grid gap-12 py-16 md:grid-cols-[1fr_1.6fr]">
           <div>
-            {/* Doktor fotoğrafı yerine baş harfler: yapay zekâ ile sahte doktor görseli yapılmaz. */}
-            <div aria-hidden="true" className="flex aspect-[4/5] items-center justify-center rounded-xl border border-line bg-panel font-display text-8xl font-bold text-signal">
-              ES
+            <div className="relative overflow-hidden rounded-2xl border border-line bg-panel shadow-2xl shadow-black/30">
+              <Image
+                src="/img/norvia-trichoscopy.webp"
+                alt={lang === "tr" ? "Saç analizi cihazını gösteren konsept klinik görseli" : "Concept clinic image showing a hair analysis device"}
+                width={1000}
+                height={1500}
+                sizes="(min-width: 768px) 35vw, 100vw"
+                className="aspect-[4/5] w-full object-cover"
+              />
+              <span className="absolute bottom-4 left-4 rounded-full border border-white/20 bg-ink/75 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-silver backdrop-blur">
+                {lang === "tr" ? "Klinik ekipmanı · konsept" : "Clinic equipment · concept"}
+              </span>
             </div>
             <p className="mt-3 text-sm italic text-steel">{c.doctor.note}</p>
           </div>

@@ -1,13 +1,13 @@
-"use client";
-
-import { useId, useState } from "react";
+import Image from "next/image";
 
 type Props = {
   title: string;
   before: string;
   after: string;
-  procedureDate: string; // ISO. Boşsa görsel yayınlanmaz (yasal kural).
-  photoDate: string; // ISO. Boşsa görsel yayınlanmaz (yasal kural).
+  beforeSrc?: string;
+  afterSrc?: string;
+  procedureDate: string;
+  photoDate: string;
   procedureLabel: string;
   photoLabel: string;
   placeholder?: string;
@@ -23,44 +23,40 @@ function formatDate(iso: string, locale: string) {
   });
 }
 
-// Önce/sonra karşılaştırma. Yasal kural: işlem tarihi ve çekim tarihi doldurulmadan görsel gösterilmez.
-export function BeforeAfter({ title, before, after, procedureDate, photoDate, procedureLabel, photoLabel, placeholder, locale }: Props) {
-  const [position, setPosition] = useState(50);
-  const id = useId();
-  if (!procedureDate || !photoDate) return null;
-
+function PhotoCard({ src, label, locale }: { src?: string; label: string; locale: string }) {
   return (
-    <figure className="space-y-3">
-      <div className="relative aspect-[4/3] select-none overflow-hidden rounded-xl border border-line">
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#eef1f4] to-[#dde3e9]">
-          <span className="font-display text-3xl text-signal">{after}</span>
-        </div>
-        <div
-          className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#dfe4ea] to-[#cdd5de]"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-        >
-          <span className="font-display text-3xl text-steel">{before}</span>
-        </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 w-0.5 bg-signal" style={{ left: `${position}%` }} />
-        <label htmlFor={id} className="sr-only">
-          {title}
-        </label>
-        <input
-          id={id}
-          type="range"
-          min={0}
-          max={100}
-          value={position}
-          onChange={(e) => setPosition(Number(e.target.value))}
-          className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0"
-        />
+    <figure className="min-w-0 text-center">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-mist shadow-sm">
+        {src ? (
+          <Image src={src} alt={`${label} · ${locale === "tr" ? "yapay zekâ konsept görseli" : "AI concept visual"}`} fill sizes="(min-width: 768px) 22vw, 46vw" className="object-cover" />
+        ) : (
+          <div className="grid-bg absolute inset-0 flex items-center justify-center font-mono text-[10px] uppercase tracking-widest text-steel">
+            {locale === "tr" ? "Fotoğraf" : "Photo"}
+          </div>
+        )}
       </div>
-      <figcaption className="text-sm text-steel">
-        <p className="font-medium text-silver">{title}</p>
-        <p className="font-mono text-xs">
-          {procedureLabel}: {formatDate(procedureDate, locale)} · {photoLabel}: {formatDate(photoDate, locale)}
-        </p>
-        {placeholder ? <p className="mt-1 italic">{placeholder}</p> : null}
+      <figcaption className="mt-3 font-display text-sm font-bold uppercase tracking-[0.2em] text-ink">{label}</figcaption>
+    </figure>
+  );
+}
+
+// Concept pairs are prominently disclosed; real clinic cases require authentic photos and dates.
+export function BeforeAfter({ title, before, after, beforeSrc, afterSrc, procedureDate, photoDate, procedureLabel, photoLabel, placeholder, locale }: Props) {
+  const hasDates = Boolean(procedureDate && photoDate);
+  return (
+    <figure className="overflow-hidden rounded-3xl border border-line bg-white p-3 shadow-lg shadow-ink/5 sm:p-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+        <PhotoCard src={beforeSrc} label={before} locale={locale} />
+        <PhotoCard src={afterSrc} label={after} locale={locale} />
+      </div>
+      <figcaption className="mt-4 border-t border-line pt-3">
+        <p className="font-display text-sm font-bold uppercase tracking-[0.13em] text-ink">{title}</p>
+        {hasDates ? (
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-steel">
+            {procedureLabel}: {formatDate(procedureDate, locale)} · {photoLabel}: {formatDate(photoDate, locale)}
+          </p>
+        ) : null}
+        {!hasDates && placeholder ? <p className="mt-1 text-xs leading-relaxed text-steel">{placeholder}</p> : null}
       </figcaption>
     </figure>
   );

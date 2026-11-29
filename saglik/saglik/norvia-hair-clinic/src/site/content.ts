@@ -1,10 +1,7 @@
 // Norvia Hair Clinic: veri ve tüm metinler. KONSEPT ÇALIŞMA, her bilgi örnektir.
-// Yasal kurallar (plan, bölüm 9):
-//  - Türkçe sürümde fiyat, kampanya ve hasta yorumu yok. Paketler/fiyat sadece EN'de.
-//  - Önce/sonra için işlem tarihi ve çekim tarihi şart; filtre/rötuş yok.
-//  - "Sonuçlar kişiden kişiye değişir" uyarısı, son güncelleme tarihi, editör iletişimi.
-//  - Yabancı dil sürümünde HealthTürkiye ve yetki belgesi bilgisi.
-//  - Yapay zekâ ile sahte hasta, sahte doktor veya "sonuç" görseli kullanılmaz.
+// Demo görselleri için: yapay zekâ konsept vaka görselleri her kartta açıkça belirtilir;
+// gerçek hasta fotoğrafı veya gerçek klinik sonucu gibi sunulmaz. Gerçek vakada aynı
+// kişiye ait önce/sonra görselleri, çekim tarihleri ve gerekli yayın izni gerekir.
 import type { Locale } from "@/kit/locales";
 
 // Norwood ölçeği: 7 evre için tahmini greft aralığı. Tanı değildir.
@@ -24,7 +21,6 @@ export type PackageKey = "standard" | "premium" | "vip";
 export type Texts = {
   whatsappMessage: string;
   nav: { items: { slug: string; label: string }[]; cta: string; menu: string };
-  statusBar: string;
   hero: { eyebrow: string; title: string; text: string; cta: string; secondary: string };
   facts: { value: string; label: string }[];
   techniques: {
@@ -54,7 +50,7 @@ export type Texts = {
     procedureDate: string;
     photoDate: string;
     placeholder: string;
-    items: { title: string; procedureDate: string; photoDate: string }[];
+    items: { title: string; beforeSrc?: string; afterSrc?: string; procedureDate?: string; photoDate?: string }[];
   };
   packages?: {
     title: string;
@@ -87,10 +83,9 @@ const tr: Texts = {
     cta: "Ücretsiz analiz",
     menu: "Menü",
   },
-  statusBar: "Sağlık Bakanlığı yetkili klinik · Belge no: 0000 (örnek)",
   hero: {
-    eyebrow: "Şişli, İstanbul · Saç ekimi",
-    title: "Önce analiz, sonra plan.",
+    eyebrow: "İstanbul · Saç ekimi · FUE & DHI",
+    title: "Saç çizgin için yeni bir başlangıç.",
     text: "Saç çizgini, donör bölgeni ve beklentini birlikte değerlendiriyoruz. Kaç greft gerektiğini ve ne zaman ne olacağını baştan yazıyoruz.",
     cta: "Ücretsiz analiz al",
     secondary: "Greft hesapla",
@@ -145,13 +140,16 @@ const tr: Texts = {
   },
   beforeAfter: {
     title: "Önce / Sonra",
-    lead: "Her görselin yanında işlem tarihi ve fotoğraf tarihi yazılır. Görseller filtresiz ve rötuşsuzdur.",
+    lead: "İki konsept vaka çifti · Görseller yerleşim örneği olarak yapay zekâ ile oluşturulmuştur.",
     before: "Önce",
     after: "Sonra",
     procedureDate: "İşlem tarihi",
     photoDate: "Fotoğraf tarihi",
-    placeholder: "Örnek yerleşim. Bu bir hasta görseli değildir; gerçek görseller klinikten alınır.",
-    items: [{ title: "Saç çizgisi (örnek yerleşim)", procedureDate: "2026-02-10", photoDate: "2026-11-12" }],
+    placeholder: "Yapay zekâ konsept görselidir; gerçek hasta veya klinik sonucu değildir.",
+    items: [
+      { title: "Konsept örnek 01", beforeSrc: "/img/norvia-case-01-before.webp", afterSrc: "/img/norvia-case-01-after.webp" },
+      { title: "Konsept örnek 02", beforeSrc: "/img/norvia-case-02-before.webp", afterSrc: "/img/norvia-case-02-after.webp" },
+    ],
   },
   process: {
     title: "Süreç ve seyahat",
@@ -206,10 +204,9 @@ const en: Texts = {
     cta: "Free analysis",
     menu: "Menu",
   },
-  statusBar: "HealthTürkiye authorised clinic · Certificate no: 0000 (example)",
   hero: {
-    eyebrow: "Şişli, Istanbul · Hair transplant",
-    title: "Analysis first, then a plan.",
+    eyebrow: "Istanbul · Hair restoration · FUE & DHI",
+    title: "A new beginning for your hairline.",
     text: "We assess your hairline, your donor area and what you expect, together. We write down how many grafts you need and what happens when, before anything starts.",
     cta: "Get a free analysis",
     secondary: "Calculate grafts",
@@ -264,13 +261,16 @@ const en: Texts = {
   },
   beforeAfter: {
     title: "Before / After",
-    lead: "Every image shows the treatment date and the photo date. Images are unfiltered and unretouched.",
+    lead: "Two concept case pairs · Images are AI-generated layout examples.",
     before: "Before",
     after: "After",
-    procedureDate: "Treatment date",
+    procedureDate: "Procedure date",
     photoDate: "Photo date",
-    placeholder: "Sample layout. This is not a patient image; real images come from the clinic.",
-    items: [{ title: "Hairline (sample layout)", procedureDate: "2026-02-10", photoDate: "2026-11-12" }],
+    placeholder: "AI-generated concept images; not real patients or clinical results.",
+    items: [
+      { title: "Concept example 01", beforeSrc: "/img/norvia-case-01-before.webp", afterSrc: "/img/norvia-case-01-after.webp" },
+      { title: "Concept example 02", beforeSrc: "/img/norvia-case-02-before.webp", afterSrc: "/img/norvia-case-02-after.webp" },
+    ],
   },
   packages: {
     title: "Packages",

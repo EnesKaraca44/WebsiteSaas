@@ -1,4 +1,4 @@
-:HL["/demo/norvia-hair-clinic/_next/static/chunks/17p8kxpijx5k9.css","style"]
+:HL["/demo/norvia-hair-clinic/_next/static/chunks/1-om27mg09_3k.css","style"]
 :HL["/demo/norvia-hair-clinic/_next/static/media/0b6af6f8fba7540b-s.p.3lswex48iwfpe.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/norvia-hair-clinic/_next/static/media/48eea41d8317494f-s.p.0wiir8udbzjvx.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/demo/norvia-hair-clinic/_next/static/media/4e437607573e1075-s.p.2fz20jxmyia8o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -12,4 +12,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"page","t":"d","k":"doktor","s":[]},"h":64,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"tr","s":["api"]},"h":48,"c":"$Q2"}]]
-0:{"b":"DYR_gnP-KS6iGRi23mQx9","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"vg3-CAI-v3sdc_GoARNTR","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

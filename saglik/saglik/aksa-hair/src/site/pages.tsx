@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { HeroVideo } from "@/kit/components/HeroVideo";
 import { LeadForm } from "@/kit/components/LeadForm";
@@ -14,61 +15,39 @@ function Container({ children, className = "" }: { children: ReactNode; classNam
   return <div className={`mx-auto max-w-6xl px-4 ${className}`}>{children}</div>;
 }
 
-function PageTop({ title, lead }: { title: string; lead?: string }) {
+function PageTop({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return (
     <Container className="pb-6 pt-16 md:pt-24">
+      <p className="mb-5 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-signal">
+        <span aria-hidden="true" className="h-px w-8 bg-signal" />{eyebrow}
+      </p>
       <h1 className="font-display text-5xl font-black tracking-tight md:text-7xl">{title}</h1>
       {lead ? <p className="mt-5 max-w-2xl text-xl text-steel">{lead}</p> : null}
     </Container>
   );
 }
 
-// Şematik baş çizimi: önden, üstten, yandan. Gerçek kişi görseli değildir.
-function AngleDrawing({ view }: { view: "front" | "top" | "side" }) {
-  return (
-    <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
-      <rect width="120" height="120" rx="16" fill="#f3f5f7" />
-      {view === "front" ? (
-        <>
-          <ellipse cx="60" cy="62" rx="26" ry="34" fill="#d9f3ea" stroke="#0a7f5f" strokeWidth="2" />
-          <path d="M34 50 Q60 18 86 50" stroke="#0a7f5f" strokeWidth="3" fill="none" strokeDasharray="4 4" />
-          <circle cx="50" cy="62" r="2.5" fill="#0a7f5f" />
-          <circle cx="70" cy="62" r="2.5" fill="#0a7f5f" />
-        </>
-      ) : null}
-      {view === "top" ? (
-        <>
-          <ellipse cx="60" cy="62" rx="30" ry="34" fill="#d9f3ea" stroke="#0a7f5f" strokeWidth="2" />
-          <path d="M54 22 L60 14 L66 22Z" fill="#0a7f5f" />
-          <circle cx="60" cy="68" r="12" fill="none" stroke="#0a7f5f" strokeWidth="2.5" strokeDasharray="4 4" />
-        </>
-      ) : null}
-      {view === "side" ? (
-        <>
-          <path d="M44 34 Q80 24 88 60 Q92 84 66 92 Q46 96 42 76 Q36 52 44 34Z" fill="#d9f3ea" stroke="#0a7f5f" strokeWidth="2" />
-          <ellipse cx="62" cy="62" rx="5" ry="9" fill="none" stroke="#0a7f5f" strokeWidth="2" />
-          <path d="M50 42 Q70 34 82 52" stroke="#0a7f5f" strokeWidth="3" fill="none" strokeDasharray="4 4" />
-        </>
-      ) : null}
-    </svg>
-  );
-}
-
 function PhotoGuide({ c }: { c: Texts }) {
   const t = c.photos;
   const wa = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(c.photoMessage)}`;
+  const photos = {
+    front: "/img/aksa-photo-front.webp",
+    top: "/img/aksa-photo-top.webp",
+    side: "/img/aksa-photo-side.webp",
+  };
   return (
     <div>
       <ul className="grid gap-6 md:grid-cols-3">
         {t.angles.map((a, i) => (
-          <li key={a.title} className="rounded-3xl bg-mist p-5">
-            <div className="aspect-square">
-              <AngleDrawing view={a.view} />
+          <li key={a.title} className="group overflow-hidden rounded-3xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <Image src={photos[a.view]} alt={a.title} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+              <span className="absolute left-4 top-4 rounded-full bg-ink/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-white">0{i + 1}</span>
             </div>
-            <h3 className="mt-4 font-display text-2xl font-bold">
-              <span className="text-signal">0{i + 1}</span> {a.title}
-            </h3>
-            <p className="mt-1 text-steel">{a.text}</p>
+            <div className="p-5">
+              <h3 className="font-display text-2xl font-bold">{a.title}</h3>
+              <p className="mt-1 text-steel">{a.text}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -105,6 +84,85 @@ function Steps({ t }: { t: Texts["steps"] }) {
   );
 }
 
+function Highlights({ ctx }: { ctx: Ctx }) {
+  const { lang, c } = ctx;
+  return (
+    <section className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+      <div>
+        <p className="mb-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-signal"><span aria-hidden="true" className="h-px w-8 bg-signal" />{c.highlights.eyebrow}</p>
+        <h2 className="font-display text-4xl font-black tracking-tight md:text-5xl">{c.highlights.title}</h2>
+        <p className="mt-4 max-w-lg text-lg leading-relaxed text-steel">{c.highlights.lead}</p>
+      </div>
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {c.highlights.items.map((item) => (
+          <li key={item.slug}>
+            <Link href={`/${lang}/${item.slug}`} className="group flex h-full min-h-52 flex-col rounded-3xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-signal hover:shadow-xl">
+              <span className="font-mono text-xs font-bold tracking-[0.2em] text-signal">{item.number}</span>
+              <h3 className="mt-7 font-display text-2xl font-bold">{item.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-steel">{item.text}</p>
+              <span aria-hidden="true" className="mt-auto pt-5 font-bold text-signal transition group-hover:translate-x-1">→</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Methods({ t }: { t: Texts["methods"] }) {
+  return (
+    <div>
+      <ul className="grid gap-6 md:grid-cols-2">
+        {t.items.map((item) => (
+          <li key={item.name} className="overflow-hidden rounded-3xl bg-ink text-white">
+            <div className="border-b border-white/15 px-7 py-5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-soft">{item.name}</div>
+            <div className="p-7 md:p-9">
+              <h2 className="font-display text-3xl font-black">{item.title}</h2>
+              <p className="mt-4 leading-relaxed text-white/75">{item.text}</p>
+              <ul className="mt-7 space-y-3">
+                {item.points.map((point) => <li key={point} className="flex gap-3 text-sm"><span className="text-soft">✳</span>{point}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 rounded-2xl border border-line bg-mist p-5 text-sm leading-relaxed text-steel">{t.notice}</p>
+    </div>
+  );
+}
+
+function ClinicPrinciples({ t }: { t: Texts["clinic"] }) {
+  return (
+    <div>
+      <ul className="grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2">
+        {t.items.map((item, i) => (
+          <li key={item.title} className="bg-white p-7 md:p-9">
+            <span className="font-mono text-xs font-bold tracking-[0.2em] text-signal">0{i + 1}</span>
+            <h2 className="mt-5 font-display text-2xl font-bold">{item.title}</h2>
+            <p className="mt-3 leading-relaxed text-steel">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-sm leading-relaxed text-steel">{t.note}</p>
+    </div>
+  );
+}
+
+function FaqList({ t }: { t: Texts["faq"] }) {
+  return (
+    <div className="divide-y divide-line border-y border-line">
+      {t.items.map((item, i) => (
+        <details key={item.question} className="group py-6" open={i === 0}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-display text-xl font-bold marker:hidden md:text-2xl">
+            {item.question}<span aria-hidden="true" className="text-2xl text-signal transition group-open:rotate-45">+</span>
+          </summary>
+          <p className="mt-4 max-w-3xl leading-relaxed text-steel">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
 function AssessForm({ ctx }: { ctx: Ctx }) {
   const { lang, dict, c } = ctx;
   return (
@@ -130,13 +188,15 @@ function BeforeAfterBlock({ ctx }: { ctx: Ctx }) {
   const { lang, c } = ctx;
   const b = c.beforeAfter;
   return (
-    <div className="max-w-2xl">
+    <div className="grid gap-7 md:grid-cols-2">
       {b.items.map((item) => (
         <BeforeAfter
           key={item.title}
           title={item.title}
           before={b.before}
           after={b.after}
+          beforeSrc={item.beforeSrc}
+          afterSrc={item.afterSrc}
           procedureDate={item.procedureDate}
           photoDate={item.photoDate}
           procedureLabel={b.procedureDate}
@@ -179,7 +239,7 @@ function home(ctx: Ctx) {
   const { lang, dict, c } = ctx;
   return (
     <>
-      {/* Hero: solda başlık, sağda değerlendirme formu (en üstte, plan gereği) */}
+      {/* İnsan görseli ilk ekranda yer alır; değerlendirme formuna CTA ile gidilir. */}
       <HeroVideo
         // Gerçek klinik videosu gelince: desktopSrc="/video/acilis-16x9.mp4"
         //                                mobileSrc="/video/acilis-9x16.mp4"
@@ -187,26 +247,36 @@ function home(ctx: Ctx) {
         fallbackClassName="bg-mist"
         aiNote={siteConfig.aiVideoNote ? dict.notes.ai : undefined}
         backdrop={
-          <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" className="h-full w-full" role="presentation">
-            <rect width="1200" height="700" fill="#f3f5f7" />
-            <circle cx="260" cy="560" r="320" fill="#d9f3ea" opacity="0.7" />
-            <circle cx="980" cy="120" r="200" fill="#e7edf2" />
-            <path d="M0 640 Q300 560 600 620 T1200 590 V700 H0Z" fill="#e1e5ea" />
-          </svg>
+          <>
+            <Image src="/img/aksa-hero-model.webp" alt="" fill priority sizes="100vw" className="object-cover object-[62%_center]" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-white/10" />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-white/70 via-transparent to-white/10" />
+          </>
         }
       >
-        <Container className="grid w-full items-center gap-10 py-14 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-signal">{c.hero.eyebrow}</p>
-            <h1 className="font-display text-5xl font-black leading-[1] tracking-tight md:text-7xl">{c.hero.title}</h1>
-            <p className="mt-6 max-w-lg text-xl text-steel">{c.hero.text}</p>
+        <Container className="grid w-full items-center gap-8 py-14 md:min-h-[78svh] md:grid-cols-[1.15fr_.85fr] lg:gap-14">
+          <div className="max-w-2xl">
+            <p className="mb-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.18em] text-signal"><span aria-hidden="true" className="h-px w-8 bg-signal" />{c.hero.eyebrow}</p>
+            <h1 className="font-display text-5xl font-black leading-[.98] tracking-tight md:text-7xl">{c.hero.title}</h1>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-steel md:text-xl">{c.hero.text}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/${lang}/iletisim`} className="inline-flex h-12 items-center rounded-full bg-signal px-7 font-bold text-white shadow-lg shadow-signal/20 transition hover:-translate-y-0.5 hover:bg-ink">{c.nav.cta}</Link>
+              <Link href={`/${lang}/nasil-calisir`} className="inline-flex h-12 items-center rounded-full border border-line bg-white/80 px-7 font-bold text-ink transition hover:border-signal hover:text-signal">{c.steps.title}</Link>
+            </div>
+            <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.14em] text-steel">FUE · DHI · {lang === "tr" ? "Kişiye özel ön değerlendirme" : "Personal assessment"}</p>
           </div>
-          <div className="rounded-3xl bg-paper p-7 shadow-xl ring-1 ring-line">
+          <div className="max-w-sm justify-self-end rounded-3xl border border-white/70 bg-white/90 p-6 shadow-2xl shadow-ink/15 backdrop-blur sm:p-8">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-signal">{lang === "tr" ? "İlk adım" : "Start here"}</p>
+            <h2 className="mt-3 font-display text-3xl font-black">{c.assess.title}</h2>
             <p className="mb-4 text-steel">{c.assess.lead}</p>
-            <AssessForm ctx={ctx} />
+            <Link href={`/${lang}/iletisim`} className="inline-flex h-11 w-full items-center justify-center rounded-full bg-ink px-6 text-sm font-bold text-white transition hover:bg-signal">{c.assess.submit} <span aria-hidden="true" className="ml-2">→</span></Link>
           </div>
         </Container>
       </HeroVideo>
+
+      <Container className="py-20 md:py-28">
+        <Highlights ctx={ctx} />
+      </Container>
 
       <Container className="py-24">
         <h2 className="mb-10 font-display text-4xl font-black tracking-tight md:text-5xl">{c.steps.title}</h2>
@@ -227,33 +297,64 @@ function home(ctx: Ctx) {
         <BeforeAfterBlock ctx={ctx} />
       </Container>
 
-      <Container className="pb-4">
-        <MapBlock site={siteConfig} labels={dict.map} />
-        <p className="mt-10">
-          <Link href={`/${lang}/nasil-calisir`} className="font-bold text-signal underline underline-offset-4">
-            {c.steps.title} →
-          </Link>
-        </p>
-      </Container>
+      <div className="bg-mist py-20 md:py-24">
+        <Container className="grid gap-12 md:grid-cols-2 md:items-start">
+          <div className="rounded-3xl bg-white p-7 shadow-xl sm:p-9">
+            <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-signal">{c.hero.eyebrow}</p>
+            <AssessForm ctx={ctx} />
+          </div>
+          <MapBlock site={siteConfig} labels={dict.map} />
+        </Container>
+      </div>
     </>
   );
 }
 
 export const site = makeSite(content, home, [
   {
+    slug: "yontemler",
+    title: (c) => c.methods.title,
+    render: (ctx) => (
+      <>
+        <PageTop eyebrow={ctx.lang === "tr" ? "SAÇ EKİMİ TEKNİKLERİ" : "HAIR RESTORATION · TECHNIQUES"} title={ctx.c.methods.title} lead={ctx.c.methods.lead} />
+        <Container className="py-12"><Methods t={ctx.c.methods} /></Container>
+      </>
+    ),
+  },
+  {
     slug: "nasil-calisir",
     title: (c) => c.steps.title,
-    render: ({ c }) => (
+    render: (ctx) => (
       <>
-        <PageTop title={c.steps.title} lead={c.steps.lead} />
+        <PageTop eyebrow={ctx.lang === "tr" ? "TEDAVİ SÜRECİ" : "TREATMENT JOURNEY"} title={ctx.c.steps.title} lead={ctx.c.steps.lead} />
         <Container className="space-y-20 py-12">
-          <Steps t={c.steps} />
+          <Steps t={ctx.c.steps} />
           <div>
-            <h2 className="font-display text-4xl font-black tracking-tight">{c.photos.title}</h2>
-            <p className="mb-8 mt-3 max-w-2xl text-lg text-steel">{c.photos.lead}</p>
-            <PhotoGuide c={c} />
+            <h2 className="font-display text-4xl font-black tracking-tight">{ctx.c.photos.title}</h2>
+            <p className="mb-8 mt-3 max-w-2xl text-lg text-steel">{ctx.c.photos.lead}</p>
+            <PhotoGuide c={ctx.c} />
           </div>
         </Container>
+      </>
+    ),
+  },
+  {
+    slug: "klinik",
+    title: (c) => c.clinic.title,
+    render: (ctx) => (
+      <>
+        <PageTop eyebrow={ctx.lang === "tr" ? "AKSA HAIR · KLİNİK" : "AKSA HAIR · THE CLINIC"} title={ctx.c.clinic.title} lead={ctx.c.clinic.lead} />
+        <Container className="py-12"><ClinicPrinciples t={ctx.c.clinic} /></Container>
+      </>
+    ),
+  },
+  {
+    slug: "sss",
+    title: (c) => c.faq.title,
+    render: (ctx) => (
+      <>
+        <PageTop eyebrow={ctx.lang === "tr" ? "BİLGİ MERKEZİ" : "PATIENT INFORMATION"} title={ctx.c.faq.title} lead={ctx.c.faq.lead} />
+        <Container className="py-12"><FaqList t={ctx.c.faq} /></Container>
       </>
     ),
   },
@@ -262,7 +363,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.beforeAfter.title,
     render: (ctx) => (
       <>
-        <PageTop title={ctx.c.beforeAfter.title} lead={ctx.c.beforeAfter.lead} />
+        <PageTop eyebrow={ctx.lang === "tr" ? "ÖRNEK GÖRSELLER" : "VISUAL EXAMPLES"} title={ctx.c.beforeAfter.title} lead={ctx.c.beforeAfter.lead} />
         <Container className="py-12">
           <BeforeAfterBlock ctx={ctx} />
         </Container>
@@ -275,7 +376,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.packages?.title ?? "",
     render: ({ c }) => (
       <>
-        <PageTop title={c.packages?.title ?? ""} lead={c.packages?.lead} />
+        <PageTop eyebrow="INTERNATIONAL PATIENTS" title={c.packages?.title ?? ""} lead={c.packages?.lead} />
         <Container className="py-12">
           <PackageCards c={c} />
         </Container>
@@ -287,7 +388,7 @@ export const site = makeSite(content, home, [
     title: (c) => c.contact.title,
     render: (ctx) => (
       <>
-        <PageTop title={ctx.c.contact.title} lead={ctx.c.contact.lead} />
+        <PageTop eyebrow={ctx.lang === "tr" ? "İLETİŞİM" : "CONTACT"} title={ctx.c.contact.title} lead={ctx.c.contact.lead} />
         <Container className="grid gap-14 py-12 md:grid-cols-2">
           <div className="rounded-3xl bg-mist p-7">
             <AssessForm ctx={ctx} />
