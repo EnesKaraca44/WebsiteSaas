@@ -10,7 +10,7 @@ export type Work = {
   sector: SectorKey;
   style: StyleKey;
   main: boolean; // ana demo mu, varyasyon mu
-  appDemo?: boolean; // ayrı bir mobil uygulama demosu mu
+  appDemo?: "driving" | "preschool"; // ayrı bir mobil uygulama demosu mu
   demoPath?: string; // uygulama demosu gibi özel statik önizleme yolu
   colors: [string, string, string]; // telefon önizlemesi: zemin, vurgu, yazı
   pages: number;
@@ -37,7 +37,8 @@ export const works: Work[] = [
   { slug: "beyaz-kosk", name: "Beyaz Köşk", sector: "dugun", style: "light", main: false, colors: ["#ffffff", "#1f3a5f", "#1f3a5f"], pages: 5 },
   { slug: "ucurtma-anaokulu", name: "Uçurtma Kreş & Anaokulu", sector: "kres", style: "warm", main: true, colors: ["#fff8ee", "#2f5fd0", "#1f2b45"], pages: 7 },
   { slug: "serit-surucu-kursu", name: "Şerit Sürücü Kursu", sector: "surucu", style: "dark", main: true, colors: ["#14161b", "#ffc400", "#f3f1ec"], pages: 1 },
-  { slug: "serit-mobil-uygulama-demo", name: "Şerit Mobil Uygulama", sector: "surucu", style: "dark", main: false, appDemo: true, demoPath: "/apps/serit-mobil-uygulama-demo/index.html", colors: ["#15171c", "#ffc928", "#f7f7f5"], pages: 1 },
+  { slug: "serit-mobil-uygulama-demo", name: "Şerit Mobil Uygulama", sector: "surucu", style: "dark", main: false, appDemo: "driving", demoPath: "/apps/serit-mobil-uygulama-demo/index.html", colors: ["#15171c", "#ffc928", "#f7f7f5"], pages: 1 },
+  { slug: "ucurtma-aile-uygulamasi-demo", name: "Uçurtma Aile Uygulaması", sector: "kres", style: "warm", main: false, appDemo: "preschool", demoPath: "/apps/ucurtma-aile-uygulamasi-demo/index.html", colors: ["#fff8ee", "#2f5fd0", "#1f2b45"], pages: 1 },
 ];
 
 // Örnek siteler bu sitenin içinde /demo/<slug>/<dil> adresinde durur ("npm run demos" üretir).

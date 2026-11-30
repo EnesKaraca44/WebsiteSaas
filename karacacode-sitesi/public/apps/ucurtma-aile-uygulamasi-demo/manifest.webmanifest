@@ -1,0 +1,11 @@
+{
+  "name": "Uçurtma Aile — Kreş Uygulaması",
+  "short_name": "Uçurtma Aile",
+  "description": "Aileler için günlük akış, okul duyuruları ve etkinlik takvimi.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8ee",
+  "theme_color": "#fff8ee",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
