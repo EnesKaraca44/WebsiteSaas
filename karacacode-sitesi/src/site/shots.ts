@@ -16,6 +16,7 @@ const demoBase = process.env.NEXT_PUBLIC_DEMO_BASE;
 export const liveDemos: Record<string, boolean> = Object.fromEntries(
   works.map((w) => [
     w.slug,
-    Boolean(demoBase && /^https:\/\//.test(demoBase)) || existsSync(path.join(process.cwd(), "public", "demo", w.slug, "tr.html")),
+    Boolean(demoBase && /^https:\/\//.test(demoBase)) ||
+      (w.demoPath ? existsSync(path.join(process.cwd(), "public", w.demoPath.replace(/^\/+/, ""))) : existsSync(path.join(process.cwd(), "public", "demo", w.slug, "tr.html"))),
   ]),
 );

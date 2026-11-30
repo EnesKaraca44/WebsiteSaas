@@ -21,7 +21,40 @@ type CardProps = {
   newTab: string;
 };
 
-// Örnek site kartı: büyük ekran görüntüsü, "Siteyi gez", "Bu tasarımı istiyorum", "Telefonda gör".
+function AppPreview({ name }: { name: string }) {
+  return (
+    <div className="flex h-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#20242c] to-[#0b0d11]" role="img" aria-label={`${name} mobil uygulama önizlemesi`}>
+      <div className="relative h-[98%] aspect-[390/844] overflow-hidden rounded-[18px] border-[4px] border-[#05080e] bg-[#15171c] p-[5%] text-white shadow-[0_16px_36px_rgba(0,0,0,.6)]">
+        <div className="absolute left-1/2 top-0 h-[4%] w-[35%] -translate-x-1/2 rounded-b-lg bg-[#05080e]" />
+        <div className="flex h-[12%] items-end justify-between border-b border-white/10 pb-[4%]">
+          <span className="flex items-center gap-1.5 text-[7px] font-extrabold tracking-[.14em]"><i className="h-4 w-4 rounded bg-[#ffc928]" /> ŞERİT</span>
+          <span className="h-4 w-4 rounded-full bg-white/10" />
+        </div>
+        <div className="pt-[7%]">
+          <span className="text-[6px] text-white/55">30 Kasım · Pazartesi</span>
+          <p className="mt-1 text-[11px] font-extrabold leading-tight">Merhaba, Ece <span className="text-[#ffc928]">✦</span></p>
+        </div>
+        <div className="mt-[7%] rounded-lg border border-white/10 bg-[#22262e] p-[6%]">
+          <div className="flex justify-between text-[6px] text-white/65"><span>B SINIFI YOLCULUĞUN</span><b className="text-[#ffc928]">%68</b></div>
+          <div className="mt-2 h-1 rounded-full bg-white/10"><div className="h-full w-[68%] rounded-full bg-[#ffc928]" /></div>
+          <span className="mt-1 block text-[5px] text-white/50">12 / 18 konu tamamlandı</span>
+        </div>
+        <p className="mb-[3%] mt-[8%] text-[7px] font-bold">Kaldığın yerden</p>
+        <div className="flex gap-2 rounded-lg border border-white/10 bg-[#22262e] p-[4%]">
+          <span className="flex h-9 w-10 items-center justify-center rounded bg-[#ffc928] text-[10px] text-[#15171c]">▶</span>
+          <span className="pt-1 text-[6px] leading-tight"><b className="block text-[#ffc928]">TRAFİK · 04. DERS</b><span className="mt-1 block">Trafik işaretleri<br/>ve anlamları</span></span>
+        </div>
+        <div className="mt-[6%] grid grid-cols-2 gap-2">
+          <span className="rounded-lg border border-white/10 bg-[#22262e] p-[8%] text-[5px] text-white/55">GÜNLÜK SERİ<b className="mt-1 block text-[9px] text-white">5 gün</b></span>
+          <span className="rounded-lg border border-white/10 bg-[#22262e] p-[8%] text-[5px] text-white/55">DOĞRU CEVAP<b className="mt-1 block text-[9px] text-white">%84</b></span>
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex h-[12%] items-center justify-around border-t border-white/10 bg-[#191b20] text-center text-[5px] text-[#ffc928]">⌂　 ANA SAYFA　　 ▤　 DERSLER　　 ✓　 SINAV　　 ⌖　 PARKUR</div>
+      </div>
+    </div>
+  );
+}
+
+// Örnek site veya mobil uygulama kartı; her biri kendi bağımsız demosunu açar.
 export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMobile, hasDemo, lang, newTab }: CardProps) {
   const [phone, setPhone] = useState(false);
   const url = hasDemo ? demoUrl(w, lang) : null;
@@ -36,7 +69,9 @@ export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMob
             </span>
           </a>
         ) : null}
-        {phone && hasMobile ? (
+        {w.appDemo ? (
+          <AppPreview name={w.name} />
+        ) : phone && hasMobile ? (
           <div className="flex h-full items-center justify-center bg-gradient-to-b from-card to-lowest">
             <div className="relative aspect-[390/844] h-[92%] overflow-hidden rounded-[14px] border-[4px] border-[#05080e] shadow-lg">
               <Image src={`/works/${w.slug}-m.jpg`} alt={`${w.name} — telefon görünümü`} fill sizes="180px" className="object-cover object-top" />
@@ -50,9 +85,7 @@ export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMob
       <div className="flex flex-1 flex-col p-5">
         <p className="text-sm font-semibold text-sky">{sectorName}</p>
         <h3 className="mt-1 font-display text-xl font-semibold tracking-tight text-ink">{w.name}</h3>
-        <p className="mt-1 text-sm text-dim">
-          {t.styles[w.style]} · {w.pages === 1 ? t.onePage : `${w.pages} ${pagesLabel}`}
-        </p>
+        <p className="mt-1 text-sm text-dim">{w.appDemo ? t.appDemo : `${t.styles[w.style]} · ${w.pages === 1 ? t.onePage : `${w.pages} ${pagesLabel}`}`}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
           {url ? (
             <a
@@ -62,7 +95,7 @@ export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMob
               title={newTab}
               className="inline-flex h-10 items-center gap-1.5 rounded bg-sky px-4 text-sm font-semibold text-on-sky transition-colors hover:bg-sky-soft"
             >
-              {t.live}
+              {w.appDemo ? t.appLive : t.live}
               <Icon name="arrow" className="h-3.5 w-3.5" />
             </a>
           ) : null}

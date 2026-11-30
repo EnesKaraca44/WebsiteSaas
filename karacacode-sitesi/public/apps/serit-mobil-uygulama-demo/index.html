@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15171c" />
+    <meta name="description" content="Şerit Sürücü Kursu mobil uygulama demo önizlemesi." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Şerit Mobil — Sürücü Kursu Uygulaması</title>
+  </head>
+  <body>
+    <main class="showcase">
+      <section class="intro" aria-labelledby="intro-title">
+        <a class="brand" href="#" aria-label="Şerit Mobil ana sayfa">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>ŞERİT<span class="brand-dot">.</span></span>
+        </a>
+        <p class="eyebrow"><span></span> SÜRÜCÜ KURSU MOBİL UYGULAMASI</p>
+        <h1 id="intro-title">Yola<br />hazır ol<span>.</span></h1>
+        <p class="intro-copy">Derslerin, sınav hazırlığın ve direksiyon pratiğin tek yerde. Şerit Mobil’i keşfet.</p>
+        <div class="feature-list" aria-label="Uygulama özellikleri">
+          <div><span class="feature-icon">▶</span><span><strong>Video dersler</strong><small>Trafik, motor ve ilk yardım</small></span></div>
+          <div><span class="feature-icon">✓</span><span><strong>Deneme sınavları</strong><small>Soruları çöz, ilerlemeni gör</small></span></div>
+          <div><span class="feature-icon">↗</span><span><strong>Direksiyon parkurları</strong><small>Adım adım sınav rotaları</small></span></div>
+        </div>
+        <p class="hint"><span class="hint-dot"></span> Ekranın altındaki menüden uygulamayı deneyebilirsin</p>
+      </section>
+
+      <section class="device-stage" aria-label="Telefon uygulama önizlemesi">
+        <div class="stage-glow" aria-hidden="true"></div>
+        <div class="preview-shell">
+        <div class="preview-column phone-column">
+        <p class="preview-label"><span>01</span> TELEFON UYGULAMASI</p>
+        <div class="phone" id="phone-preview">
+          <div class="phone-button phone-button-right" aria-hidden="true"></div>
+          <div class="phone-button phone-button-left" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <div class="status-bar"><span id="clock">09:41</span><span class="status-right"><span>●●●</span><span>◔</span><span class="battery"><i></i></span></span></div>
+            <header class="app-header">
+              <a class="app-brand" href="#home" data-go="home"><span class="mini-mark"><i></i><i></i><i></i></span><span>ŞERİT</span></a>
+              <button class="avatar" type="button" aria-label="Profil">E</button>
+            </header>
+            <div class="app-content" id="app-content" aria-live="polite"></div>
+            <nav class="tab-bar" aria-label="Uygulama menüsü">
+              <button class="tab active" type="button" data-tab="home" aria-label="Ana sayfa"><span class="tab-icon">⌂</span><span>Ana sayfa</span></button>
+              <button class="tab" type="button" data-tab="lessons" aria-label="Dersler"><span class="tab-icon">▤</span><span>Dersler</span></button>
+              <button class="tab" type="button" data-tab="exam" aria-label="Sınav"><span class="tab-icon">✓</span><span>Sınav</span></button>
+              <button class="tab" type="button" data-tab="routes" aria-label="Parkurlar"><span class="tab-icon">⌖</span><span>Parkurlar</span></button>
+            </nav>
+          </div>
+        </div>
+        </div>
+        </div>
+      </section>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Şerit Mobil — Sürücü Kursu",
+  "short_name": "Şerit Mobil",
+  "description": "Sürücü kursu dersleri, deneme sınavları ve direksiyon parkurları.",
+  "lang": "tr-TR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#15171c",
+  "theme_color": "#15171c",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
