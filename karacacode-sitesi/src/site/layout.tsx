@@ -2,6 +2,7 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { makeLayout } from "@/kit/layout";
 import { Footer, Header } from "./Chrome";
 import { content } from "./content";
+import { themeScript } from "./theme";
 
 // latin-ext şart: ğ, ş, ı, İ gibi Türkçe harfler bu alt kümede.
 const display = Plus_Jakarta_Sans({
@@ -26,4 +27,5 @@ export const layout = makeLayout({
   Footer,
   description: (c) => c.corp.hero.text,
   whatsappMessage: (c) => c.whatsappMessage,
+  headScript: themeScript,
 });

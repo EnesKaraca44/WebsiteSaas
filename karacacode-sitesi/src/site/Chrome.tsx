@@ -7,17 +7,27 @@ import { siteConfig } from "@/kit/config";
 import { formatPhone } from "@/kit/phone";
 import type { ChromeProps } from "@/kit/layout";
 import { ActiveLink } from "./ActiveLink";
+import { ThemeToggle } from "./ThemeToggle";
 import { sectorSlugs, type Texts } from "./content";
 import { Container, Icon } from "./ui";
 import type { SectorKey } from "./works";
 
 const sectorKeys = Object.keys(sectorSlugs) as SectorKey[];
 
-// Logo: public/brand/karaca-code-logo-koyu-zemin.svg (koyu zemin için açık renkli, kenar boşluğu kırpılmış kopya).
-// Açık zemin için orijinali: public/brand/karaca-code-logo-acik-zemin.svg
+// Logo temaya göre değişir: açık temada karaca-code-logo-acik-zemin-kirpik.svg (lacivert yazı),
+// koyu temada karaca-code-logo-koyu-zemin.svg (beyaz yazı). İkisi de kenar boşluğu kırpılmış kopyadır.
 function Logo({ lang, className = "h-10 sm:h-12 md:h-[60px] xl:h-14 2xl:h-[60px]" }: { lang: string; className?: string }) {
   return (
     <Link href={`/${lang}`} className="flex shrink-0 items-center" aria-label={`${siteConfig.name} — ana sayfa`}>
+      <Image
+        src="/brand/karaca-code-logo-acik-zemin-kirpik.svg"
+        alt={siteConfig.name}
+        width={571}
+        height={132}
+        unoptimized
+        priority
+        className={`w-auto dark:hidden ${className}`}
+      />
       <Image
         src="/brand/karaca-code-logo-koyu-zemin.svg"
         alt={siteConfig.name}
@@ -25,7 +35,7 @@ function Logo({ lang, className = "h-10 sm:h-12 md:h-[60px] xl:h-14 2xl:h-[60px]
         height={132}
         unoptimized
         priority
-        className={`w-auto ${className}`}
+        className={`hidden w-auto dark:block ${className}`}
       />
     </Link>
   );
@@ -46,10 +56,10 @@ function Dropdown({ href, label, items, link, width = "w-80" }: { href: string; 
         </span>
       </Link>
       <div className={`invisible absolute left-0 top-full ${width} pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100`}>
-        <ul className="rounded-lg border border-white/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]">
+        <ul className="rounded-lg border border-line/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(11,31,58,0.12)]">
           {items.map((it) => (
             <li key={it.href}>
-              <Link href={it.href} className="block rounded px-3 py-2.5 hover:bg-white/5">
+              <Link href={it.href} className="block rounded px-3 py-2.5 hover:bg-line/5">
                 <span className="block text-[15px] text-ink">{it.title}</span>
                 <span className="block text-[13px] text-dim">{it.sub}</span>
               </Link>
@@ -71,10 +81,10 @@ export function Header({ lang, dict, c }: ChromeProps<Texts>) {
     { href: `/${lang}/${howItem.slug}`, title: howItem.label, sub: c.nav.companySubs[1] },
     { href: `/${lang}/${packagesItem.slug}`, title: packagesItem.label, sub: c.nav.companySubs[2] },
   ];
-  const mobileLink = "block rounded px-3 py-3 text-[16px] text-ink hover:bg-white/5";
-  const mobileSub = "block rounded px-3 py-2.5 text-[15px] text-mute hover:bg-white/5";
+  const mobileLink = "block rounded px-3 py-3 text-[16px] text-ink hover:bg-line/5";
+  const mobileSub = "block rounded px-3 py-2.5 text-[15px] text-mute hover:bg-line/5";
   return (
-    <header className="sticky top-0 z-40 bg-canvas/90 shadow-[0_1px_8px_rgba(0,0,0,0.35)] backdrop-blur-xl">
+    <header className="sticky top-0 z-40 bg-canvas/90 shadow-[0_1px_8px_rgba(11,31,58,0.07)] backdrop-blur-xl">
       <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:h-[88px] lg:px-8 2xl:px-10">
         <Logo lang={lang} />
 
@@ -101,6 +111,7 @@ export function Header({ lang, dict, c }: ChromeProps<Texts>) {
             <div className="text-sm text-mute">
               <LanguageSwitcher current={lang} label={dict.common.language} />
             </div>
+            <ThemeToggle label={c.nav.theme} />
             <Link
               href={`/${lang}/iletisim`}
               className="glow hidden h-12 items-center whitespace-nowrap rounded bg-sky px-6 text-[16px] font-semibold text-on-sky transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-soft md:inline-flex"
@@ -108,7 +119,7 @@ export function Header({ lang, dict, c }: ChromeProps<Texts>) {
               {c.nav.cta}
             </Link>
             <MobileMenu className="relative xl:hidden">
-              <summary className="flex h-11 cursor-pointer list-none items-center gap-2 rounded border border-white/20 px-4 text-[15px] font-medium text-ink">
+              <summary className="flex h-11 cursor-pointer list-none items-center gap-2 rounded border border-line/20 px-4 text-[15px] font-medium text-ink">
                 <span aria-hidden="true" className="text-lg leading-none">
                   ☰
                 </span>
@@ -117,7 +128,7 @@ export function Header({ lang, dict, c }: ChromeProps<Texts>) {
               </summary>
               <nav
                 aria-label="Telefon menüsü"
-                className="absolute right-0 mt-2 max-h-[75svh] w-[min(20rem,calc(100vw-2.5rem))] overflow-auto rounded-lg border border-white/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]"
+                className="absolute right-0 mt-2 max-h-[75svh] w-[min(20rem,calc(100vw-2.5rem))] overflow-auto rounded-lg border border-line/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(11,31,58,0.12)]"
               >
                 <Link href={`/${lang}`} className={mobileLink}>
                   {c.nav.home}
@@ -160,7 +171,7 @@ export function Footer({ lang, dict, c }: ChromeProps<Texts>) {
   const info = c.contact.info;
   const linkCls = "text-[15px] text-mute hover:text-ink";
   return (
-    <footer className="mt-24 border-t border-white/[0.07] bg-lowest">
+    <footer className="mt-24 border-t border-line/[0.07] bg-lowest">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.1fr_0.8fr_0.8fr_1fr]">
         <div>
           <Logo lang={lang} className="h-14" />
@@ -241,7 +252,7 @@ export function Footer({ lang, dict, c }: ChromeProps<Texts>) {
           <ConsentReopenButton label={dict.consent.reopen} className="mt-3 text-[15px] text-mute underline underline-offset-4 hover:text-ink" />
         </div>
       </Container>
-      <div className="border-t border-white/[0.06]">
+      <div className="border-t border-line/[0.06]">
         <Container className="py-5 text-sm text-dim">
           <p>
             © {siteConfig.name}. {f.rights}

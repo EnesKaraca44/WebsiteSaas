@@ -1,39 +1,97 @@
 @import "tailwindcss";
 
-/* KaracaCode — "Obsidian Engineering" tasarım sistemi (sticler/ajans-sitesi1/şablon2).
-   Koyu obsidyen zemin, elektrik mavisi vurgu, nane yeşili durum rengi. */
+/* KaracaCode tasarım sistemi: iki tema.
+   Açık (varsayılan): beyaz zemin, logodaki lacivert (#0B1F3A) yazı, kırmızı (#E5383B) vurgu.
+   Koyu (html[data-theme="dark"]): ilk tasarımdaki obsidyen zemin ve elektrik mavisi vurgu.
+   Ziyaretçi üst bardaki düğmeyle seçer; seçim tarayıcıda saklanır (src/site/ThemeToggle.tsx).
+   Not: token adları (sky, cobalt, periwinkle…) ilk koyu temadan kalmadır; değerleri buradaki değişkenlerdir.
+   --accent-rgb / --glow2-rgb / --grid-rgb: saydamlıklı efektler (ışıma, ızgara, çizgi) için RGB üçlüleri. */
 :root {
-  --background: #0f131c;
-  --foreground: #dfe2ef;
+  color-scheme: light;
+  --c-code: #f7f8fb;
+  --c-lowest: #f4f6fa;
+  --c-canvas: #ffffff;
+  --c-low: #ffffff;
+  --c-card: #fbfbfd;
+  --c-high: #ffffff;
+  --c-highest: #e7eaf0;
+  --c-ink: #0b1f3a;
+  --c-mute: #475569;
+  --c-dim: #6b7486;
+  --c-edge: #d5dae3;
+  --c-sky: #e5383b;
+  --c-sky-soft: #c9282b;
+  --c-on-sky: #ffffff;
+  --c-mint: #0f9f6e;
+  --c-cobalt: #9e1b22;
+  --c-periwinkle: #a3161c;
+  --c-danger: #c62828;
+  --c-line: #0b1f3a;
+  --accent-rgb: 229 56 59;
+  --accent-2: #ffb3b0;
+  --glow2-rgb: 11 31 58;
+  --grid-rgb: 11 31 58;
+  --services-top: #f4f6fa;
+  --services-bottom: #fbfcfe;
+  --background: var(--c-canvas);
+  --foreground: var(--c-ink);
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --c-code: #05080e;
+  --c-lowest: #0a0e17;
+  --c-canvas: #0f131c;
+  --c-low: #181b25;
+  --c-card: #1c1f29;
+  --c-high: #262a34;
+  --c-highest: #31353f;
+  --c-ink: #dfe2ef;
+  --c-mute: #bdc8d1;
+  --c-dim: #87929a;
+  --c-edge: #3e484f;
+  --c-sky: #38bdf8;
+  --c-sky-soft: #8ed5ff;
+  --c-on-sky: #04263a;
+  --c-mint: var(--c-mint);
+  --c-cobalt: #2563eb;
+  --c-periwinkle: #bccbff;
+  --c-danger: #ffb4ab;
+  --c-line: #ffffff;
+  --accent-rgb: 56 189 248;
+  --accent-2: #bccbff;
+  --glow2-rgb: 37 99 235;
+  --grid-rgb: 255 255 255;
+  --services-top: #121827;
+  --services-bottom: #0f131c;
+}
+
+/* dark: önekli sınıflar koyu temada çalışır (ör. logo değişimi) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  /* Zemin katmanları (alttan üste) */
-  --color-code: #05080e; /* kod pencereleri */
-  --color-lowest: #0a0e17;
-  --color-canvas: #0f131c; /* sayfa zemini */
-  --color-low: #181b25;
-  --color-card: #1c1f29; /* kartlar */
-  --color-high: #262a34;
-  --color-highest: #31353f;
-
-  /* Yazı ve çizgiler */
-  --color-ink: #dfe2ef; /* ana yazı */
-  --color-mute: #bdc8d1; /* ikincil yazı */
-  --color-dim: #87929a; /* etiket, açıklama */
-  --color-edge: #3e484f; /* belirgin çizgi */
-
-  /* Vurgular */
-  --color-sky: #38bdf8; /* ana vurgu, butonlar */
-  --color-sky-soft: #8ed5ff;
-  --color-on-sky: #04263a;
-  --color-mint: #4edea3; /* canlı / durum */
-  --color-cobalt: #2563eb;
-  --color-periwinkle: #bccbff;
-  --color-danger: #ffb4ab;
+  --color-code: var(--c-code);
+  --color-lowest: var(--c-lowest);
+  --color-canvas: var(--c-canvas);
+  --color-low: var(--c-low);
+  --color-card: var(--c-card);
+  --color-high: var(--c-high);
+  --color-highest: var(--c-highest);
+  --color-ink: var(--c-ink);
+  --color-mute: var(--c-mute);
+  --color-dim: var(--c-dim);
+  --color-edge: var(--c-edge);
+  --color-sky: var(--c-sky);
+  --color-sky-soft: var(--c-sky-soft);
+  --color-on-sky: var(--c-on-sky);
+  --color-mint: var(--c-mint);
+  --color-cobalt: var(--c-cobalt);
+  --color-periwinkle: var(--c-periwinkle);
+  --color-danger: var(--c-danger);
+  --color-line: var(--c-line);
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-jakarta);
@@ -52,13 +110,13 @@ html {
 }
 
 ::selection {
-  background: #38bdf8;
-  color: #04263a;
+  background: var(--c-sky);
+  color: var(--c-on-sky);
 }
 
-/* Kıl çizgisi: kart ve bölüm kenarları (%7 beyaz) */
+/* Kıl çizgisi: kart ve bölüm kenarları */
 @utility hairline {
-  border: 1px solid rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(var(--grid-rgb) / 0.08);
 }
 
 /* Küçük etiket: büyük harf, aralıklı. Kod görünümü vermesin diye normal yazı tipiyle. */
@@ -74,31 +132,31 @@ html {
 /* Arka plan ızgarası: mimari çizim hissi */
 .grid-bg {
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    linear-gradient(rgb(var(--grid-rgb) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid-rgb) / 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
 }
 
-/* Üstten gelen mavi aydınlatma */
+/* Üstten gelen hafif kırmızı aydınlatma */
 .top-glow {
   background:
-    radial-gradient(ellipse 60% 50% at 20% 0%, rgb(56 189 248 / 0.16), transparent 70%),
-    radial-gradient(ellipse 40% 40% at 85% 10%, rgb(37 99 235 / 0.14), transparent 70%);
+    radial-gradient(ellipse 60% 50% at 20% 0%, rgb(var(--accent-rgb) / 0.11), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 10%, rgb(var(--glow2-rgb) / 0.08), transparent 70%);
 }
 
-/* Hizmetler bölümü: koyu zeminden ayrışan mavi-mor aydınlatma */
+/* Hizmetler bölümü: beyaz sayfadan ayrışan açık gri zemin ve hafif kırmızı aydınlatma */
 .services-bg {
   background:
-    radial-gradient(ellipse 50% 40% at 15% 20%, rgb(56 189 248 / 0.12), transparent 70%),
-    radial-gradient(ellipse 45% 45% at 90% 70%, rgb(129 140 248 / 0.12), transparent 70%),
-    linear-gradient(180deg, #121827 0%, #0f131c 100%);
+    radial-gradient(ellipse 50% 40% at 15% 20%, rgb(var(--accent-rgb) / 0.08), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 90% 70%, rgb(var(--glow2-rgb) / 0.07), transparent 70%),
+    linear-gradient(180deg, var(--services-top) 0%, var(--services-bottom) 100%);
 }
 
 /* Hizmet kartı: kenar ve gölge kartın kendi vurgu rengiyle (--accent) parlar */
 .service-card:hover {
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-  box-shadow: 0 18px 50px -14px color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 18px 44px -16px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 .service-card li svg {
   color: var(--accent);
@@ -121,8 +179,8 @@ html {
   bottom: 0;
   height: 2px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #38bdf8, #bccbff);
-  box-shadow: 0 0 10px rgb(56 189 248 / 0.7);
+  background: linear-gradient(90deg, var(--c-sky), var(--accent-2));
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.7);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -131,7 +189,7 @@ html {
 .nav-link:focus-visible,
 .group:hover > .nav-link {
   transform: translateY(-1px);
-  text-shadow: 0 0 18px rgb(56 189 248 / 0.45);
+  text-shadow: 0 0 18px rgb(var(--accent-rgb) / 0.45);
 }
 .nav-link:hover::after,
 .nav-link:focus-visible::after,
@@ -142,10 +200,10 @@ html {
 
 /* Birincil buton parıltısı */
 .glow {
-  box-shadow: 0 0 20px rgb(56 189 248 / 0.25);
+  box-shadow: 0 0 20px rgb(var(--accent-rgb) / 0.25);
 }
 .glow:hover {
-  box-shadow: 0 0 32px rgb(56 189 248 / 0.45);
+  box-shadow: 0 0 32px rgb(var(--accent-rgb) / 0.45);
 }
 
 /* Kart: üzerine gelince üst kenar maviye döner */
@@ -157,7 +215,7 @@ html {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(56 189 248 / 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.9), transparent);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -193,7 +251,7 @@ html {
 .caret::after {
   content: "▋";
   margin-left: 2px;
-  color: #38bdf8;
+  color: var(--c-sky);
   animation: caret 1s steps(1) infinite;
 }
 
@@ -212,7 +270,7 @@ input[type="range"].range {
   appearance: none;
   height: 4px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #38bdf8 var(--fill, 50%), #31353f var(--fill, 50%));
+  background: linear-gradient(90deg, var(--c-sky) var(--fill, 50%), var(--c-highest) var(--fill, 50%));
   outline: none;
 }
 input[type="range"].range::-webkit-slider-thumb {
@@ -220,26 +278,26 @@ input[type="range"].range::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #4edea3;
-  border: 3px solid #0f131c;
-  box-shadow: 0 0 0 1px #4edea3;
+  background: var(--c-mint);
+  border: 3px solid var(--c-canvas);
+  box-shadow: 0 0 0 1px var(--c-mint);
   cursor: pointer;
 }
 input[type="range"].range::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border-radius: 9999px;
-  background: #4edea3;
-  border: 3px solid #0f131c;
+  background: var(--c-mint);
+  border: 3px solid var(--c-canvas);
   cursor: pointer;
 }
 input[type="range"].range:focus-visible {
-  box-shadow: 0 0 0 3px rgb(56 189 248 / 0.35);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.35);
 }
 
 /* Odak halkası: klavye kullanıcıları için */
 :focus-visible {
-  outline: 2px solid #38bdf8;
+  outline: 2px solid var(--c-sky);
   outline-offset: 2px;
 }
 

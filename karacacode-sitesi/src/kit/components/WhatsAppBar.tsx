@@ -16,7 +16,7 @@ export function WhatsAppBar({ whatsapp, phone, message, labels }: Props) {
     "flex h-12 flex-1 items-center justify-center rounded text-base font-semibold";
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-white/10 bg-canvas/95 p-3 backdrop-blur md:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 flex gap-3 border-t border-line/10 bg-canvas/95 p-3 backdrop-blur md:hidden">
       <a
         href={waHref}
         target="_blank"
@@ -29,7 +29,7 @@ export function WhatsAppBar({ whatsapp, phone, message, labels }: Props) {
       <a
         href={`tel:${phone}`}
         onClick={() => trackClick("call")}
-        className={`${base} border border-white/15 bg-card text-ink`}
+        className={`${base} border border-line/15 bg-card text-ink`}
       >
         {labels.call}
       </a>

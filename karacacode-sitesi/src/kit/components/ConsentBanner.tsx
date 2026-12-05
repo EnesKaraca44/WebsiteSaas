@@ -63,7 +63,7 @@ function saveConsent(consent: Consent) {
 
 // Üç buton aynı boyut ve aynı vurguda: Kabul / Reddet / Ayarlar.
 const buttonClass =
-  "h-11 flex-1 rounded border border-white/15 bg-transparent px-3 text-sm font-semibold text-ink hover:border-sky hover:bg-sky/5";
+  "h-11 flex-1 rounded border border-line/15 bg-transparent px-3 text-sm font-semibold text-ink hover:border-sky hover:bg-sky/5";
 
 export function ConsentBanner({ labels }: { labels: Labels }) {
   const stored = useStoredConsent();
@@ -103,7 +103,7 @@ export function ConsentBanner({ labels }: { labels: Labels }) {
     <div
       role="dialog"
       aria-label={labels.title}
-      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-xl rounded-lg border border-white/10 bg-high p-4 text-ink shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6),0_0_1px_1px_rgba(56,189,248,0.15)] md:bottom-4"
+      className="fixed inset-x-3 bottom-20 z-50 mx-auto max-w-xl rounded-lg border border-line/10 bg-high p-4 text-ink shadow-[0_8px_32px_-4px_rgba(11,31,58,0.12),0_0_1px_1px_rgba(229,56,59,0.15)] md:bottom-4"
     >
       <h2 className="font-display text-base font-semibold">{labels.title}</h2>
       <p className="mt-1 text-sm text-mute">{labels.text}</p>

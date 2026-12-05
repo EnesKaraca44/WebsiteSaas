@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentType, ReactNode } from "react";
@@ -18,6 +19,7 @@ export function makeLayout<C>({
   description,
   bodyClass = "min-h-full pb-20 md:pb-0",
   whatsappMessage,
+  headScript,
 }: {
   content: Record<Locale, C>;
   fontClass: string; // next/font değişken sınıfları: `${a.variable} ${b.variable}`
@@ -26,6 +28,7 @@ export function makeLayout<C>({
   description: (c: C) => string;
   bodyClass?: string;
   whatsappMessage?: (c: C) => string;
+  headScript?: string; // sayfa boyanmadan önce çalışır (ör. kayıtlı temayı uygulamak)
 }) {
   function generateStaticParams() {
     return locales.map((lang) => ({ lang }));
@@ -66,8 +69,16 @@ export function makeLayout<C>({
         lang={lang}
         dir={rtlLocales.includes(lang) ? "rtl" : "ltr"}
         className={`${fontClass} h-full antialiased`}
+        suppressHydrationWarning={Boolean(headScript)}
       >
         <body className={bodyClass}>
+          {headScript ? (
+            // App Router kök layout içinde beforeInteractive desteklenir; kural eski pages/_document içindir
+            // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
+            <Script id="kit-head-script" strategy="beforeInteractive">
+              {headScript}
+            </Script>
+          ) : null}
           <Header lang={lang} dict={dict} c={c} />
           <main>{children}</main>
           <Footer lang={lang} dict={dict} c={c} />

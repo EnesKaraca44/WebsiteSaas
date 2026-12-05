@@ -35,8 +35,8 @@ export function Showcase({
   return (
     <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="relative">
-        <div className="overflow-hidden rounded-lg border border-white/[0.08] bg-code shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]">
-          <div className="flex h-9 items-center gap-3 border-b border-white/[0.06] bg-low/80 px-3">
+        <div className="overflow-hidden rounded-lg border border-line/[0.08] bg-code shadow-[0_8px_32px_-4px_rgba(11,31,58,0.12)]">
+          <div className="flex h-9 items-center gap-3 border-b border-line/[0.06] bg-low/80 px-3">
             <span className="flex shrink-0 gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
@@ -65,7 +65,7 @@ export function Showcase({
           </div>
         </div>
         {/* Telefon görünümü: aynı sitenin telefondaki hali */}
-        <div className="absolute -bottom-6 -right-2 hidden aspect-[390/844] w-[23%] overflow-hidden rounded-[18px] border-[5px] border-[#05080e] bg-lowest shadow-[0_12px_40px_-8px_rgba(0,0,0,0.8)] sm:block md:-right-5">
+        <div className="absolute -bottom-6 -right-2 hidden aspect-[390/844] w-[23%] overflow-hidden rounded-[18px] border-[5px] border-[#05080e] bg-lowest shadow-[0_12px_40px_-8px_rgba(11,31,58,0.16)] sm:block md:-right-5">
           {items.map((it, n) =>
             it.mobile ? (
               <Image
@@ -100,7 +100,7 @@ export function Showcase({
               aria-label={it.name}
               aria-pressed={n === index}
               onClick={() => setIndex(n)}
-              className={`h-2.5 rounded-full transition-all ${n === index ? "w-7 bg-sky" : "w-2.5 bg-white/25 hover:bg-white/50"}`}
+              className={`h-2.5 rounded-full transition-all ${n === index ? "w-7 bg-sky" : "w-2.5 bg-line/25 hover:bg-line/50"}`}
             />
           ))}
         </div>

@@ -92,12 +92,12 @@ export function IntakeForm({
   }
 
   const input =
-    "mt-1.5 w-full rounded border border-white/[0.15] bg-lowest px-4 py-3 text-[16px] text-ink placeholder:text-dim/70 focus:border-sky focus:outline-none";
+    "mt-1.5 w-full rounded border border-line/[0.15] bg-lowest px-4 py-3 text-[16px] text-ink placeholder:text-dim/70 focus:border-sky focus:outline-none";
   const lbl = "block text-[15px] text-mute";
   const opt = <span className="text-sm text-dim"> ({t.optional})</span>;
 
   return (
-    <div className="rounded-xl border border-white/[0.08] bg-low p-5 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] md:p-7">
+    <div className="rounded-xl border border-line/[0.08] bg-low p-5 shadow-[0_8px_32px_-12px_rgba(11,31,58,0.12)] md:p-7">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-display text-2xl font-semibold text-ink">{t.title}</h3>
         <p className="text-sm text-dim">{t.hint}</p>
@@ -124,11 +124,11 @@ export function IntakeForm({
                   className={`flex cursor-pointer items-center gap-3 rounded border p-3.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-sky/50 ${
                     s.key === "diger" && sectors.length % 2 ? "sm:col-span-2" : ""
                   } ${
-                    on ? "border-sky bg-sky/10" : "border-white/[0.1] bg-card/60 hover:border-white/25"
+                    on ? "border-sky bg-sky/10" : "border-line/[0.1] bg-card/60 hover:border-line/25"
                   }`}
                 >
                   <input type="radio" name="sector" value={s.key} checked={on} onChange={() => setSector(s.key)} className="sr-only" />
-                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded ${on ? "bg-sky text-on-sky" : "bg-white/5 text-mute"}`}>
+                  <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded ${on ? "bg-sky text-on-sky" : "bg-line/5 text-mute"}`}>
                     <Icon name={sectorIcons[s.key]} className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
@@ -184,7 +184,7 @@ export function IntakeForm({
         <div>
           {/* Onay kutusu bilerek boş gelir (KVKK). */}
           <label className="flex items-start gap-3 text-[15px] text-mute">
-            <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0 accent-[#38bdf8]" />
+            <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0 accent-sky" />
             <span>{t.consent}</span>
           </label>
 

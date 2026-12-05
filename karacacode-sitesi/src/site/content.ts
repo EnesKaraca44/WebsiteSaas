@@ -58,7 +58,7 @@ export type Texts = {
   corp: CorpText;
   whatsappMessage: string;
   common: { home: string; orWhatsapp: string; examples: string; pages: string; newTab: string };
-  nav: { home: string; why: string; works: string; company: string; companySubs: [string, string, string]; services: string; sectors: string; items: { slug: string; label: string }[]; cta: string; menu: string };
+  nav: { theme: string; home: string; why: string; works: string; company: string; companySubs: [string, string, string]; services: string; sectors: string; items: { slug: string; label: string }[]; cta: string; menu: string };
   hero: {
     badge: string;
     titleA: string;
@@ -295,6 +295,7 @@ const tr: Texts = {
   whatsappMessage: "Merhaba, KaracaCode sitesinden yazıyorum. Bir proje hakkında görüşmek istiyorum.",
   common: { home: "Ana sayfa", orWhatsapp: "ya da WhatsApp'tan yazın", examples: "örnek site", pages: "sayfa", newTab: "yeni sekmede açılır" },
   nav: {
+    theme: "Açık ve koyu tema arasında geçiş yap",
     home: "Ana Sayfa",
     why: "Neden KaracaCode?",
     works: "Çalışmalarımız",
@@ -753,6 +754,7 @@ const en: Texts = {
   whatsappMessage: "Hello, I am writing from the KaracaCode website. I would like to talk about a project.",
   common: { home: "Home", orWhatsapp: "or message us on WhatsApp", examples: "sample sites", pages: "pages", newTab: "opens in a new tab" },
   nav: {
+    theme: "Switch between light and dark theme",
     home: "Home",
     why: "Why KaracaCode?",
     works: "Our Work",

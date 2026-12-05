@@ -114,13 +114,13 @@ function WhatsAppCard({ c }: { c: Texts }) {
 function ContactInfoCard({ c }: { c: Texts }) {
   const i = c.contact.info;
   const row = (label: string, value: ReactNode) => (
-    <div className="flex flex-col gap-0.5 border-t border-white/[0.06] py-3 first:border-t-0 first:pt-0">
+    <div className="flex flex-col gap-0.5 border-t border-line/[0.06] py-3 first:border-t-0 first:pt-0">
       <dt className="text-sm text-dim">{label}</dt>
       <dd className="text-[15px] text-ink">{value}</dd>
     </div>
   );
   return (
-    <div className="rounded-lg border border-white/[0.07] bg-low p-5">
+    <div className="rounded-lg border border-line/[0.07] bg-low p-5">
       <p className="mb-4 font-display text-lg font-semibold text-ink">{i.title}</p>
       <dl>
         {row(
@@ -151,10 +151,10 @@ function Faq({ c }: { c: Texts }) {
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {c.faq.items.map((f) => (
-        <details key={f.q} className="group rounded-lg border border-white/[0.07] bg-low open:border-sky/30">
+        <details key={f.q} className="group rounded-lg border border-line/[0.07] bg-low open:border-sky/30">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-[17px] font-semibold text-ink">
             {f.q}
-            <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-sky transition-transform group-open:rotate-45">
+            <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-line/5 text-sky transition-transform group-open:rotate-45">
               <Icon name="plus" className="h-4 w-4" />
             </span>
           </summary>
@@ -214,10 +214,10 @@ function Steps({ c, detailed = false, deliverables }: { c: Texts; detailed?: boo
   return (
     <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {c.process.steps.map((s, i) => (
-        <div key={s.title} className="flex flex-col rounded-lg border border-white/[0.07] bg-low p-6">
+        <div key={s.title} className="flex flex-col rounded-lg border border-line/[0.07] bg-low p-6">
           <div className="flex items-center justify-between">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-sky font-display text-xl font-bold text-on-sky">{i + 1}</span>
-            <span className="rounded-full bg-white/5 px-3 py-1 text-sm text-mute">{s.day}</span>
+            <span className="rounded-full bg-line/5 px-3 py-1 text-sm text-mute">{s.day}</span>
           </div>
           <h3 className="mt-5 font-display text-xl font-semibold text-ink">{s.title}</h3>
           <p className="mt-2 text-[16px] leading-7 text-mute">{s.text}</p>
@@ -280,7 +280,7 @@ function SectorTiles({ ctx }: { ctx: Ctx }) {
           <Link
             key={k}
             href={`/${lang}/${sectorSlugs[k]}`}
-            className="card-tint group flex flex-col rounded-lg border border-white/[0.07] bg-low p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-card"
+            className="card-tint group flex flex-col rounded-lg border border-line/[0.07] bg-low p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-card"
           >
             <span className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-lg bg-sky/10 text-sky transition-colors group-hover:bg-sky group-hover:text-on-sky">
               <Icon name={sectorIcons[k]} className="h-6 w-6" />
@@ -298,9 +298,9 @@ function SectorTiles({ ctx }: { ctx: Ctx }) {
           kalırsa tam satır olur ve yatay dizilir. */}
       <Link
         href={`/${lang}/iletisim`}
-        className={`group flex flex-col rounded-lg border border-dashed border-white/15 p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-low ${otherSpan.mobile} ${otherSpan.lg} ${otherSpan.wide ? "lg:flex-row lg:items-center lg:gap-6" : ""}`}
+        className={`group flex flex-col rounded-lg border border-dashed border-line/15 p-4 sm:p-6 transition-colors hover:border-sky/40 hover:bg-low ${otherSpan.mobile} ${otherSpan.lg} ${otherSpan.wide ? "lg:flex-row lg:items-center lg:gap-6" : ""}`}
       >
-        <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-lg bg-white/5 text-mute">
+        <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-lg bg-line/5 text-mute">
           <Icon name="grid" className="h-6 w-6" />
         </span>
         <span className="block">
@@ -353,7 +353,7 @@ function HeroVisual({ lang }: { lang: string }) {
     <div aria-hidden="true" className="relative mx-auto w-full max-w-[620px] select-none sm:pb-10 lg:pb-0">
       <Window title="panel.karacacode.com" right={<span className="flex items-center gap-1.5 text-mint"><Dot />live</span>}>
         <div className="grid grid-cols-[52px_1fr] bg-lowest">
-          <div className="flex flex-col items-center gap-3 border-r border-white/[0.06] py-4">
+          <div className="flex flex-col items-center gap-3 border-r border-line/[0.06] py-4">
             {(["dashboard", "layers", "chat", "calendar", "database"] as IconName[]).map((n, i) => (
               <span key={n} className={`flex h-8 w-8 items-center justify-center rounded ${i === 0 ? "bg-sky/15 text-sky" : "text-dim"}`}>
                 <Icon name={n} className="h-4 w-4" />
@@ -363,14 +363,14 @@ function HeroVisual({ lang }: { lang: string }) {
           <div className="p-4 sm:p-5">
             <div className="grid grid-cols-3 gap-2.5">
               {kpis.map((k) => (
-                <div key={k.label} className="rounded-md border border-white/[0.06] bg-low p-3">
+                <div key={k.label} className="rounded-md border border-line/[0.06] bg-low p-3">
                   <p className="truncate text-[11px] text-dim">{k.label}</p>
                   <p className="mt-1 font-display text-lg font-bold text-ink sm:text-xl">{k.value}</p>
                   <p className="text-[11px] font-semibold text-mint">{k.delta}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-3 rounded-md border border-white/[0.06] bg-low p-3">
+            <div className="mt-3 rounded-md border border-line/[0.06] bg-low p-3">
               <div className="flex h-24 items-end gap-1.5 sm:h-28">
                 {bars.map((h, i) => (
                   <span key={i} className="flex-1 rounded-sm bg-gradient-to-t from-cobalt/60 to-sky" style={{ height: `${h}%`, opacity: 0.45 + i * 0.045 }} />
@@ -379,9 +379,9 @@ function HeroVisual({ lang }: { lang: string }) {
             </div>
             <ul className="mt-3 space-y-1.5">
               {rows.map(([name, status, tone]) => (
-                <li key={name} className="flex items-center justify-between rounded-md bg-white/[0.025] px-3 py-2 text-[12px]">
+                <li key={name} className="flex items-center justify-between rounded-md bg-line/[0.025] px-3 py-2 text-[12px]">
                   <span className="text-mute">{name}</span>
-                  <span className={`rounded px-2 py-0.5 font-semibold ${tone === "mint" ? "bg-mint/10 text-mint" : "bg-sky/10 text-sky"}`}>{status}</span>
+                  <span className={`rounded px-2 py-0.5 font-semibold ${tone === "mint" ? "bg-mint/10 text-mint" : "bg-line/10 text-ink"}`}>{status}</span>
                 </li>
               ))}
             </ul>
@@ -415,7 +415,7 @@ function HeroVisual({ lang }: { lang: string }) {
       </div>
 
       {/* Telefon bildirimi: panelin sağ üstüne taşar */}
-      <div className="absolute -right-2 -top-6 hidden w-52 rounded-lg border border-white/[0.08] bg-high/95 p-3 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)] backdrop-blur sm:block lg:-right-6">
+      <div className="absolute -right-2 -top-6 hidden w-52 rounded-lg border border-line/[0.08] bg-high/95 p-3 shadow-[0_8px_32px_-4px_rgba(11,31,58,0.12)] backdrop-blur sm:block lg:-right-6">
         <div className="flex items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-md bg-mint/15 text-mint">
             <Icon name="smartphone" className="h-4 w-4" />
@@ -436,14 +436,14 @@ function StatsStrip({ c }: { c: Texts }) {
   const values = [`${c.corp.services.items.length}`, `${sectorKeys.length}`, projects, "100%"];
   const icons: IconName[] = ["layers", "building", "code", "shield"];
   return (
-    <Reveal className="grid grid-cols-2 overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-b from-high/40 to-low/80 lg:grid-cols-4">
+    <Reveal className="grid grid-cols-2 overflow-hidden rounded-xl border border-line/[0.08] bg-gradient-to-b from-high/40 to-low/80 lg:grid-cols-4">
       {c.corp.stats.map((label, i) => {
         const v = values[i];
         const suffix = v.match(/[+%]/)?.[0] ?? "";
         return (
           <div
             key={label}
-            className="flex items-center gap-5 border-white/[0.07] px-5 py-6 sm:py-7 max-lg:[&:nth-child(-n+2)]:border-b [&:nth-child(odd)]:border-r lg:border-r lg:px-8 lg:last:border-r-0"
+            className="flex items-center gap-5 border-line/[0.07] px-5 py-6 sm:py-7 max-lg:[&:nth-child(-n+2)]:border-b [&:nth-child(odd)]:border-r lg:border-r lg:px-8 lg:last:border-r-0"
           >
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-sky/25 bg-sky/10 text-sky max-sm:hidden">
               <Icon name={icons[i]} className="h-6 w-6" />
@@ -465,7 +465,7 @@ function StatsStrip({ c }: { c: Texts }) {
 function TechMarquee({ label }: { label: string }) {
   const row = [...techStack, ...techStack];
   return (
-    <div className="border-y border-white/[0.06] bg-lowest/60 py-8">
+    <div className="border-y border-line/[0.06] bg-lowest/60 py-8">
       <Container>
         <p className="label mb-5 text-center text-dim">{label}</p>
       </Container>
@@ -475,7 +475,7 @@ function TechMarquee({ label }: { label: string }) {
             <li
               key={`${t}-${i}`}
               aria-hidden={i >= techStack.length ? true : undefined}
-              className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-white/[0.08] bg-low px-5 py-2.5 font-mono text-[14px] text-mute"
+              className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-line/[0.08] bg-low px-5 py-2.5 font-mono text-[14px] text-mute"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-sky" />
               {t}
@@ -487,8 +487,8 @@ function TechMarquee({ label }: { label: string }) {
   );
 }
 
-// Her hizmetin kendi vurgu rengi: koyu zeminde kartları birbirinden ve arka plandan ayırır
-const serviceAccents = ["#38bdf8", "#818cf8", "#4edea3", "#fbbf24", "#f472b6", "#a78bfa"];
+// Hizmet kartlarının vurgu tonu: temanın vurgu rengi ve yazı rengi sırayla (açık: kırmızı/lacivert, koyu: mavi/beyaz)
+const serviceAccents = Array.from({ length: 6 }, (_, i) => (i % 2 ? "var(--c-ink)" : "var(--c-sky)"));
 
 function Services({ ctx }: { ctx: Ctx }) {
   const { c } = ctx;
@@ -505,28 +505,33 @@ function Services({ ctx }: { ctx: Ctx }) {
               key={it.title}
               href={href(it.link)}
               style={{ "--accent": accent } as CSSProperties}
-              className="service-card group relative flex flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-gradient-to-b from-high/70 to-low p-6 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 md:p-7"
+              className="service-card group relative flex flex-col overflow-hidden rounded-xl border border-line/[0.1] bg-low p-6 shadow-[0_10px_40px_-12px_rgba(11,31,58,0.14)] transition-[border-color,box-shadow] duration-300 md:p-7"
             >
               {/* Üst renk çizgisi ve köşe parıltısı */}
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, ${accent}, transparent)` }} />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full opacity-25 blur-3xl transition-opacity duration-300 group-hover:opacity-50"
+                className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full opacity-[0.08] blur-3xl transition-opacity duration-300 group-hover:opacity-20"
                 style={{ background: accent }}
               />
-              <span aria-hidden="true" className="absolute right-6 top-5 font-display text-[44px] font-bold leading-none text-white/[0.06]">
+              <span aria-hidden="true" className="absolute right-6 top-5 font-display text-[44px] font-bold leading-none text-line/[0.06]">
                 {String(i + 1).padStart(2, "0")}
               </span>
 
               <span
                 className="relative flex h-14 w-14 items-center justify-center rounded-xl border"
-                style={{ color: accent, background: `${accent}1f`, borderColor: `${accent}55`, boxShadow: `0 0 28px -6px ${accent}80` }}
+                style={{
+                  color: accent,
+                  background: `color-mix(in srgb, ${accent} 12%, transparent)`,
+                  borderColor: `color-mix(in srgb, ${accent} 33%, transparent)`,
+                  boxShadow: `0 0 28px -6px color-mix(in srgb, ${accent} 50%, transparent)`,
+                }}
               >
                 <Icon name={serviceIcons[i]} className="h-7 w-7" />
               </span>
               <h3 className="relative mt-6 font-display text-[22px] font-bold text-ink">{it.title}</h3>
               <p className="relative mt-2 text-[15px] leading-6 text-mute">{it.text}</p>
-              <ul className="relative mt-5 space-y-2.5 border-t border-white/[0.08] pt-5">
+              <ul className="relative mt-5 space-y-2.5 border-t border-line/[0.08] pt-5">
                 {it.bullets.map((b) => (
                   <li key={b} className="flex gap-2.5 text-[14px] text-ink/85">
                     <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
@@ -558,7 +563,7 @@ function WhyUs({ c }: { c: Texts }) {
       </div>
       <Reveal className="grid gap-4 sm:grid-cols-2">
         {w.items.map((it, i) => (
-          <div key={it.title} className="rounded-lg border border-white/[0.07] bg-low p-6">
+          <div key={it.title} className="rounded-lg border border-line/[0.07] bg-low p-6">
             <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
               <Icon name={whyIcons[i]} className="h-5 w-5" />
             </span>
@@ -578,7 +583,7 @@ function CorpProcess({ c }: { c: Texts }) {
       <SectionHead tag={p.tag} icon="activity" title={p.title} lead={p.lead} />
       <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {p.steps.map((s, i) => (
-          <div key={s.title} className="relative flex flex-col rounded-lg border border-white/[0.07] bg-low p-6">
+          <div key={s.title} className="relative flex flex-col rounded-lg border border-line/[0.07] bg-low p-6">
             <div className="flex items-center justify-between">
               <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-sky/10 text-sky">
                 <Icon name={processIcons[i]} className="h-5 w-5" />
@@ -601,10 +606,10 @@ function CorpFaq({ c }: { c: Texts }) {
       <SectionHead tag={f.tag} icon="chat" title={f.title} lead={f.lead} />
       <div className="grid gap-3 md:grid-cols-2">
         {f.items.map((it) => (
-          <details key={it.q} className="group rounded-lg border border-white/[0.07] bg-low open:border-sky/30">
+          <details key={it.q} className="group rounded-lg border border-line/[0.07] bg-low open:border-sky/30">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-[17px] font-semibold text-ink">
               {it.q}
-              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-sky transition-transform group-open:rotate-45">
+              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-line/5 text-sky transition-transform group-open:rotate-45">
                 <Icon name="plus" className="h-4 w-4" />
               </span>
             </summary>
@@ -668,7 +673,7 @@ function homePage(ctx: Ctx) {
         </Container>
       </section>
 
-      <Section id="sektorler" className="border-y border-white/[0.06] bg-lowest/60">
+      <Section id="sektorler" className="border-y border-line/[0.06] bg-lowest/60">
         <div className="mb-12 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div>
             <SectionTag icon="globe">{c.corp.web.tag}</SectionTag>
@@ -702,7 +707,7 @@ function homePage(ctx: Ctx) {
         <PortfolioFor ctx={ctx} filters={false} slugs={homeSampleSlugs} />
       </Section>
 
-      <Section id="neden-karacacode" className="border-y border-white/[0.06] bg-lowest/60">
+      <Section id="neden-karacacode" className="border-y border-line/[0.06] bg-lowest/60">
         <WhyUs c={c} />
       </Section>
 
@@ -710,7 +715,7 @@ function homePage(ctx: Ctx) {
         <CorpProcess c={c} />
       </Section>
 
-      <Section className="border-y border-white/[0.06] bg-lowest/60">
+      <Section className="border-y border-line/[0.06] bg-lowest/60">
         <CorpFaq c={c} />
       </Section>
 
@@ -733,7 +738,7 @@ function CaseRow({ ctx, i }: { ctx: Ctx; i: number }) {
   const cs = c.cases[i];
   const w = workBySlug(cs.slug);
   return (
-    <article className="grid items-center gap-8 border-t border-white/[0.06] py-12 first:border-t-0 first:pt-0 lg:grid-cols-2 lg:gap-14">
+    <article className="grid items-center gap-8 border-t border-line/[0.06] py-12 first:border-t-0 first:pt-0 lg:grid-cols-2 lg:gap-14">
       <div className={i % 2 ? "lg:order-2" : ""}>
         <Window title={`${cs.slug}.karacacode.com`}>
           <Shot work={w} has={shots[w.slug] ?? false} sizes="(min-width: 1024px) 45vw, 100vw" />
@@ -774,7 +779,7 @@ function worksPage(ctx: Ctx) {
         <PortfolioFor ctx={ctx} />
       </Section>
 
-      <Section className="border-y border-white/[0.06] bg-lowest/60">
+      <Section className="border-y border-line/[0.06] bg-lowest/60">
         <SectionHead tag={t.storiesTag} icon="layers" title={t.storiesTitle} lead={t.storiesLead} />
         {c.cases.map((cs, i) => (
           <CaseRow key={cs.slug} ctx={ctx} i={i} />
@@ -785,7 +790,7 @@ function worksPage(ctx: Ctx) {
         <SectionHead tag={t.standardTag} icon="shield" title={t.standardTitle} />
         <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {t.standardItems.map((it, i) => (
-            <div key={it.title} className="rounded-lg border border-white/[0.07] bg-low p-6">
+            <div key={it.title} className="rounded-lg border border-line/[0.07] bg-low p-6">
               <Icon name={(["globe", "lock", "eye", "shield"] as IconName[])[i]} className="h-6 w-6 text-sky" />
               <h3 className="mt-4 font-display text-lg font-semibold text-ink">{it.title}</h3>
               <p className="mt-2 text-[15px] leading-6 text-mute">{it.text}</p>
@@ -815,7 +820,7 @@ function howPage(ctx: Ctx) {
         <Steps c={c} detailed deliverables={t.deliverables} />
       </Section>
 
-      <Section className="border-y border-white/[0.06] bg-lowest/60">
+      <Section className="border-y border-line/[0.06] bg-lowest/60">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <SectionHead tag={t.needsTag} icon="layers" title={t.needsTitle} lead={t.needsLead} />
@@ -823,7 +828,7 @@ function howPage(ctx: Ctx) {
           </div>
           <div>
             <SectionHead tag={t.compareTag} icon="eye" title={t.compareTitle} />
-            <div className="overflow-x-auto rounded-lg border border-white/[0.07]">
+            <div className="overflow-x-auto rounded-lg border border-line/[0.07]">
               <table className="w-full min-w-[520px] text-left">
                 <thead className="bg-low">
                   <tr>
@@ -836,7 +841,7 @@ function howPage(ctx: Ctx) {
                 </thead>
                 <tbody>
                   {t.compareRows.map((r) => (
-                    <tr key={r[0]} className="border-t border-white/[0.06]">
+                    <tr key={r[0]} className="border-t border-line/[0.06]">
                       <th scope="row" className="px-5 py-4 text-[15px] font-semibold text-ink">
                         {r[0]}
                       </th>
@@ -857,10 +862,10 @@ function howPage(ctx: Ctx) {
       </Section>
 
       <Section>
-        <details className="group rounded-lg border border-white/[0.07] bg-low">
+        <details className="group rounded-lg border border-line/[0.07] bg-low">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-[17px] font-semibold text-ink">
             {t.techTitle}
-            <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-sky transition-transform group-open:rotate-45">
+            <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-line/5 text-sky transition-transform group-open:rotate-45">
               <Icon name="plus" className="h-4 w-4" />
             </span>
           </summary>
@@ -886,12 +891,12 @@ function packagesPage(ctx: Ctx) {
           {p.items.map((it) => (
             <div
               key={it.name}
-              className={`relative flex flex-col rounded-xl border p-7 ${it.highlight ? "border-sky/50 bg-card shadow-[0_0_40px_-12px_rgba(56,189,248,0.45)]" : "border-white/[0.07] bg-low"}`}
+              className={`relative flex flex-col rounded-xl border p-7 ${it.highlight ? "border-sky/50 bg-card shadow-[0_0_40px_-12px_rgba(229,56,59,0.45)]" : "border-line/[0.07] bg-low"}`}
             >
               {it.highlight ? <Chip tone="sky" className="absolute right-5 top-5">{p.recommended}</Chip> : null}
               <h2 className="font-display text-3xl font-bold tracking-tight text-ink">{it.name}</h2>
               <p className="mt-2 text-[16px] leading-7 text-mute">{it.text}</p>
-              <div className="mt-5 rounded-lg bg-white/[0.03] p-4">
+              <div className="mt-5 rounded-lg bg-line/[0.03] p-4">
                 <p className="text-sm font-semibold text-dim">{p.forWho}</p>
                 <p className="mt-1 text-[15px] text-ink">{it.who}</p>
               </div>
@@ -909,7 +914,7 @@ function packagesPage(ctx: Ctx) {
         </Reveal>
         <p className="mt-6 text-[15px] text-dim">{p.note}</p>
       </Section>
-      <FaqSection c={c} className="border-y border-white/[0.06] bg-lowest/60" />
+      <FaqSection c={c} className="border-y border-line/[0.06] bg-lowest/60" />
       <CtaBand ctx={ctx} title={c.works.ctaTitle} text={c.works.ctaText} />
     </>
   );
@@ -936,7 +941,7 @@ function contactPage(ctx: Ctx) {
         </div>
       </Section>
 
-      <FaqSection c={c} className="border-t border-white/[0.06]" />
+      <FaqSection c={c} className="border-t border-line/[0.06]" />
     </>
   );
 }
@@ -949,9 +954,9 @@ function SectorPage({ ctx, k }: { ctx: Ctx; k: SectorKey }) {
   const t = c.sectorPage;
   const main = works.find((w) => w.sector === k && w.main) ?? works.find((w) => w.sector === k)!;
   const col = (title: string, items: string[], icon: IconName, accent = false) => (
-    <div className={`flex flex-col rounded-lg border p-6 ${accent ? "border-sky/40 bg-card" : "border-white/[0.07] bg-low"}`}>
+    <div className={`flex flex-col rounded-lg border p-6 ${accent ? "border-sky/40 bg-card" : "border-line/[0.07] bg-low"}`}>
       <h2 className="flex items-center gap-2.5 font-display text-xl font-semibold text-ink">
-        <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${accent ? "bg-sky text-on-sky" : "bg-white/5 text-sky"}`}>
+        <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${accent ? "bg-sky text-on-sky" : "bg-line/5 text-sky"}`}>
           <Icon name={icon} className="h-5 w-5" />
         </span>
         {title}
@@ -993,13 +998,13 @@ function SectorPage({ ctx, k }: { ctx: Ctx; k: SectorKey }) {
         <p className="mt-5 text-sm text-dim">{t.legalNote}</p>
       </Section>
 
-      <Section id="ornekler" className="border-y border-white/[0.06] bg-lowest/60">
+      <Section id="ornekler" className="border-y border-line/[0.06] bg-lowest/60">
         <SectionHead tag={c.showcase.tag} icon="eye" title={t.demos} />
         <PortfolioFor ctx={ctx} filters={false} only={k} />
       </Section>
 
       {calcSectors.includes(k) ? (
-        <Section className="border-b border-white/[0.06]">
+        <Section className="border-b border-line/[0.06]">
           <SectionHead tag={c.calc.tag} icon="activity" title={c.calc.title} lead={c.calc.lead} />
           <Calculator t={c.calc} locale={lang} ctaHref="#demo-formu" />
         </Section>

@@ -243,7 +243,7 @@ export function Dot({ tone = "mint" }: { tone?: "mint" | "sky" }) {
 
 // Durum rozeti: ● CANLI
 export function Chip({ children, tone = "mint", className = "" }: { children: ReactNode; tone?: "mint" | "sky" | "dim"; className?: string }) {
-  const color = tone === "mint" ? "text-mint border-mint/25 bg-mint/5" : tone === "sky" ? "text-sky border-sky/25 bg-sky/5" : "text-mute border-white/10 bg-white/[0.04]";
+  const color = tone === "mint" ? "text-mint border-mint/25 bg-mint/5" : tone === "sky" ? "text-sky border-sky/25 bg-sky/5" : "text-mute border-line/10 bg-line/[0.04]";
   return (
     <span className={`label inline-flex items-center gap-1.5 rounded border px-2 py-1 ${color} ${className}`}>
       {tone !== "dim" ? <Dot tone={tone} /> : null}
@@ -292,8 +292,8 @@ export function Window({
   bodyClassName?: string;
 }) {
   return (
-    <div className={`overflow-hidden rounded-lg border border-white/[0.08] bg-code shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)] ${className}`}>
-      <div className="flex h-9 items-center justify-between gap-3 border-b border-white/[0.06] bg-low/80 px-3">
+    <div className={`overflow-hidden rounded-lg border border-line/[0.08] bg-code shadow-[0_8px_32px_-4px_rgba(11,31,58,0.12)] ${className}`}>
+      <div className="flex h-9 items-center justify-between gap-3 border-b border-line/[0.06] bg-low/80 px-3">
         <div className="flex min-w-0 items-center gap-3">
           <span className="flex shrink-0 gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]/80" />
@@ -330,7 +330,7 @@ export function Button({
       ? "glow bg-sky text-on-sky hover:bg-sky-soft"
       : variant === "whatsapp"
         ? "bg-[#25D366] text-[#04150c] hover:brightness-110"
-        : "border border-white/[0.18] text-ink hover:border-sky hover:bg-sky/5";
+        : "border border-line/[0.18] text-ink hover:border-sky hover:bg-sky/5";
   const inner = (
     <>
       {icon ? <Icon name={icon} className="h-4 w-4" /> : null}
@@ -384,7 +384,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-white/[0.06]">
+    <section className="relative isolate overflow-hidden border-b border-line/[0.06]">
       <div aria-hidden="true" className="top-glow absolute inset-0 -z-10" />
       <div aria-hidden="true" className="grid-bg absolute inset-0 -z-10" />
       <Container className="pb-12 pt-8 md:pb-16 md:pt-10">

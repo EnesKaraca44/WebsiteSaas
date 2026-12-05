@@ -86,7 +86,7 @@ export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMob
   const [phone, setPhone] = useState(false);
   const url = hasDemo ? demoUrl(w, lang) : null;
   return (
-    <li className="card-tint flex flex-col overflow-hidden rounded-lg border border-white/[0.07] bg-low transition-colors hover:border-white/15">
+    <li className="card-tint flex flex-col overflow-hidden rounded-lg border border-line/[0.07] bg-low transition-colors hover:border-line/15">
       <div className="group/shot relative aspect-[16/10] overflow-hidden bg-lowest">
         {url ? (
           <a href={url} target="_blank" rel="noopener" className="absolute inset-0 z-10" aria-label={`${w.name} — ${t.live} (${newTab})`}>
@@ -137,7 +137,7 @@ export function WorkCard({ w, t, pagesLabel, sectorName, sectorHref, has, hasMob
               type="button"
               aria-pressed={phone}
               onClick={() => setPhone((p) => !p)}
-              className="inline-flex h-10 items-center rounded border border-white/15 px-3 text-sm text-mute transition-colors hover:border-white/30 hover:text-ink"
+              className="inline-flex h-10 items-center rounded border border-line/15 px-3 text-sm text-mute transition-colors hover:border-line/30 hover:text-ink"
             >
               {phone ? t.desktop : t.phone}
             </button>
@@ -176,13 +176,13 @@ export function Portfolio({ t, pagesLabel, sectorNames, sectorHrefs, shots, mobi
 
   const pill = (active: boolean) =>
     `h-10 rounded-full border px-4 text-[15px] transition-colors ${
-      active ? "border-sky bg-sky text-on-sky font-semibold" : "border-white/15 text-mute hover:border-white/30 hover:text-ink"
+      active ? "border-sky bg-sky text-on-sky font-semibold" : "border-line/15 text-mute hover:border-line/30 hover:text-ink"
     }`;
 
   return (
     <div>
       {filters ? (
-        <div className="mb-8 space-y-4 rounded-lg border border-white/[0.07] bg-lowest p-4 md:p-5">
+        <div className="mb-8 space-y-4 rounded-lg border border-line/[0.07] bg-lowest p-4 md:p-5">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.sector}>
             <span className="mr-2 w-20 text-sm font-semibold text-mute">{t.sector}:</span>
             <button type="button" aria-pressed={sector === "all"} onClick={() => setSector("all")} className={pill(sector === "all")}>
