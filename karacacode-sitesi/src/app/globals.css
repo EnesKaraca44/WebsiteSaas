@@ -48,7 +48,7 @@ body {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 6.5rem;
 }
 
 ::selection {
@@ -85,6 +85,59 @@ html {
   background:
     radial-gradient(ellipse 60% 50% at 20% 0%, rgb(56 189 248 / 0.16), transparent 70%),
     radial-gradient(ellipse 40% 40% at 85% 10%, rgb(37 99 235 / 0.14), transparent 70%);
+}
+
+/* Hizmetler bölümü: koyu zeminden ayrışan mavi-mor aydınlatma */
+.services-bg {
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 20%, rgb(56 189 248 / 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 90% 70%, rgb(129 140 248 / 0.12), transparent 70%),
+    linear-gradient(180deg, #121827 0%, #0f131c 100%);
+}
+
+/* Hizmet kartı: kenar ve gölge kartın kendi vurgu rengiyle (--accent) parlar */
+.service-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 18px 50px -14px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.service-card li svg {
+  color: var(--accent);
+}
+
+/* Üst menü bağlantıları: üzerine gelince alttan büyüyen ışıklı çizgi, hafif yükselme ve parıltı */
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease,
+    text-shadow 0.25s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8, #bccbff);
+  box-shadow: 0 0 10px rgb(56 189 248 / 0.7);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-link:hover,
+.nav-link:focus-visible,
+.group:hover > .nav-link {
+  transform: translateY(-1px);
+  text-shadow: 0 0 18px rgb(56 189 248 / 0.45);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.group:hover > .nav-link::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 /* Birincil buton parıltısı */

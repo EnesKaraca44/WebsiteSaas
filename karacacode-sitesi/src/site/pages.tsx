@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { siteConfig } from "@/kit/config";
 import { formatPhone } from "@/kit/phone";
 import { makeSite, type PageCtx } from "@/kit/site";
@@ -11,7 +11,7 @@ import { Portfolio } from "./Portfolio";
 import { Shot } from "./Shot";
 import { Showcase, type ShowcaseItem } from "./Showcase";
 import { liveDemos, mobileShots, shots } from "./shots";
-import { Button, CheckPoints, Chip, Container, Icon, PageHero, SectionHead, SectionTag, Window, type CrumbItem, type IconName } from "./ui";
+import { Button, CheckPoints, Chip, Container, Dot, Icon, PageHero, SectionHead, SectionTag, Window, type CrumbItem, type IconName } from "./ui";
 import { demoUrl, works, type SectorKey, type Work } from "./works";
 
 // Sayfa düzeni, bir işletme sahibinin aklındaki sırayla:
@@ -36,7 +36,7 @@ const sectorIcons: Record<SectorKey, IconName> = {
 
 // Ana sayfa vitrini ve "örneklerden bazıları" için seçilen siteler
 const showcaseSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "mavra-beach-club", "lavanta-bahce", "norvia-hair-clinic", "ucurtma-anaokulu", "serit-surucu-kursu"];
-const homeSampleSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "lavanta-bahce", "mavra-beach-club"];
+const homeSampleSlugs = ["nara-residence", "ates-steakhouse", "kayra-butik-otel", "lumen-dental", "serit-mobil-uygulama-demo", "ucurtma-aile-uygulamasi-demo"];
 
 function sectorNames(c: Texts): Record<SectorKey, string> {
   return Object.fromEntries(sectorKeys.map((k) => [k, c.sectors[k].title])) as Record<SectorKey, string>;
@@ -241,7 +241,7 @@ function Steps({ c, detailed = false, deliverables }: { c: Texts; detailed?: boo
 }
 
 // Demo isteme bölümü: solda açıklama + WhatsApp, sağda kısa form
-function ContactSection({ ctx, id, sector, tag, title, lead }: { ctx: Ctx; id: string; sector?: SectorKey; tag: string; title: string; lead: string }) {
+function ContactSection({ ctx, id, sector, tag, title, lead, intake }: { ctx: Ctx; id: string; sector?: SectorKey; tag: string; title: string; lead: string; intake?: Texts["intake"] }) {
   const { lang, c } = ctx;
   return (
     <Section id={id}>
@@ -255,7 +255,7 @@ function ContactSection({ ctx, id, sector, tag, title, lead }: { ctx: Ctx; id: s
             <WhatsAppCard c={c} />
           </div>
         </div>
-        <IntakeForm t={c.intake} sectors={sectorOptions(c)} locale={lang} defaultSector={sector} />
+        <IntakeForm t={intake ?? c.intake} sectors={sectorOptions(c)} locale={lang} defaultSector={sector} />
       </div>
     </Section>
   );
@@ -316,21 +316,277 @@ function SectorTiles({ ctx }: { ctx: Ctx }) {
   );
 }
 
-function Benefits({ c }: { c: Texts }) {
-  const icons: IconName[] = ["globe", "chat", "calendar", "eye", "layers", "shield"];
+// Kurumsal yazılım şirketi görünümü: hizmet yelpazesi önde, sektörel web siteleri ve demolar ayrı bir bölümde.
+
+const serviceIcons: IconName[] = ["globe", "layers", "smartphone", "dashboard", "workflow", "cpu"];
+const whyIcons: IconName[] = ["code", "eye", "shield", "chat"];
+const processIcons: IconName[] = ["search", "pen", "code", "check", "rocket"];
+const techStack = ["Next.js", "React", "TypeScript", "Node.js", "React Native", "PostgreSQL", "Tailwind CSS", "REST API", "Docker", "Vercel", "OpenAI & Claude API", "GSAP"];
+
+// Hero sağ tarafı: yönetim paneli ve kod penceresiyle "yazılım" hissi veren temsili ekran
+function HeroVisual({ lang }: { lang: string }) {
+  const tr = lang === "tr";
+  const kpis = tr
+    ? [
+        { label: "Yeni talep", value: "128", delta: "+18%" },
+        { label: "Sipariş", value: "1.240", delta: "+9%" },
+        { label: "Dönüşüm", value: "%4,8", delta: "+1,2" },
+      ]
+    : [
+        { label: "New leads", value: "128", delta: "+18%" },
+        { label: "Orders", value: "1,240", delta: "+9%" },
+        { label: "Conversion", value: "4.8%", delta: "+1.2" },
+      ];
+  const bars = [38, 52, 44, 63, 58, 72, 66, 84, 78, 92, 86, 100];
+  const rows = tr
+    ? [
+        ["Web sitesi formu", "Yeni", "mint"],
+        ["Mobil uygulama", "Onaylandı", "sky"],
+        ["WhatsApp", "Yanıtlandı", "mint"],
+      ]
+    : [
+        ["Website form", "New", "mint"],
+        ["Mobile app", "Approved", "sky"],
+        ["WhatsApp", "Replied", "mint"],
+      ];
+  return (
+    <div aria-hidden="true" className="relative mx-auto w-full max-w-[620px] select-none sm:pb-10 lg:pb-0">
+      <Window title="panel.karacacode.com" right={<span className="flex items-center gap-1.5 text-mint"><Dot />live</span>}>
+        <div className="grid grid-cols-[52px_1fr] bg-lowest">
+          <div className="flex flex-col items-center gap-3 border-r border-white/[0.06] py-4">
+            {(["dashboard", "layers", "chat", "calendar", "database"] as IconName[]).map((n, i) => (
+              <span key={n} className={`flex h-8 w-8 items-center justify-center rounded ${i === 0 ? "bg-sky/15 text-sky" : "text-dim"}`}>
+                <Icon name={n} className="h-4 w-4" />
+              </span>
+            ))}
+          </div>
+          <div className="p-4 sm:p-5">
+            <div className="grid grid-cols-3 gap-2.5">
+              {kpis.map((k) => (
+                <div key={k.label} className="rounded-md border border-white/[0.06] bg-low p-3">
+                  <p className="truncate text-[11px] text-dim">{k.label}</p>
+                  <p className="mt-1 font-display text-lg font-bold text-ink sm:text-xl">{k.value}</p>
+                  <p className="text-[11px] font-semibold text-mint">{k.delta}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-3 rounded-md border border-white/[0.06] bg-low p-3">
+              <div className="flex h-24 items-end gap-1.5 sm:h-28">
+                {bars.map((h, i) => (
+                  <span key={i} className="flex-1 rounded-sm bg-gradient-to-t from-cobalt/60 to-sky" style={{ height: `${h}%`, opacity: 0.45 + i * 0.045 }} />
+                ))}
+              </div>
+            </div>
+            <ul className="mt-3 space-y-1.5">
+              {rows.map(([name, status, tone]) => (
+                <li key={name} className="flex items-center justify-between rounded-md bg-white/[0.025] px-3 py-2 text-[12px]">
+                  <span className="text-mute">{name}</span>
+                  <span className={`rounded px-2 py-0.5 font-semibold ${tone === "mint" ? "bg-mint/10 text-mint" : "bg-sky/10 text-sky"}`}>{status}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Window>
+
+      {/* Kod penceresi: panelin sol altına taşar */}
+      <div className="absolute -bottom-2 -left-8 hidden w-[62%] sm:block lg:-bottom-10">
+        <Window title="api/orders.ts" bodyClassName="px-4 py-3 font-mono text-[11px] leading-5 sm:text-[12px]">
+          <p>
+            <span className="text-periwinkle">export async function</span> <span className="text-sky">POST</span>
+            <span className="text-mute">(req) {"{"}</span>
+          </p>
+          <p className="pl-4">
+            <span className="text-periwinkle">const</span> <span className="text-ink">order</span> <span className="text-mute">=</span> <span className="text-periwinkle">await</span>{" "}
+            <span className="text-sky">db</span>
+            <span className="text-mute">.order.create(…)</span>
+          </p>
+          <p className="pl-4">
+            <span className="text-periwinkle">await</span> <span className="text-sky">notify</span>
+            <span className="text-mute">(</span>
+            <span className="text-mint">&quot;whatsapp&quot;</span>
+            <span className="text-mute">, order)</span>
+          </p>
+          <p className="pl-4">
+            <span className="text-periwinkle">return</span> <span className="text-mute">Response.json(order)</span>
+          </p>
+          <p className="caret text-mute">{"}"}</p>
+        </Window>
+      </div>
+
+      {/* Telefon bildirimi: panelin sağ üstüne taşar */}
+      <div className="absolute -right-2 -top-6 hidden w-52 rounded-lg border border-white/[0.08] bg-high/95 p-3 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)] backdrop-blur sm:block lg:-right-6">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-mint/15 text-mint">
+            <Icon name="smartphone" className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-[12px] font-semibold text-ink">{tr ? "Yeni sipariş alındı" : "New order received"}</p>
+            <p className="truncate text-[11px] text-dim">{tr ? "Mobil uygulama · şimdi" : "Mobile app · now"}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Kurumsal göstergeler: yalnızca doğrulanabilir rakamlar (hizmet alanı, sektör, geliştirilen proje, özel kod)
+function StatsStrip({ c }: { c: Texts }) {
+  const projects = `${Math.floor(works.length / 10) * 10}+`;
+  const values = [`${c.corp.services.items.length}`, `${sectorKeys.length}`, projects, "100%"];
+  const icons: IconName[] = ["layers", "building", "code", "shield"];
+  return (
+    <Reveal className="grid grid-cols-2 overflow-hidden rounded-xl border border-white/[0.08] bg-gradient-to-b from-high/40 to-low/80 lg:grid-cols-4">
+      {c.corp.stats.map((label, i) => {
+        const v = values[i];
+        const suffix = v.match(/[+%]/)?.[0] ?? "";
+        return (
+          <div
+            key={label}
+            className="flex items-center gap-5 border-white/[0.07] px-5 py-6 sm:py-7 max-lg:[&:nth-child(-n+2)]:border-b [&:nth-child(odd)]:border-r lg:border-r lg:px-8 lg:last:border-r-0"
+          >
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-sky/25 bg-sky/10 text-sky max-sm:hidden">
+              <Icon name={icons[i]} className="h-6 w-6" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-display text-[32px] font-extrabold leading-none tracking-[-0.02em] text-ink md:text-[40px]">
+                {v.replace(/[+%]/g, "")}
+                <span className="text-sky">{suffix}</span>
+              </p>
+              <p className="mt-2 text-[14px] leading-5 text-mute md:text-[15px]">{label}</p>
+            </div>
+          </div>
+        );
+      })}
+    </Reveal>
+  );
+}
+
+function TechMarquee({ label }: { label: string }) {
+  const row = [...techStack, ...techStack];
+  return (
+    <div className="border-y border-white/[0.06] bg-lowest/60 py-8">
+      <Container>
+        <p className="label mb-5 text-center text-dim">{label}</p>
+      </Container>
+      <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+        <ul className="marquee-track flex w-max gap-4" aria-label={label}>
+          {row.map((t, i) => (
+            <li
+              key={`${t}-${i}`}
+              aria-hidden={i >= techStack.length ? true : undefined}
+              className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-white/[0.08] bg-low px-5 py-2.5 font-mono text-[14px] text-mute"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-sky" />
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// Her hizmetin kendi vurgu rengi: koyu zeminde kartları birbirinden ve arka plandan ayırır
+const serviceAccents = ["#38bdf8", "#818cf8", "#4edea3", "#fbbf24", "#f472b6", "#a78bfa"];
+
+function Services({ ctx }: { ctx: Ctx }) {
+  const { c } = ctx;
+  const s = c.corp.services;
+  const href = (link?: string) => (link === "web" ? "#sektorler" : link === "apps" ? "#calismalar" : "#iletisim-formu");
   return (
     <>
-      <SectionHead tag={c.benefits.tag} icon="check" title={c.benefits.title} lead={c.benefits.lead} />
-      <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {c.benefits.items.map((b, i) => (
-          <div key={b.title} className="flex gap-4 rounded-lg border border-white/[0.07] bg-low p-6">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-mint/10 text-mint">
-              <Icon name={icons[i]} className="h-5 w-5" />
+      <SectionHead tag={s.tag} icon="layers" title={s.title} lead={s.lead} />
+      <Reveal className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {s.items.map((it, i) => {
+          const accent = serviceAccents[i];
+          return (
+            <a
+              key={it.title}
+              href={href(it.link)}
+              style={{ "--accent": accent } as CSSProperties}
+              className="service-card group relative flex flex-col overflow-hidden rounded-xl border border-white/[0.1] bg-gradient-to-b from-high/70 to-low p-6 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.7)] transition-[border-color,box-shadow] duration-300 md:p-7"
+            >
+              {/* Üst renk çizgisi ve köşe parıltısı */}
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px]" style={{ background: `linear-gradient(90deg, ${accent}, transparent)` }} />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-44 w-44 rounded-full opacity-25 blur-3xl transition-opacity duration-300 group-hover:opacity-50"
+                style={{ background: accent }}
+              />
+              <span aria-hidden="true" className="absolute right-6 top-5 font-display text-[44px] font-bold leading-none text-white/[0.06]">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+
+              <span
+                className="relative flex h-14 w-14 items-center justify-center rounded-xl border"
+                style={{ color: accent, background: `${accent}1f`, borderColor: `${accent}55`, boxShadow: `0 0 28px -6px ${accent}80` }}
+              >
+                <Icon name={serviceIcons[i]} className="h-7 w-7" />
+              </span>
+              <h3 className="relative mt-6 font-display text-[22px] font-bold text-ink">{it.title}</h3>
+              <p className="relative mt-2 text-[15px] leading-6 text-mute">{it.text}</p>
+              <ul className="relative mt-5 space-y-2.5 border-t border-white/[0.08] pt-5">
+                {it.bullets.map((b) => (
+                  <li key={b} className="flex gap-2.5 text-[14px] text-ink/85">
+                    <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0" />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <p className="relative mt-auto flex items-center gap-1.5 pt-6 text-[15px] font-semibold" style={{ color: accent }}>
+                {it.link ? c.sectorPage.examplesCta : c.nav.cta}
+                <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </p>
+            </a>
+          );
+        })}
+      </Reveal>
+    </>
+  );
+}
+
+function WhyUs({ c }: { c: Texts }) {
+  const w = c.corp.why;
+  return (
+    <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+      <div>
+        <SectionTag icon="shield">{w.tag}</SectionTag>
+        <h2 className="font-display text-[28px] font-semibold leading-9 tracking-[-0.02em] text-ink md:text-[40px] md:leading-[48px]">{w.title}</h2>
+        <p className="mt-4 text-[17px] leading-7 text-mute">{w.lead}</p>
+        <CheckPoints items={c.corp.hero.points} className="mt-8 flex-col gap-y-3" />
+      </div>
+      <Reveal className="grid gap-4 sm:grid-cols-2">
+        {w.items.map((it, i) => (
+          <div key={it.title} className="rounded-lg border border-white/[0.07] bg-low p-6">
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-mint/10 text-mint">
+              <Icon name={whyIcons[i]} className="h-5 w-5" />
             </span>
-            <div>
-              <h3 className="font-display text-lg font-semibold text-ink">{b.title}</h3>
-              <p className="mt-1.5 text-[15px] leading-6 text-mute">{b.text}</p>
+            <h3 className="mt-4 font-display text-lg font-semibold text-ink">{it.title}</h3>
+            <p className="mt-2 text-[15px] leading-6 text-mute">{it.text}</p>
+          </div>
+        ))}
+      </Reveal>
+    </div>
+  );
+}
+
+function CorpProcess({ c }: { c: Texts }) {
+  const p = c.corp.process;
+  return (
+    <>
+      <SectionHead tag={p.tag} icon="activity" title={p.title} lead={p.lead} />
+      <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {p.steps.map((s, i) => (
+          <div key={s.title} className="relative flex flex-col rounded-lg border border-white/[0.07] bg-low p-6">
+            <div className="flex items-center justify-between">
+              <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-sky/10 text-sky">
+                <Icon name={processIcons[i]} className="h-5 w-5" />
+              </span>
+              <span className="font-mono text-[13px] font-semibold text-dim">{String(i + 1).padStart(2, "0")}</span>
             </div>
+            <h3 className="mt-5 font-display text-lg font-semibold text-ink">{s.title}</h3>
+            <p className="mt-2 text-[15px] leading-6 text-mute">{s.text}</p>
           </div>
         ))}
       </Reveal>
@@ -338,27 +594,31 @@ function Benefits({ c }: { c: Texts }) {
   );
 }
 
-function Promises({ c }: { c: Texts }) {
-  const icons: IconName[] = ["eye", "shield", "bolt"];
+function CorpFaq({ c }: { c: Texts }) {
+  const f = c.corp.faq;
   return (
     <>
-      <SectionHead tag={c.promises.tag} icon="shield" title={c.promises.title} />
-      <Reveal className="grid gap-4 md:grid-cols-3">
-        {c.promises.items.map((it, i) => (
-          <div key={it.title} className="rounded-lg border border-white/[0.07] bg-low p-6">
-            <Icon name={icons[i]} className="h-6 w-6 text-sky" />
-            <h3 className="mt-4 font-display text-xl font-semibold text-ink">{it.title}</h3>
-            <p className="mt-2 text-[16px] leading-7 text-mute">{it.text}</p>
-          </div>
+      <SectionHead tag={f.tag} icon="chat" title={f.title} lead={f.lead} />
+      <div className="grid gap-3 md:grid-cols-2">
+        {f.items.map((it) => (
+          <details key={it.q} className="group rounded-lg border border-white/[0.07] bg-low open:border-sky/30">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-display text-[17px] font-semibold text-ink">
+              {it.q}
+              <span aria-hidden="true" className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/5 text-sky transition-transform group-open:rotate-45">
+                <Icon name="plus" className="h-4 w-4" />
+              </span>
+            </summary>
+            <p className="px-5 pb-5 text-[16px] leading-7 text-mute">{it.a}</p>
+          </details>
         ))}
-      </Reveal>
+      </div>
     </>
   );
 }
 
 function homePage(ctx: Ctx) {
   const { lang, c } = ctx;
-  const h = c.hero;
+  const h = c.corp.hero;
   const names = sectorNames(c);
   const showcase: ShowcaseItem[] = showcaseSlugs.map((slug) => {
     const w = workBySlug(slug);
@@ -376,55 +636,63 @@ function homePage(ctx: Ctx) {
       <section className="relative isolate overflow-hidden">
         <div aria-hidden="true" className="top-glow absolute inset-0 -z-10" />
         <div aria-hidden="true" className="grid-bg absolute inset-0 -z-10" />
-        <Container className="grid items-center gap-12 pb-16 pt-10 md:pb-24 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+        <Container className="grid items-center gap-14 pb-14 pt-10 md:pb-20 md:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
           <div>
-            <Chip tone="mint">{h.badge}</Chip>
-            <h1 className="mt-6 font-display text-[38px] font-bold leading-[46px] tracking-[-0.02em] text-ink md:text-[54px] md:leading-[62px]">
-              {h.titleA} <span className="text-sky">{h.titleAccent}</span> {h.titleB}
+            <Chip tone="sky">{h.badge}</Chip>
+            <h1 className="mt-6 font-display text-[38px] font-bold leading-[46px] tracking-[-0.02em] text-ink md:text-[56px] md:leading-[64px]">
+              {h.titleA} <span className="bg-gradient-to-r from-sky to-periwinkle bg-clip-text text-transparent">{h.titleAccent}</span> {h.titleB}
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-mute">{h.text}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={`/${lang}/iletisim`}>{h.cta}</Button>
-              <Button href={`/${lang}/ornek-siteler`} variant="outline">
+              <Button href="#iletisim-formu">{h.cta}</Button>
+              <Button href="#calismalar" variant="outline">
                 {h.secondary}
               </Button>
             </div>
-            <a href={waHref(c)} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-[15px] text-mint hover:underline">
-              <Icon name="chat" className="h-4 w-4" />
-              {c.common.orWhatsapp}
-            </a>
             <CheckPoints items={h.points} className="mt-8" />
           </div>
-          <Showcase items={showcase} label={h.showcaseLabel} choose={c.showcase.tag} browse={h.browse} newTab={c.common.newTab} />
+          <HeroVisual lang={lang} />
+        </Container>
+        <Container className="pb-16 md:pb-20">
+          <StatsStrip c={c} />
         </Container>
       </section>
 
-      <Section id="sektorler" className="border-t border-white/[0.06]">
-        <SectionHead tag={c.sectorsSection.tag} icon="layers" title={c.sectorsSection.title} lead={c.sectorsSection.lead} />
+      <TechMarquee label={c.corp.stackTag} />
+
+      <section id="hizmetler" className="relative isolate overflow-hidden py-16 md:py-24">
+        <div aria-hidden="true" className="services-bg absolute inset-0 -z-10" />
+        <div aria-hidden="true" className="grid-bg absolute inset-0 -z-10 opacity-60" />
+        <Container>
+          <Services ctx={ctx} />
+        </Container>
+      </section>
+
+      <Section id="sektorler" className="border-y border-white/[0.06] bg-lowest/60">
+        <div className="mb-12 grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
+          <div>
+            <SectionTag icon="globe">{c.corp.web.tag}</SectionTag>
+            <h2 className="font-display text-[28px] font-semibold leading-9 tracking-[-0.02em] text-ink md:text-[40px] md:leading-[48px]">{c.corp.web.title}</h2>
+            <p className="mt-4 text-[17px] leading-7 text-mute">{c.corp.web.lead}</p>
+            <CheckPoints items={c.corp.web.points} className="mt-6 flex-col gap-y-3" />
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href={`/${lang}/iletisim`}>{c.corp.web.cta}</Button>
+              <Button href={`/${lang}/ornek-siteler`} variant="outline">
+                {c.corp.web.secondary} ({works.length})
+              </Button>
+            </div>
+          </div>
+          <Showcase items={showcase} label={c.hero.showcaseLabel} choose={c.showcase.tag} browse={c.hero.browse} newTab={c.common.newTab} />
+        </div>
         <SectorTiles ctx={ctx} />
       </Section>
 
-      <Section className="border-y border-white/[0.06] bg-lowest/60">
+      <Section id="calismalar">
         <SectionHead
-          tag={c.steps.tag}
-          icon="activity"
-          title={c.steps.title}
-          lead={c.steps.lead}
-          aside={
-            <Button href={`/${lang}/nasil-calisiyoruz`} variant="outline">
-              {c.steps.cta}
-            </Button>
-          }
-        />
-        <Steps c={c} />
-      </Section>
-
-      <Section>
-        <SectionHead
-          tag={c.showcase.tag}
+          tag={c.corp.works.tag}
           icon="eye"
-          title={c.showcase.title}
-          lead={c.showcase.lead}
+          title={c.corp.works.title}
+          lead={c.corp.works.lead}
           aside={
             <Button href={`/${lang}/ornek-siteler`} variant="outline">
               {c.showcase.button} ({works.length})
@@ -434,17 +702,26 @@ function homePage(ctx: Ctx) {
         <PortfolioFor ctx={ctx} filters={false} slugs={homeSampleSlugs} />
       </Section>
 
-      <Section className="border-y border-white/[0.06] bg-lowest/60">
-        <Benefits c={c} />
+      <Section id="neden-karacacode" className="border-y border-white/[0.06] bg-lowest/60">
+        <WhyUs c={c} />
       </Section>
 
       <Section>
-        <Promises c={c} />
+        <CorpProcess c={c} />
       </Section>
 
-      <FaqSection c={c} className="border-y border-white/[0.06] bg-lowest/60" />
+      <Section className="border-y border-white/[0.06] bg-lowest/60">
+        <CorpFaq c={c} />
+      </Section>
 
-      <ContactSection ctx={ctx} id="demo" tag={c.contactBlock.tag} title={c.contactBlock.title} lead={c.contactBlock.lead} />
+      <ContactSection
+        ctx={ctx}
+        id="iletisim-formu"
+        tag={c.corp.contact.tag}
+        title={c.corp.contact.title}
+        lead={c.corp.contact.lead}
+        intake={{ ...c.intake, title: c.corp.contact.formTitle, submit: c.corp.contact.submit }}
+      />
     </>
   );
 }

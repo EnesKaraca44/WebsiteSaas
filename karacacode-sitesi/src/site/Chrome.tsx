@@ -15,7 +15,7 @@ const sectorKeys = Object.keys(sectorSlugs) as SectorKey[];
 
 // Logo: public/brand/karaca-code-logo-koyu-zemin.svg (koyu zemin için açık renkli, kenar boşluğu kırpılmış kopya).
 // Açık zemin için orijinali: public/brand/karaca-code-logo-acik-zemin.svg
-function Logo({ lang, className = "h-9 sm:h-11 md:h-14" }: { lang: string; className?: string }) {
+function Logo({ lang, className = "h-10 sm:h-12 md:h-[60px] xl:h-14 2xl:h-[60px]" }: { lang: string; className?: string }) {
   return (
     <Link href={`/${lang}`} className="flex shrink-0 items-center" aria-label={`${siteConfig.name} — ana sayfa`}>
       <Image
@@ -33,82 +33,124 @@ function Logo({ lang, className = "h-9 sm:h-11 md:h-14" }: { lang: string; class
 
 const waHref = (c: Texts) => `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(c.whatsappMessage)}`;
 
+type DropItem = { href: string; title: string; sub: string };
+
+// Üst menüde açılır başlık: üzerine gelince ya da klavyeyle odaklanınca açılır
+function Dropdown({ href, label, items, link, width = "w-80" }: { href: string; label: string; items: DropItem[]; link: string; width?: string }) {
+  return (
+    <div className="group relative">
+      <Link href={href} className={`${link} inline-flex items-center gap-1.5 text-ink/85 hover:text-ink group-hover:text-ink`}>
+        {label}
+        <span aria-hidden="true" className="text-[11px] transition-transform duration-300 group-hover:rotate-180">
+          ▾
+        </span>
+      </Link>
+      <div className={`invisible absolute left-0 top-full ${width} pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100`}>
+        <ul className="rounded-lg border border-white/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]">
+          {items.map((it) => (
+            <li key={it.href}>
+              <Link href={it.href} className="block rounded px-3 py-2.5 hover:bg-white/5">
+                <span className="block text-[15px] text-ink">{it.title}</span>
+                <span className="block text-[13px] text-dim">{it.sub}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
 export function Header({ lang, dict, c }: ChromeProps<Texts>) {
-  const link = "whitespace-nowrap text-[15px] transition-colors";
+  const link = "nav-link whitespace-nowrap text-[16px] font-medium tracking-[0.005em]";
+  const idle = "text-ink/85 hover:text-ink";
+  const [worksItem, howItem, packagesItem, contactItem] = c.nav.items;
+  const sectorItems: DropItem[] = sectorKeys.map((k) => ({ href: `/${lang}/${sectorSlugs[k]}`, title: c.sectors[k].title, sub: c.sectors[k].short }));
+  const companyItems: DropItem[] = [
+    { href: `/${lang}#neden-karacacode`, title: c.nav.why, sub: c.nav.companySubs[0] },
+    { href: `/${lang}/${howItem.slug}`, title: howItem.label, sub: c.nav.companySubs[1] },
+    { href: `/${lang}/${packagesItem.slug}`, title: packagesItem.label, sub: c.nav.companySubs[2] },
+  ];
+  const mobileLink = "block rounded px-3 py-3 text-[16px] text-ink hover:bg-white/5";
+  const mobileSub = "block rounded px-3 py-2.5 text-[15px] text-mute hover:bg-white/5";
   return (
     <header className="sticky top-0 z-40 bg-canvas/90 shadow-[0_1px_8px_rgba(0,0,0,0.35)] backdrop-blur-xl">
-      <Container className="flex h-16 items-center justify-between gap-4 md:h-20">
+      <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:h-[88px] lg:px-8 2xl:px-10">
         <Logo lang={lang} />
 
-        <nav aria-label="Ana menü" className="hidden items-center gap-7 xl:flex">
-          {/* Sektörler: üzerine gelince ya da klavyeyle odaklanınca açılır */}
-          <div className="group relative">
-            <Link href={`/${lang}#sektorler`} className={`${link} inline-flex items-center gap-1 text-mute hover:text-ink`}>
-              {c.nav.sectors}
-              <span aria-hidden="true" className="text-[11px]">
-                ▾
-              </span>
-            </Link>
-            <div className="invisible absolute left-0 top-full w-80 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-lg border border-white/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]">
-                {sectorKeys.map((k) => (
-                  <li key={k}>
-                    <Link href={`/${lang}/${sectorSlugs[k]}`} className="block rounded px-3 py-2.5 hover:bg-white/5">
-                      <span className="block text-[15px] text-ink">{c.sectors[k].title}</span>
-                      <span className="block text-[13px] text-dim">{c.sectors[k].short}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          {c.nav.items.map((l) => (
-            <ActiveLink key={l.slug} href={`/${lang}/${l.slug}`} className={link}>
-              {l.label}
+        {/* Menü ve "Teklif Al" sağda yan yana durur */}
+        <div className="flex items-center gap-3 md:gap-4 xl:gap-8">
+          <nav aria-label="Ana menü" className="hidden items-center gap-7 xl:flex 2xl:gap-8">
+            <ActiveLink href={`/${lang}`} exact className={link} activeClassName="text-sky" idleClassName={idle}>
+              {c.nav.home}
             </ActiveLink>
-          ))}
-        </nav>
+            <Link href={`/${lang}#hizmetler`} className={`${link} ${idle}`}>
+              {c.nav.services}
+            </Link>
+            <Dropdown href={`/${lang}#sektorler`} label={c.nav.sectors} items={sectorItems} link={link} />
+            <ActiveLink href={`/${lang}/${worksItem.slug}`} className={link} activeClassName="text-sky" idleClassName={idle}>
+              {c.nav.works}
+            </ActiveLink>
+            <Dropdown href={`/${lang}#neden-karacacode`} label={c.nav.company} items={companyItems} link={link} width="w-72" />
+            <ActiveLink href={`/${lang}/${contactItem.slug}`} className={link} activeClassName="text-sky" idleClassName={idle}>
+              {contactItem.label}
+            </ActiveLink>
+          </nav>
 
-        <div className="flex items-center gap-3 md:gap-4">
-          <div className="text-sm text-mute">
-            <LanguageSwitcher current={lang} label={dict.common.language} />
-          </div>
-          <Link
-            href={`/${lang}/iletisim`}
-            className="glow hidden h-11 items-center whitespace-nowrap rounded bg-sky px-5 text-[15px] font-semibold text-on-sky transition-all hover:bg-sky-soft md:inline-flex"
-          >
-            {c.nav.cta}
-          </Link>
-          <MobileMenu className="relative xl:hidden">
-            <summary className="flex h-11 cursor-pointer list-none items-center gap-2 rounded border border-white/20 px-4 text-[15px] font-medium text-ink">
-              <span aria-hidden="true" className="text-lg leading-none">
-                ☰
-              </span>
-              {/* Çok dar telefonlarda logo sığsın diye yazı gizlenir, ekran okuyucu yine okur */}
-              <span className="max-[389px]:sr-only">{c.nav.menu}</span>
-            </summary>
-            <nav
-              aria-label="Telefon menüsü"
-              className="absolute right-0 mt-2 max-h-[75svh] w-[min(20rem,calc(100vw-2.5rem))] overflow-auto rounded-lg border border-white/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]"
+          <div className="flex items-center gap-3 md:gap-4">
+            <div className="text-sm text-mute">
+              <LanguageSwitcher current={lang} label={dict.common.language} />
+            </div>
+            <Link
+              href={`/${lang}/iletisim`}
+              className="glow hidden h-12 items-center whitespace-nowrap rounded bg-sky px-6 text-[16px] font-semibold text-on-sky transition-all duration-300 hover:-translate-y-0.5 hover:bg-sky-soft md:inline-flex"
             >
-              {c.nav.items.map((l) => (
-                <Link key={l.slug} href={`/${lang}/${l.slug}`} className="block rounded px-3 py-3 text-[16px] text-ink hover:bg-white/5">
-                  {l.label}
+              {c.nav.cta}
+            </Link>
+            <MobileMenu className="relative xl:hidden">
+              <summary className="flex h-11 cursor-pointer list-none items-center gap-2 rounded border border-white/20 px-4 text-[15px] font-medium text-ink">
+                <span aria-hidden="true" className="text-lg leading-none">
+                  ☰
+                </span>
+                {/* Çok dar telefonlarda logo sığsın diye yazı gizlenir, ekran okuyucu yine okur */}
+                <span className="max-[389px]:sr-only">{c.nav.menu}</span>
+              </summary>
+              <nav
+                aria-label="Telefon menüsü"
+                className="absolute right-0 mt-2 max-h-[75svh] w-[min(20rem,calc(100vw-2.5rem))] overflow-auto rounded-lg border border-white/10 bg-high p-2 shadow-[0_8px_32px_-4px_rgba(0,0,0,0.6)]"
+              >
+                <Link href={`/${lang}`} className={mobileLink}>
+                  {c.nav.home}
                 </Link>
-              ))}
-              <p className="label px-3 pb-1 pt-4 text-dim">{c.nav.sectors}</p>
-              {sectorKeys.map((k) => (
-                <Link key={k} href={`/${lang}/${sectorSlugs[k]}`} className="block rounded px-3 py-2.5 text-[15px] text-mute hover:bg-white/5">
-                  {c.sectors[k].title}
+                <Link href={`/${lang}#hizmetler`} className={mobileLink}>
+                  {c.nav.services}
                 </Link>
-              ))}
-              <Link href={`/${lang}/iletisim`} className="mt-2 flex h-12 items-center justify-center rounded bg-sky font-semibold text-on-sky">
-                {c.nav.cta}
-              </Link>
-            </nav>
-          </MobileMenu>
+                <Link href={`/${lang}/${worksItem.slug}`} className={mobileLink}>
+                  {c.nav.works}
+                </Link>
+                <Link href={`/${lang}/${contactItem.slug}`} className={mobileLink}>
+                  {contactItem.label}
+                </Link>
+                <p className="label px-3 pb-1 pt-4 text-dim">{c.nav.company}</p>
+                {companyItems.map((it) => (
+                  <Link key={it.href} href={it.href} className={mobileSub}>
+                    {it.title}
+                  </Link>
+                ))}
+                <p className="label px-3 pb-1 pt-4 text-dim">{c.nav.sectors}</p>
+                {sectorItems.map((it) => (
+                  <Link key={it.href} href={it.href} className={mobileSub}>
+                    {it.title}
+                  </Link>
+                ))}
+                <Link href={`/${lang}/iletisim`} className="mt-2 flex h-12 items-center justify-center rounded bg-sky font-semibold text-on-sky">
+                  {c.nav.cta}
+                </Link>
+              </nav>
+            </MobileMenu>
+          </div>
         </div>
-      </Container>
+      </div>
     </header>
   );
 }

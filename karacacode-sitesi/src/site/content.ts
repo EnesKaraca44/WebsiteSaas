@@ -41,10 +41,24 @@ export type CaseText = {
   solution: string;
 };
 
+export type CorpText = {
+  hero: { badge: string; titleA: string; titleAccent: string; titleB: string; text: string; cta: string; secondary: string; points: string[] };
+  stats: string[]; // sırayla: hizmet alanı, sektör, proje, özel kod
+  stackTag: string;
+  services: { tag: string; title: string; lead: string; items: { title: string; text: string; bullets: string[]; link?: string }[] };
+  web: { tag: string; title: string; lead: string; points: string[]; cta: string; secondary: string };
+  works: { tag: string; title: string; lead: string };
+  why: { tag: string; title: string; lead: string; items: TitleText[] };
+  process: { tag: string; title: string; lead: string; steps: TitleText[] };
+  faq: { tag: string; title: string; lead: string; items: { q: string; a: string }[] };
+  contact: { tag: string; title: string; lead: string; formTitle: string; submit: string };
+};
+
 export type Texts = {
+  corp: CorpText;
   whatsappMessage: string;
   common: { home: string; orWhatsapp: string; examples: string; pages: string; newTab: string };
-  nav: { sectors: string; items: { slug: string; label: string }[]; cta: string; menu: string };
+  nav: { home: string; why: string; works: string; company: string; companySubs: [string, string, string]; services: string; sectors: string; items: { slug: string; label: string }[]; cta: string; menu: string };
   hero: {
     badge: string;
     titleA: string;
@@ -112,6 +126,9 @@ export type Texts = {
     count: string;
     onePage: string;
     live: string;
+    appLive: string;
+    appDemo: string;
+    familyAppDemo: string;
     want: string;
     phone: string;
     desktop: string;
@@ -187,9 +204,103 @@ export type Texts = {
 };
 
 const tr: Texts = {
-  whatsappMessage: "Merhaba, KaracaCode sitesinden yazıyorum. İşletmem için ücretsiz demo istiyorum.",
+  corp: {
+    hero: {
+      badge: "Yazılım geliştirme & dijital dönüşüm",
+      titleA: "İşinizi büyüten",
+      titleAccent: "yazılım sistemleri",
+      titleB: "geliştiriyoruz.",
+      text: "KaracaCode; kurumsal web siteleri, web uygulamaları, mobil uygulamalar, yönetim panelleri ve iş süreçlerinizi otomatikleştiren özel yazılımlar geliştiren bir yazılım şirketidir. Fikrinizi analiz eder, tasarlar, kodlar ve yayına aldıktan sonra da yanınızda kalırız.",
+      cta: "Projenizi Konuşalım",
+      secondary: "Çalışmalarımızı İnceleyin",
+      points: ["Hazır tema yok, özel kod", "Web, mobil ve panel tek ekipten", "Yayın sonrası teknik destek"],
+    },
+    stats: [
+      "Uzmanlık alanı",
+      "Sektöre özel altyapı",
+      "Geliştirilen proje",
+      "Özel yazılım",
+    ],
+    stackTag: "Kullandığımız teknolojiler",
+    services: {
+      tag: "Hizmetlerimiz",
+      title: "Uçtan uca yazılım çözümleri",
+      lead: "Tek bir web sitesinden şirketinizin tüm iş akışını yöneten sistemlere kadar; ihtiyacınızı analiz edip doğru teknolojiyle geliştiriyoruz.",
+      items: [
+        { title: "Kurumsal web siteleri", text: "Markanızı doğru anlatan, hızlı açılan ve müşteri talebi getiren web siteleri.", bullets: ["Sektörünüze özel tasarım", "Türkçe, İngilizce ve diğer diller", "Google uyumlu altyapı (SEO)"], link: "web" },
+        { title: "Web uygulamaları & SaaS", text: "Tarayıcıdan çalışan, ölçeklenebilir iş uygulamaları ve abonelikli yazılım ürünleri.", bullets: ["Üyelik, rol ve yetki yönetimi", "Ödeme ve abonelik altyapısı", "Ölçeklenebilir bulut mimarisi"] },
+        { title: "Mobil uygulamalar", text: "iOS ve Android için müşterilerinizin ve ekibinizin her gün kullanacağı uygulamalar.", bullets: ["iOS ve Android tek kod tabanı", "Bildirimler ve çevrimdışı kullanım", "App Store ve Google Play yayını"], link: "apps" },
+        { title: "Yönetim paneli & dashboard", text: "Siparişleri, randevuları, stokları ve raporları tek ekrandan yönettiğiniz paneller.", bullets: ["Gerçek zamanlı göstergeler", "Kullanıcıya özel yetkiler", "Excel ve PDF raporlama"] },
+        { title: "Otomasyon & entegrasyon", text: "Elle yapılan tekrarlı işleri yazılıma devredin; sistemleriniz birbiriyle konuşsun.", bullets: ["WhatsApp, e-posta ve SMS bildirimleri", "Muhasebe, ödeme ve CRM entegrasyonu", "Zamanlanmış görevler ve API'ler"] },
+        { title: "Yapay zekâ çözümleri", text: "İşletmenizin verisiyle çalışan, zaman kazandıran yapay zekâ araçları.", bullets: ["Müşteri destek asistanı", "Belge ve form okuma", "Akıllı arama ve öneri sistemleri"] },
+      ],
+    },
+    web: {
+      tag: "Sektörel web çözümleri",
+      title: "Sektörünüze hazır web siteleri, önce ücretsiz demo",
+      lead: "Dokuz sektör için geliştirdiğimiz hazır altyapılarla işletmenize özel siteyi hızla hazırlıyoruz. Önce size özel örneği ücretsiz gösteriyoruz; beğenirseniz yayına alıyoruz.",
+      points: ["1–2 günde size özel demo", "Yaklaşık bir haftada yayında", "Sektör kurallarına uygun içerik"],
+      cta: "Ücretsiz Demo İste",
+      secondary: "Tüm Örnek Siteler",
+    },
+    works: {
+      tag: "Çalışmalarımız",
+      title: "Web ve mobil projelerimizden örnekler",
+      lead: "Gezebileceğiniz web siteleri ve deneyebileceğiniz mobil uygulama demoları. Hepsi sıfırdan, özel kodla geliştirildi.",
+    },
+    why: {
+      tag: "Neden KaracaCode?",
+      title: "Mühendislik odaklı, şeffaf ve uzun soluklu",
+      lead: "Yazılımı bir kere teslim edip bırakmıyoruz; işinizle birlikte büyüyen sistemler kuruyoruz.",
+      items: [
+        { title: "Özel kod, hazır tema yok", text: "Next.js, React ve TypeScript ile sıfırdan kodlarız. Hızlı, güvenli ve büyütmesi kolay bir altyapı olur." },
+        { title: "Önce çalışan prototip", text: "Uzun dokümanlar yerine erken aşamada tıklanabilir bir prototip görürsünüz; kararlarınızı onunla verirsiniz." },
+        { title: "Güvenlik ve KVKK", text: "Veri güvenliği, yetkilendirme ve KVKK uyumu projenin başından itibaren tasarıma dahildir." },
+        { title: "Yayından sonra da yanınızda", text: "Bakım, güncelleme ve yeni özellikler için doğrudan geliştirici ekibe ulaşırsınız." },
+      ],
+    },
+    process: {
+      tag: "Çalışma sürecimiz",
+      title: "Fikirden yayına sistematik yaklaşım",
+      lead: "Her proje aynı net adımlardan geçer; hangi aşamada olduğunuzu her zaman bilirsiniz.",
+      steps: [
+        { title: "Analiz & planlama", text: "İhtiyaçlarınızı dinler, kapsamı, süreyi ve teknolojiyi birlikte netleştiririz." },
+        { title: "UI/UX tasarım", text: "Ekranları ve kullanıcı akışlarını tasarlar, tıklanabilir prototiple onayınıza sunarız." },
+        { title: "Geliştirme", text: "Kısa sprintlerle kodlar, düzenli aralıklarla çalışan sürümü size gösteririz." },
+        { title: "Test & kalite", text: "Farklı cihazlarda, tarayıcılarda ve senaryolarda test ederek hataları ayıklarız." },
+        { title: "Yayın & destek", text: "Sistemi yayına alır, izler ve bakım, güncelleme ile geliştirmeye devam ederiz." },
+      ],
+    },
+    faq: {
+      tag: "Sık sorulanlar",
+      title: "Merak edilenler",
+      lead: "Cevabını bulamadığınız bir soru varsa bize yazın.",
+      items: [
+        { q: "Proje maliyeti nasıl belirleniyor?", a: "Kapsam, ekran sayısı, entegrasyonlar ve süreye göre belirlenir. İlk görüşmeden sonra kalem kalem açıklanmış bir teklif hazırlarız." },
+        { q: "Bir proje ne kadar sürer?", a: "Sektörel web siteleri yaklaşık bir haftada yayına çıkar. Web uygulaması, panel ve mobil uygulama projeleri kapsamına göre birkaç hafta ile birkaç ay arasında sürer." },
+        { q: "Kaynak kod ve veriler kime ait?", a: "Size. Proje teslim edildiğinde alan adı, veriler ve kaynak kod üzerindeki haklar sözleşmede açıkça yazılır." },
+        { q: "Yayından sonra destek veriyor musunuz?", a: "Evet. Bakım paketleriyle sunucu takibi, güncellemeler, küçük değişiklikler ve yeni özellik geliştirme hizmeti sunuyoruz." },
+        { q: "Ödemeler nasıl yapılıyor?", a: "Genellikle başlangıç, ara teslim ve yayın aşamalarına bölünmüş ödeme planıyla çalışırız; plan projeye göre birlikte belirlenir." },
+        { q: "Sadece web sitesi de yaptırabilir miyim?", a: "Elbette. Dokuz sektör için hazır web altyapılarımız var; işletmenize özel demoyu ücretsiz hazırlayıp gösteriyoruz." },
+      ],
+    },
+    contact: {
+      tag: "İletişim",
+      title: "Projenizi konuşalım",
+      lead: "Web sitesi, mobil uygulama, panel ya da özel bir yazılım fikriniz mi var? Formu doldurun ya da WhatsApp'tan yazın; 1 iş günü içinde size dönüş yapalım.",
+      formTitle: "Proje talep formu",
+      submit: "Gönder",
+    },
+  },
+  whatsappMessage: "Merhaba, KaracaCode sitesinden yazıyorum. Bir proje hakkında görüşmek istiyorum.",
   common: { home: "Ana sayfa", orWhatsapp: "ya da WhatsApp'tan yazın", examples: "örnek site", pages: "sayfa", newTab: "yeni sekmede açılır" },
   nav: {
+    home: "Ana Sayfa",
+    why: "Neden KaracaCode?",
+    works: "Çalışmalarımız",
+    company: "Kurumsal",
+    companySubs: ["Yaklaşımımız ve farkımız", "Projeleri adım adım nasıl yürütüyoruz", "Web sitesi paketleri ve bakım"],
+    services: "Hizmetler",
     sectors: "Sektörler",
     items: [
       { slug: "ornek-siteler", label: "Örnek Siteler" },
@@ -197,7 +308,7 @@ const tr: Texts = {
       { slug: "paketler", label: "Paketler" },
       { slug: "iletisim", label: "İletişim" },
     ],
-    cta: "Ücretsiz Demo İste",
+    cta: "Teklif Al",
     menu: "Menü",
   },
   hero: {
@@ -540,7 +651,7 @@ const tr: Texts = {
     info: { title: "İletişim bilgileri", phone: "Telefon", email: "E-posta", address: "Adres", hours: "Çalışma saatleri", hoursValue: "Pazartesi – Cuma, 09:30 – 18:30" },
   },
   footer: {
-    tagline: "Sektörünüze özel, hızlı ve kurallara uygun web siteleri hazırlıyoruz.",
+    tagline: "Kurumsal web siteleri, web ve mobil uygulamalar, yönetim panelleri ve özel yazılımlar geliştiren yazılım şirketi.",
     contactTag: "İletişim",
     pagesTag: "Sayfalar",
     sectorsTag: "Sektörler",
@@ -551,9 +662,103 @@ const tr: Texts = {
 };
 
 const en: Texts = {
-  whatsappMessage: "Hello, I am writing from the KaracaCode website. I would like a free demo for my business.",
+  corp: {
+    hero: {
+      badge: "Software development & digital transformation",
+      titleA: "We build",
+      titleAccent: "software systems",
+      titleB: "that grow your business.",
+      text: "KaracaCode is a software company building corporate websites, web applications, mobile apps, admin panels and custom software that automates your business processes. We analyse your idea, design it, code it and stay with you after launch.",
+      cta: "Let's Talk About Your Project",
+      secondary: "See Our Work",
+      points: ["Custom code, no templates", "Web, mobile and panels from one team", "Technical support after launch"],
+    },
+    stats: [
+      "Areas of expertise",
+      "Sector-specific foundations",
+      "Projects built",
+      "Custom software",
+    ],
+    stackTag: "Technologies we use",
+    services: {
+      tag: "Our services",
+      title: "End-to-end software solutions",
+      lead: "From a single website to systems that run your entire workflow; we analyse your needs and build with the right technology.",
+      items: [
+        { title: "Corporate websites", text: "Fast websites that tell your brand's story and bring in customer requests.", bullets: ["Design made for your sector", "Turkish, English and more languages", "Google-friendly foundation (SEO)"], link: "web" },
+        { title: "Web apps & SaaS", text: "Scalable business applications in the browser and subscription software products.", bullets: ["Membership, roles and permissions", "Payments and subscriptions", "Scalable cloud architecture"] },
+        { title: "Mobile apps", text: "iOS and Android apps your customers and team use every day.", bullets: ["iOS and Android from one codebase", "Notifications and offline use", "App Store and Google Play release"], link: "apps" },
+        { title: "Admin panels & dashboards", text: "Manage orders, appointments, stock and reports from a single screen.", bullets: ["Real-time metrics", "Role-based permissions", "Excel and PDF reporting"] },
+        { title: "Automation & integrations", text: "Hand repetitive manual work to software and let your systems talk to each other.", bullets: ["WhatsApp, email and SMS notifications", "Accounting, payment and CRM integrations", "Scheduled jobs and APIs"] },
+        { title: "AI solutions", text: "Time-saving AI tools that work with your business data.", bullets: ["Customer support assistant", "Document and form reading", "Smart search and recommendations"] },
+      ],
+    },
+    web: {
+      tag: "Sector web solutions",
+      title: "Websites ready for your sector, with a free demo first",
+      lead: "With ready foundations for nine sectors we quickly prepare a site for your business. We show you a free sample first; if you like it, we take it live.",
+      points: ["Your own demo in 1–2 days", "Live in about a week", "Content that follows sector rules"],
+      cta: "Get a Free Demo",
+      secondary: "All Sample Sites",
+    },
+    works: {
+      tag: "Our work",
+      title: "Examples from our web and mobile projects",
+      lead: "Websites you can browse and mobile app demos you can try. All built from scratch with custom code.",
+    },
+    why: {
+      tag: "Why KaracaCode?",
+      title: "Engineering-driven, transparent and long-term",
+      lead: "We don't hand over software and walk away; we build systems that grow with your business.",
+      items: [
+        { title: "Custom code, no templates", text: "We code from scratch with Next.js, React and TypeScript, giving you a fast, secure foundation that is easy to grow." },
+        { title: "Working prototype first", text: "Instead of long documents you see a clickable prototype early on and make decisions with it." },
+        { title: "Security and privacy", text: "Data security, authorisation and KVKK/GDPR compliance are part of the design from day one." },
+        { title: "With you after launch", text: "For maintenance, updates and new features you reach the developers directly." },
+      ],
+    },
+    process: {
+      tag: "Our process",
+      title: "A systematic path from idea to launch",
+      lead: "Every project goes through the same clear steps; you always know where things stand.",
+      steps: [
+        { title: "Analysis & planning", text: "We listen to your needs and agree on scope, timeline and technology together." },
+        { title: "UI/UX design", text: "We design the screens and user flows and present a clickable prototype for approval." },
+        { title: "Development", text: "We build in short sprints and regularly show you a working version." },
+        { title: "Testing & quality", text: "We test across devices, browsers and scenarios and fix the bugs." },
+        { title: "Launch & support", text: "We launch, monitor and keep improving the system with maintenance and updates." },
+      ],
+    },
+    faq: {
+      tag: "FAQ",
+      title: "Common questions",
+      lead: "Can't find your answer? Write to us.",
+      items: [
+        { q: "How is the project cost set?", a: "It depends on scope, number of screens, integrations and timeline. After our first meeting we prepare an itemised quote." },
+        { q: "How long does a project take?", a: "Sector websites go live in about a week. Web apps, panels and mobile apps take from a few weeks to a few months depending on scope." },
+        { q: "Who owns the source code and data?", a: "You do. Rights to the domain, data and source code are clearly stated in the contract at delivery." },
+        { q: "Do you provide support after launch?", a: "Yes. Our maintenance packages cover server monitoring, updates, small changes and new feature development." },
+        { q: "How do payments work?", a: "We usually split payments into start, milestone and launch stages; the plan is agreed per project." },
+        { q: "Can I order just a website?", a: "Of course. We have ready website foundations for nine sectors and build a free demo for your business first." },
+      ],
+    },
+    contact: {
+      tag: "Contact",
+      title: "Let's talk about your project",
+      lead: "Have an idea for a website, mobile app, panel or custom software? Fill in the form or message us on WhatsApp; we'll get back to you within 1 business day.",
+      formTitle: "Project request form",
+      submit: "Send",
+    },
+  },
+  whatsappMessage: "Hello, I am writing from the KaracaCode website. I would like to talk about a project.",
   common: { home: "Home", orWhatsapp: "or message us on WhatsApp", examples: "sample sites", pages: "pages", newTab: "opens in a new tab" },
   nav: {
+    home: "Home",
+    why: "Why KaracaCode?",
+    works: "Our Work",
+    company: "Company",
+    companySubs: ["Our approach and what sets us apart", "How we run projects step by step", "Website packages and care"],
+    services: "Services",
     sectors: "Sectors",
     items: [
       { slug: "ornek-siteler", label: "Sample Sites" },
@@ -561,7 +766,7 @@ const en: Texts = {
       { slug: "paketler", label: "Packages" },
       { slug: "iletisim", label: "Contact" },
     ],
-    cta: "Get a Free Demo",
+    cta: "Get a Quote",
     menu: "Menu",
   },
   hero: {
@@ -904,7 +1109,7 @@ const en: Texts = {
     info: { title: "Contact details", phone: "Phone", email: "Email", address: "Address", hours: "Opening hours", hoursValue: "Monday – Friday, 09:30 – 18:30" },
   },
   footer: {
-    tagline: "We build fast, compliant websites made for your sector.",
+    tagline: "A software company building corporate websites, web and mobile apps, admin panels and custom software.",
     contactTag: "Contact",
     pagesTag: "Pages",
     sectorsTag: "Sectors",
