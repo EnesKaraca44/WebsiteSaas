@@ -1,10 +1,10 @@
 import type { SiteConfig } from "./config-type";
 
 // KaracaCode ajans sitesi. İletişim bilgileri yalnızca burada değiştirilir, tüm site güncellenir.
-// Alan adı (url) henüz yer tutucu.
+// Alan adı: karacacode.com (Turkticaret, DNS A kaydı → Hostinger sunucusu).
 export const siteConfig: SiteConfig = {
   name: "KaracaCode",
-  url: "http://localhost:3000",
+  url: "https://karacacode.com",
   defaultLocale: "tr",
   whatsapp: "905059841711",
   // WhatsApp'a yazan her ziyaretçi bu iki hattan birine rastgele düşer (aynı kişi hep aynı hatta).

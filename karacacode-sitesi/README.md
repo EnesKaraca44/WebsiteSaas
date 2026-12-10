@@ -34,7 +34,7 @@ Her sayfanın İngilizcesi `/en/...` altında.
 
 ## Neyi nereden değiştirirsiniz?
 
-- **Telefon, WhatsApp, e-posta, adres, alan adı:** `src/kit/config.ts` (alan adı hâlâ yer tutucu).
+- **Telefon, WhatsApp, e-posta, adres, alan adı:** `src/kit/config.ts`.
   `whatsappNumbers` içinde birden çok hat varsa her ziyaretçi bunlardan birine rastgele yönlenir;
   aynı ziyaretçi hep aynı hatta düşer (`src/kit/components/WhatsAppSplit.tsx`).
 - **Tüm metinler (TR + EN):** `src/site/content.ts`.
