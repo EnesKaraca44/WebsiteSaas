@@ -62,8 +62,12 @@ export type Texts = {
     prices: Record<PackageKey, string>;
     includes: Record<PackageKey, string[]>;
   };
+  compare: { title: string; lead: string; head: [string, string, string]; rows: [string, string, string][]; note: string };
   process: { title: string; lead: string; steps: { title: string; text: string }[]; travel: string };
-  faq: { title: string; items: { q: string; a: string }[] };
+  checklist: { title: string; lead: string; items: string[] };
+  recovery: { title: string; lead: string; items: { when: string; title: string; text: string }[]; note: string };
+  aftercare: { title: string; lead: string; doTitle: string; dontTitle: string; do: string[]; dont: string[] };
+  faq: { title: string; lead: string; more: string; items: { q: string; a: string }[] };
   contact: { title: string; lead: string; formTitle: string; submit: string; photoNote: string };
   legal: { disclaimer: string; updated: string; editor: string; authorization?: string; concept: string };
 };
@@ -151,6 +155,19 @@ const tr: Texts = {
       { title: "Konsept örnek 02", beforeSrc: "/img/norvia-case-02-before.webp", afterSrc: "/img/norvia-case-02-after.webp" },
     ],
   },
+  compare: {
+    title: "FUE ve DHI karşılaştırması",
+    lead: "Genel bir bakış. Kişisel uygunluk analiz ve muayeneden sonra netleşir.",
+    head: ["", "FUE", "DHI"],
+    rows: [
+      ["Greftin alınması", "Mikro uçla tek tek", "Mikro uçla tek tek"],
+      ["Kanal açma", "Yerleştirmeden önce, ayrı adımda", "Yerleştirmeyle aynı anda, kalemle"],
+      ["Tıraş ihtiyacı", "Ekim alanı genellikle kısaltılır", "Bazı durumlarda tıraşsız planlanabilir"],
+      ["Sık değerlendirildiği alan", "Geniş alanlar, tepe bölgesi", "Saç çizgisi, sıklaştırma"],
+      ["Seans süresi", "Greft sayısına göre, genellikle 6–8 saat", "Greft sayısına göre, genellikle 6–8 saat"],
+    ],
+    note: "Bazı planlarda iki teknik birlikte kullanılır. Karar her zaman hekime aittir.",
+  },
   process: {
     title: "Süreç ve seyahat",
     lead: "Yurt dışından gelenler için uçmadan önce başlayıp dönüşten sonra da süren bir süreç.",
@@ -163,14 +180,51 @@ const tr: Texts = {
     ],
     travel: "Otel ve transfer için yönlendirme yapabiliriz. Kapsam kliniğe göre değişir.",
   },
+  checklist: {
+    title: "Yola çıkmadan önce",
+    lead: "Seyahatini kolaylaştıracak kısa bir kontrol listesi.",
+    items: [
+      "Ön, üst ve yan fotoğraflarını gönder; yazılı ön planı al",
+      "Kullandığın ilaçları ve kronik rahatsızlıklarını bildir",
+      "Dönüş uçuşunu işlemden en erken 2–3 gün sonraya planla",
+      "Önden düğmeli, rahat kıyafetler ve geniş bir şapka al",
+      "İşlemden önceki hafta alkol ve sigarayı mümkün olduğunca azalt",
+    ],
+  },
+  recovery: {
+    title: "İyileşme takvimi",
+    lead: "Saç ekiminde süreç aylar içinde ilerler. Çizelge geneldir; herkeste farklı seyredebilir.",
+    items: [
+      { when: "1–3. gün", title: "İlk günler", text: "Hafif kızarıklık ve alında şişlik görülebilir. İlk yıkama klinikte yapılır." },
+      { when: "7–10. gün", title: "Kabuklar dökülür", text: "Düzenli yıkamayla kabuklar dökülür; masa başı işe dönüş çoğunlukla bu dönemdedir." },
+      { when: "2–8. hafta", title: "Şok dökülme", text: "Ekilen kılların bir kısmı dökülebilir. Beklenen bir aşamadır; kökler yerinde kalır." },
+      { when: "3–4. ay", title: "Yeni çıkışlar", text: "İnce ve yumuşak yeni kıllar görünmeye başlar." },
+      { when: "6–9. ay", title: "Belirgin değişim", text: "Kıllar kalınlaşır, yoğunluk belirginleşir." },
+      { when: "12–18. ay", title: "Son değerlendirme", text: "Görünüm genellikle bu dönemde, kontrol randevusunda değerlendirilir." },
+    ],
+    note: "Süreler ortalama bilgilerdir, sonuç taahhüdü değildir.",
+  },
+  aftercare: {
+    title: "İşlem sonrası bakım",
+    lead: "Her hastaya yazılı bakım talimatı verilir. İlk haftalar için kısaca:",
+    doTitle: "Önerilenler",
+    dontTitle: "Kaçınılması gerekenler",
+    do: ["Klinikte gösterilen yöntemle, önerilen şampuanla yıka", "İlk gecelerde başını hafif yüksekte tutarak uyu", "Önerilen ilaçları talimata göre kullan", "Uzaktan takip mesajlarına fotoğrafla yanıt ver"],
+    dont: ["İlk 10 gün ekim alanını kaşıma veya ovma", "Ağır spor, havuz ve sauna (önerilen süre boyunca)", "Doğrudan güneş; şapkayı hekimine sorarak kullan", "Sigara ve alkol (önerilen süre boyunca)"],
+  },
   faq: {
     title: "Sık sorulan sorular",
+    lead: "Analizden önce en çok sorulanlar.",
+    more: "Tüm sorular",
     items: [
       { q: "Ekim acı verir mi?", a: "İşlem öncesinde yerel uyuşturma yapılır. Rahatsızlık hissi kişiye göre değişir." },
+      { q: "Kaç gün İstanbul'da kalmalıyım?", a: "Çoğu plan 3 gece konaklamayla yapılır: muayene, işlem ve ilk yıkama/kontrol. Kesin süre yazılı planında belirtilir." },
+      { q: "İşe ne zaman dönebilirim?", a: "Masa başı işlerde çoğu kişi birkaç gün ile on gün arasında döner. Fiziksel işler için hekimin önerdiği süre beklenir." },
       { q: "Sonuçları ne zaman görürüm?", a: "Saç gelişimi zaman alır ve kişiden kişiye değişir. Süreci planında yazılı olarak paylaşırız." },
       { q: "Kaç greft gerekeceğini nasıl öğrenirim?", a: "Greft hesaplayıcı tahmini bir aralık verir. Kesin sayı, analizden sonra hekim tarafından belirlenir." },
       { q: "Yurt dışından gelebilir miyim?", a: "Evet. Süreç ve seyahat sayfasında uçmadan önce ve sonra neler olduğunu anlatıyoruz." },
       { q: "Sonuç herkeste aynı olur mu?", a: "Hayır. Sonuçlar kişiden kişiye değişir." },
+      { q: "Donör bölgem yeterli değilse?", a: "Donör kapasitesi analizde değerlendirilir. Yeterli görülmezse seçenekler açıkça konuşulur; uygun olmayan işlem önerilmez." },
     ],
   },
   contact: {
@@ -286,6 +340,19 @@ const en: Texts = {
       vip: ["Everything in Premium", "5 nights in a superior hotel", "A dedicated coordinator", "Extended remote follow-up"],
     },
   },
+  compare: {
+    title: "FUE and DHI compared",
+    lead: "A general overview. Personal suitability is confirmed after analysis and examination.",
+    head: ["", "FUE", "DHI"],
+    rows: [
+      ["Graft extraction", "One by one, micro punch", "One by one, micro punch"],
+      ["Channel opening", "Before placement, a separate step", "At the same time as placement, with a pen"],
+      ["Shaving", "Recipient area is usually trimmed", "Can sometimes be planned unshaven"],
+      ["Often considered for", "Larger areas, the crown", "Hairline, densifying"],
+      ["Session length", "Depends on grafts, usually 6–8 hours", "Depends on grafts, usually 6–8 hours"],
+    ],
+    note: "Some plans combine both techniques. The decision always rests with the doctor.",
+  },
   process: {
     title: "Process & travel",
     lead: "A process that starts before you fly and continues after you return.",
@@ -298,14 +365,51 @@ const en: Texts = {
     ],
     travel: "We can point you to hotels and transfers. What is included depends on the clinic.",
   },
+  checklist: {
+    title: "Before you travel",
+    lead: "A short checklist to make your trip easier.",
+    items: [
+      "Send front, top and side photos and receive your written first plan",
+      "Tell us about any medication and chronic conditions",
+      "Book your return flight no earlier than 2–3 days after the procedure",
+      "Pack loose, button-up clothes and a wide hat",
+      "Cut down on alcohol and smoking in the week before",
+    ],
+  },
+  recovery: {
+    title: "Recovery timeline",
+    lead: "Hair restoration unfolds over months. The timeline is general and differs from person to person.",
+    items: [
+      { when: "Days 1–3", title: "First days", text: "Mild redness and some forehead swelling can occur. The first wash is done at the clinic." },
+      { when: "Days 7–10", title: "Scabs shed", text: "With regular washing the scabs fall away; most people return to desk work around now." },
+      { when: "Weeks 2–8", title: "Shock loss", text: "Some transplanted hairs may shed. This is expected; the roots stay in place." },
+      { when: "Months 3–4", title: "New growth", text: "Fine, soft new hairs start to appear." },
+      { when: "Months 6–9", title: "Visible change", text: "Hairs thicken and density becomes clearer." },
+      { when: "Months 12–18", title: "Final review", text: "The outcome is usually reviewed in this period, at a check-up." },
+    ],
+    note: "Timings are averages, not a promise of results.",
+  },
+  aftercare: {
+    title: "Aftercare",
+    lead: "Every patient receives written aftercare instructions. For the first weeks, in short:",
+    doTitle: "Recommended",
+    dontTitle: "Avoid",
+    do: ["Wash as shown at the clinic, with the recommended shampoo", "Sleep with your head slightly raised for the first nights", "Use prescribed medication as instructed", "Reply to remote follow-up messages with photos"],
+    dont: ["Scratching or rubbing the area for the first 10 days", "Heavy exercise, pools and saunas (for the period advised)", "Direct sun; ask your doctor before wearing a hat", "Smoking and alcohol (for the period advised)"],
+  },
   faq: {
     title: "Frequently asked questions",
+    lead: "The most common questions before an analysis.",
+    more: "All questions",
     items: [
       { q: "Does the procedure hurt?", a: "Local anaesthetic is used first. How it feels varies from person to person." },
+      { q: "How many days should I stay in Istanbul?", a: "Most plans involve a 3-night stay: examination, procedure and the first wash/check-up. The exact length is in your written plan." },
+      { q: "When can I go back to work?", a: "For desk jobs most people return within a few days to ten days. For physical work, wait for the period the doctor advises." },
       { q: "When will I see results?", a: "Hair growth takes time and varies from person to person. We share the timeline in your written plan." },
       { q: "How do I find out how many grafts I need?", a: "The graft calculator gives an estimated range. The exact number is set by the doctor after analysis." },
       { q: "Can I travel from abroad?", a: "Yes. The process page explains what happens before and after you fly." },
       { q: "Will the result be the same for everyone?", a: "No. Results vary from person to person." },
+      { q: "What if my donor area is not enough?", a: "Donor capacity is assessed during the analysis. If it is not sufficient, options are discussed openly; an unsuitable procedure is not recommended." },
     ],
   },
   contact: {

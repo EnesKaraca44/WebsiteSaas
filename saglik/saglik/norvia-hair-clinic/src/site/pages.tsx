@@ -111,6 +111,126 @@ function ProcessList({ c }: { c: Texts }) {
   );
 }
 
+function CompareTable({ t }: { t: Texts["compare"] }) {
+  return (
+    <div>
+      <Heading title={t.title} lead={t.lead} />
+      <div className="overflow-x-auto rounded-2xl border border-line bg-panel/60">
+        <table className="w-full min-w-[560px] border-collapse text-left">
+          <thead>
+            <tr className="border-b border-line bg-ink/60">
+              {t.head.map((h, i) => (
+                <th key={i} scope="col" className={`px-6 py-4 font-display text-sm font-bold uppercase tracking-[0.2em] ${i === 0 ? "w-[28%]" : "text-signal"}`}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {t.rows.map((row) => (
+              <tr key={row[0]} className="transition hover:bg-signal/5">
+                <th scope="row" className="px-6 py-5 font-mono text-xs uppercase tracking-widest text-steel">{row[0]}</th>
+                <td className="px-6 py-5 text-silver">{row[1]}</td>
+                <td className="px-6 py-5 text-silver">{row[2]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 text-sm text-steel">{t.note}</p>
+    </div>
+  );
+}
+
+function RecoveryTimeline({ t }: { t: Texts["recovery"] }) {
+  return (
+    <div>
+      <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:gap-0">
+        <span aria-hidden="true" className="absolute left-0 right-0 top-[15px] hidden h-px bg-gradient-to-r from-signal via-signal/40 to-line lg:block" />
+        {t.items.map((item, i) => (
+          <li key={item.when} className="relative rounded-xl border border-line bg-panel/60 p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pr-5">
+            <span aria-hidden="true" className={`mb-5 hidden h-8 w-8 items-center justify-center rounded-md border font-mono text-xs lg:flex ${i === t.items.length - 1 ? "border-signal bg-signal text-ink" : "border-signal/60 bg-navy text-signal"}`}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal">{item.when}</p>
+            <h3 className="mt-2 font-display text-xl font-bold uppercase tracking-wide">{item.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-steel">{item.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] text-steel">{t.note}</p>
+    </div>
+  );
+}
+
+function Aftercare({ t }: { t: Texts["aftercare"] }) {
+  return (
+    <div>
+      <Heading title={t.title} lead={t.lead} />
+      <div className="grid gap-5 md:grid-cols-2">
+        {[
+          { title: t.doTitle, list: t.do, ok: true },
+          { title: t.dontTitle, list: t.dont, ok: false },
+        ].map((col) => (
+          <div key={col.title} className={`rounded-2xl border p-7 ${col.ok ? "border-signal/40 bg-signal/5" : "border-line bg-panel/60"}`}>
+            <h3 className={`font-display text-xl font-bold uppercase tracking-[0.12em] ${col.ok ? "text-signal" : "text-silver"}`}>{col.title}</h3>
+            <ul className="mt-5 space-y-3 text-silver">
+              {col.list.map((item) => (
+                <li key={item} className="flex gap-3 border-t border-line pt-3">
+                  <span aria-hidden="true" className={col.ok ? "text-signal" : "text-steel"}>{col.ok ? "✓" : "✕"}</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Checklist({ t }: { t: Texts["checklist"] }) {
+  return (
+    <div className="rounded-2xl border border-line bg-panel/60 p-7 md:p-9">
+      <h2 className="font-display text-2xl font-bold uppercase tracking-wide">{t.title}</h2>
+      <p className="mt-2 text-steel">{t.lead}</p>
+      <ul className="mt-6 space-y-3">
+        {t.items.map((item, i) => (
+          <li key={item} className="flex gap-4 border-t border-line pt-3 text-silver">
+            <span className="font-mono text-sm text-signal">{String(i + 1).padStart(2, "0")}</span>
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function FaqList({ t, limit }: { t: Texts["faq"]; limit?: number }) {
+  return (
+    <div className="divide-y divide-line border-y border-line">
+      {t.items.slice(0, limit).map((f, i) => (
+        <details key={f.q} className="group py-5" open={i === 0}>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-bold uppercase tracking-wide transition hover:text-signal">
+            {f.q}
+            <span aria-hidden="true" className="text-2xl text-signal transition group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <p className="mt-3 max-w-3xl leading-relaxed text-steel">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function FaqJsonLd({ t }: { t: Texts["faq"] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: t.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
 function ContactForm({ ctx }: { ctx: Ctx }) {
   const { lang, dict, c } = ctx;
   return (
@@ -297,19 +417,38 @@ function home(ctx: Ctx) {
         <p className="mt-8 max-w-2xl text-sm text-steel">{c.legal.disclaimer}</p>
       </Container>
 
+      <div className="grid-bg border-y border-line py-24">
+        <Container>
+          <Heading title={c.recovery.title} lead={c.recovery.lead} tag="04" />
+          <RecoveryTimeline t={c.recovery} />
+        </Container>
+      </div>
+
       {c.packages ? (
-        <div className="border-t border-line bg-ink py-24">
+        <div className="bg-ink py-24">
           <Container>
-            <Heading title={c.packages.title} lead={c.packages.lead} tag="04" />
+            <Heading title={c.packages.title} lead={c.packages.lead} tag="05" />
             <PackageCards c={c} />
           </Container>
         </div>
       ) : null}
 
-      <Container className="grid gap-14 py-24 md:grid-cols-2">
-        <ContactForm ctx={ctx} />
-        <MapBlock site={siteConfig} labels={dict.map} />
+      <Container className="grid gap-10 py-24 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <Heading title={c.faq.title} lead={c.faq.lead} tag={c.packages ? "06" : "05"} />
+          <Button href={`/${lang}/sss`} ghost>
+            {c.faq.more} →
+          </Button>
+        </div>
+        <FaqList t={c.faq} limit={4} />
       </Container>
+
+      <div className="border-t border-line bg-[#0d1b2d]">
+        <Container className="grid gap-14 py-24 md:grid-cols-2">
+          <ContactForm ctx={ctx} />
+          <MapBlock site={siteConfig} labels={dict.map} />
+        </Container>
+      </div>
     </>
   );
 }
@@ -321,8 +460,9 @@ export const site = makeSite(content, home, [
     render: ({ lang, c }) => (
       <>
         <PageTop title={c.techniques.title} lead={c.techniques.lead} />
-        <Container className="py-16">
+        <Container className="space-y-24 py-16">
           <TechniqueGrid t={c.techniques} lang={lang} />
+          <CompareTable t={c.compare} />
         </Container>
       </>
     ),
@@ -413,9 +553,21 @@ export const site = makeSite(content, home, [
     render: ({ c }) => (
       <>
         <PageTop title={c.process.title} lead={c.process.lead} />
-        <Container className="py-16">
-          <ProcessList c={c} />
-          <p className="mt-10 max-w-xl text-steel">{c.process.travel}</p>
+        <Container className="grid gap-12 py-16 lg:grid-cols-[1.1fr_.9fr]">
+          <div>
+            <ProcessList c={c} />
+            <p className="mt-10 max-w-xl text-steel">{c.process.travel}</p>
+          </div>
+          <Checklist t={c.checklist} />
+        </Container>
+        <div className="grid-bg border-y border-line py-20">
+          <Container>
+            <Heading title={c.recovery.title} lead={c.recovery.lead} />
+            <RecoveryTimeline t={c.recovery} />
+          </Container>
+        </div>
+        <Container className="py-20">
+          <Aftercare t={c.aftercare} />
         </Container>
       </>
     ),
@@ -425,22 +577,11 @@ export const site = makeSite(content, home, [
     title: (c) => c.faq.title,
     render: ({ c }) => (
       <>
-        <PageTop title={c.faq.title} />
+        <PageTop title={c.faq.title} lead={c.faq.lead} />
         <Container className="max-w-3xl py-16">
-          <div className="divide-y divide-line border-y border-line">
-            {c.faq.items.map((f) => (
-              <details key={f.q} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-xl font-bold uppercase tracking-wide">
-                  {f.q}
-                  <span aria-hidden="true" className="text-2xl text-signal transition group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 text-steel">{f.a}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList t={c.faq} />
         </Container>
+        <FaqJsonLd t={c.faq} />
       </>
     ),
   },

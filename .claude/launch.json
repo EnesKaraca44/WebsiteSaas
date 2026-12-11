@@ -182,6 +182,34 @@
         "3622"
       ],
       "port": 3622
+    },
+    {
+      "name": "aksa-hair",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "saglik/saglik/aksa-hair",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3623"
+      ],
+      "port": 3623
+    },
+    {
+      "name": "norvia-hair-clinic",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "saglik/saglik/norvia-hair-clinic",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3624"
+      ],
+      "port": 3624
     }
   ]
 }

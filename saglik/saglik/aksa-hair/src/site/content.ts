@@ -14,9 +14,13 @@ export type Texts = {
   nav: { items: { slug: string; label: string }[]; cta: string; menu: string };
   hero: { eyebrow: string; title: string; text: string };
   highlights: { eyebrow: string; title: string; lead: string; items: { title: string; text: string; slug: string; number: string }[] };
+  facts: { value: string; label: string }[];
   methods: { title: string; lead: string; notice: string; items: { name: string; title: string; text: string; points: string[] }[] };
+  compare: { title: string; lead: string; head: [string, string, string]; rows: [string, string, string][]; note: string };
+  recovery: { eyebrow: string; title: string; lead: string; items: { when: string; title: string; text: string }[]; note: string };
+  aftercare: { title: string; lead: string; doTitle: string; dontTitle: string; do: string[]; dont: string[] };
   clinic: { title: string; lead: string; items: { title: string; text: string }[]; note: string };
-  faq: { title: string; lead: string; items: { question: string; answer: string }[] };
+  faq: { title: string; lead: string; more: string; items: { question: string; answer: string }[] };
   assess: { title: string; lead: string; submit: string };
   steps: { title: string; lead: string; items: { title: string; text: string }[] };
   photos: {
@@ -79,14 +83,55 @@ const tr: Texts = {
       { number: "03", title: "Sık sorulan sorular", text: "İlk görüşme ve değerlendirme öncesinde merak edilenleri okuyun.", slug: "sss" },
     ],
   },
+  facts: [
+    { value: "3 fotoğraf", label: "Ön değerlendirme için yeterli" },
+    { value: "Yazılı plan", label: "İşlemden önce paylaşılır" },
+    { value: "FUE · DHI", label: "Değerlendirilen teknikler" },
+    { value: "12 ay", label: "Planlı kontrol takibi" },
+  ],
   methods: {
     title: "Saç ekimi teknikleri",
-    lead: "FUE ve DHI, saç ekimi görüşmelerinde gündeme gelebilecek yöntem başlıklarıdır.",
-    notice: "Bu sayfa genel bilgilendirme amaçlı bir demo içeriğidir. Hangi yaklaşımın uygun olacağı ancak yetkili sağlık profesyonelinin kişisel değerlendirmesiyle belirlenebilir.",
+    lead: "İki teknik de aynı temele dayanır: kalıcı donör bölgeden alınan kök birimleri (greftler) seyrek alana taşınır. Fark, kanalların nasıl açıldığı ve greftin nasıl yerleştirildiğindedir.",
+    notice: "Bu sayfa genel bilgilendirme amaçlıdır. Hangi tekniğin uygun olduğu; dökülme evresi, donör kapasitesi ve saç yapısına göre hekim muayenesinde belirlenir.",
     items: [
-      { name: "01 / FUE", title: "FUE yöntemi", text: "Görüşmede yöntemin planlaması, kişisel beklentiler ve değerlendirme adımları ele alınır.", points: ["Kişisel ihtiyaçların değerlendirilmesi", "Uygunluk sürecinin açıklanması", "Planın ve sonraki adımların paylaşılması"] },
-      { name: "02 / DHI", title: "DHI yöntemi", text: "DHI seçeneği, kişisel değerlendirme ve planlama kapsamında ele alınır.", points: ["Yöntem seçenekleri hakkında bilgilendirme", "Soruların sağlık profesyoneliyle görüşülmesi", "Gerçekçi beklentilerin belirlenmesi"] },
+      { name: "01 / FUE", title: "FUE yöntemi", text: "Greftler (1–4 kıl içeren kök birimleri) donör bölgeden mikro uçlarla tek tek alınır. Ekim alanında önce kanallar açılır, ardından greftler bu kanallara yerleştirilir.", points: ["Donör bölgede şerit kesi yapılmaz", "Kanal açma ve yerleştirme iki ayrı adımdır", "Geniş açıklıkların planlanmasında sık değerlendirilir"] },
+      { name: "02 / DHI", title: "DHI yöntemi", text: "Greftler yine tek tek alınır; yerleştirme ise implanter kalemle yapılır. Kalem, kanalı açarken grefti aynı hareketle yerleştirir; açı ve yön tek tek kontrol edilir.", points: ["Kanal açma ve yerleştirme tek harekettir", "Bazı durumlarda tıraşsız planlanabilir", "Saç çizgisi ve sıklaştırmada sık değerlendirilir"] },
     ],
+  },
+  compare: {
+    title: "FUE ve DHI karşılaştırması",
+    lead: "Kısa bir bakış. Tablo genel bilgi verir; kişisel uygunluk muayenede netleşir.",
+    head: ["", "FUE", "DHI"],
+    rows: [
+      ["Greftin alınması", "Mikro uçla tek tek", "Mikro uçla tek tek"],
+      ["Kanal açma", "Yerleştirmeden önce, ayrı adımda", "Yerleştirmeyle aynı anda, kalemle"],
+      ["Tıraş ihtiyacı", "Ekim alanı genellikle kısaltılır", "Bazı durumlarda tıraşsız planlanabilir"],
+      ["Sık değerlendirildiği alan", "Geniş alanlar, tepe bölgesi", "Saç çizgisi, seyrek alanların sıklaştırılması"],
+      ["Seans süresi", "Greft sayısına göre, genellikle 6–8 saat", "Greft sayısına göre, genellikle 6–8 saat"],
+    ],
+    note: "Bazı planlarda iki teknik birlikte kullanılabilir. Karar her zaman hekime aittir.",
+  },
+  recovery: {
+    eyebrow: "İŞLEM SONRASI",
+    title: "İyileşme takvimi",
+    lead: "Saç ekiminde süreç aylar içinde ilerler. Aşağıdaki çizelge geneldir; her kişide farklı seyredebilir.",
+    items: [
+      { when: "1–3. gün", title: "İlk günler", text: "Ekim alanında hafif kızarıklık ve alında şişlik görülebilir. İlk yıkama klinikte yapılır." },
+      { when: "7–10. gün", title: "Kabuklar dökülür", text: "Düzenli yıkamayla kabuklar dökülür. Masa başı işe dönüş çoğunlukla bu dönemdedir." },
+      { when: "2–8. hafta", title: "Şok dökülme", text: "Ekilen kılların bir kısmı dökülebilir. Bu beklenen bir aşamadır; kökler yerinde kalır." },
+      { when: "3–4. ay", title: "Yeni çıkışlar", text: "İnce ve yumuşak yeni kıllar görünmeye başlar." },
+      { when: "6–9. ay", title: "Belirgin değişim", text: "Kıllar kalınlaşır, yoğunluk ve doku belirginleşir." },
+      { when: "12–18. ay", title: "Son değerlendirme", text: "Görünüm genellikle bu dönemde değerlendirilir; kontrol randevusu planlanır." },
+    ],
+    note: "Süreler ortalama bilgilerdir, sonuç taahhüdü değildir. Kendi takviminizi değerlendirmeyi yapan hekimden öğrenin.",
+  },
+  aftercare: {
+    title: "İşlem sonrası bakım",
+    lead: "İlk haftalarda yapılanlar, iyileşmenin rahat geçmesine yardımcı olur. Her hastaya yazılı bakım talimatı verilir.",
+    doTitle: "Önerilenler",
+    dontTitle: "Kaçınılması gerekenler",
+    do: ["Klinikte gösterilen yöntemle, önerilen şampuanla yıka", "İlk günlerde başını hafif yüksekte tutarak uyu", "Önerilen ilaç ve losyonları talimata göre kullan", "Kontrol randevularını aksatma"],
+    dont: ["İlk 10 gün ekim alanını kaşıma, ovma veya bastırma", "Ağır spor, havuz ve sauna (hekimin önerdiği süre boyunca)", "Doğrudan güneş; şapka kullanımını hekimine sor", "Sigara ve alkol (önerilen süre boyunca)"],
   },
   clinic: {
     title: "Klinik hakkında",
@@ -102,11 +147,16 @@ const tr: Texts = {
   faq: {
     title: "Sık sorulan sorular",
     lead: "İlk görüşme öncesinde aklına takılabilecek temel sorular.",
+    more: "Tüm soruları gör",
     items: [
-      { question: "İlk değerlendirme nasıl başlar?", answer: "İletişim formunu doldurabilir, ardından fotoğraf paylaşımının nasıl yapılacağı konusunda klinikten bilgi alabilirsin." },
-      { question: "Hangi yöntemin bana uygun olduğunu nasıl öğrenirim?", answer: "Yöntem ve uygunluk kişisel değerlendirme gerektirir. Bu demo sayfasındaki bilgiler kişiye özel tıbbi öneri değildir." },
+      { question: "İlk değerlendirme nasıl başlar?", answer: "İletişim formunu doldur, ardından ön, üst ve yan açıdan çektiğin üç fotoğrafı WhatsApp'tan gönder. Hekim inceledikten sonra yazılı ön değerlendirme sana iletilir." },
+      { question: "İşlem ağrılı mı?", answer: "İşlem lokal anestezi altında yapılır. Anestezi uygulanırken kısa süreli bir his olabilir; işlem boyunca rahatsızlık düzeyi kişiden kişiye değişir." },
+      { question: "İşe ne zaman dönebilirim?", answer: "Masa başı işlerde çoğu kişi birkaç gün ile on gün arasında döner. Fiziksel işler ve spor için hekimin önerdiği süre beklenmelidir." },
+      { question: "Hangi yöntemin bana uygun olduğunu nasıl öğrenirim?", answer: "Yöntem; dökülme evresi, donör kapasitesi ve saç yapısına göre muayenede belirlenir. Bu sayfadaki bilgiler kişiye özel tıbbi öneri değildir." },
+      { question: "Donör bölgem yeterli olmazsa ne olur?", answer: "Donör kapasitesi muayenede ölçülür. Yeterli görülmezse alternatif seçenekler ve gerçekçi beklentiler açıkça konuşulur; uygun olmayan işlem önerilmez." },
+      { question: "Kimler için uygun olmayabilir?", answer: "Bazı kronik hastalıklar, aktif saç derisi sorunları ya da dökülmenin hızla sürdüğü durumlar ek değerlendirme gerektirir. Uygunluğa yalnızca hekim karar verir." },
       { question: "Fotoğraflarım nerede kullanılır?", answer: "Fotoğraflar özel nitelikli kişisel veri içerebilir. Kullanım amacı, saklama ve paylaşım koşulları klinik tarafından açıkça belirtilmeli ve izin süreci işletilmelidir." },
-      { question: "Sonuç ne zaman belli olur?", answer: "Sonuç ve zaman çizelgesi kişiye göre değişebilir. Bu konuda yalnızca değerlendirme yapan sağlık profesyonelinden bilgi alınmalıdır." },
+      { question: "Sonuç ne zaman belli olur?", answer: "Yeni kıllar genellikle 3–4. aydan itibaren görünmeye başlar; son görünüm çoğunlukla 12–18. ayda değerlendirilir. Süreç kişiye göre değişir; ayrıntılar Tedavi süreci sayfasındaki iyileşme takviminde." },
     ],
   },
   assess: {
@@ -189,14 +239,55 @@ const en: Texts = {
       { number: "03", title: "Frequently asked questions", text: "Find answers to common questions before your first consultation.", slug: "sss" },
     ],
   },
+  facts: [
+    { value: "3 photos", label: "Enough for a first assessment" },
+    { value: "Written plan", label: "Shared before the procedure" },
+    { value: "FUE · DHI", label: "Techniques assessed" },
+    { value: "12 months", label: "Planned follow-up" },
+  ],
   methods: {
     title: "Hair restoration techniques",
-    lead: "FUE and DHI are method topics that may come up during a hair transplant consultation.",
-    notice: "This is general concept information. A suitable approach can only be determined through an individual assessment by a qualified health professional.",
+    lead: "Both techniques share the same idea: follicular units (grafts) are moved from the permanent donor area to thinning areas. The difference is how channels are opened and how grafts are placed.",
+    notice: "This page is general information. The right technique depends on your stage of hair loss, donor capacity and hair type, and is decided at examination by the doctor.",
     items: [
-      { name: "01 / FUE", title: "FUE technique", text: "Consultations may cover planning, personal expectations and assessment steps.", points: ["Reviewing individual needs", "Explaining the suitability assessment", "Sharing the plan and next steps"] },
-      { name: "02 / DHI", title: "DHI technique", text: "The DHI option is considered as part of an individual assessment and planning discussion.", points: ["Information about method options", "Reviewing questions with a health professional", "Setting realistic expectations"] },
+      { name: "01 / FUE", title: "FUE technique", text: "Grafts (follicular units of 1–4 hairs) are taken one by one from the donor area with micro punches. Channels are opened in the recipient area first, then grafts are placed into them.", points: ["No strip incision in the donor area", "Opening channels and placing grafts are separate steps", "Often considered for larger areas"] },
+      { name: "02 / DHI", title: "DHI technique", text: "Grafts are also taken one by one; placement is done with an implanter pen. The pen opens the channel and places the graft in a single motion, with angle and direction controlled each time.", points: ["Channel and placement in one motion", "Can sometimes be planned without shaving", "Often considered for hairlines and densifying"] },
     ],
+  },
+  compare: {
+    title: "FUE and DHI compared",
+    lead: "A quick overview. The table is general; personal suitability is confirmed at examination.",
+    head: ["", "FUE", "DHI"],
+    rows: [
+      ["Graft extraction", "One by one, micro punch", "One by one, micro punch"],
+      ["Channel opening", "Before placement, a separate step", "At the same time as placement, with a pen"],
+      ["Shaving", "Recipient area is usually trimmed", "Can sometimes be planned unshaven"],
+      ["Often considered for", "Larger areas, the crown", "Hairline, densifying thinning areas"],
+      ["Session length", "Depends on grafts, usually 6–8 hours", "Depends on grafts, usually 6–8 hours"],
+    ],
+    note: "Some plans combine both techniques. The decision always rests with the doctor.",
+  },
+  recovery: {
+    eyebrow: "AFTER THE PROCEDURE",
+    title: "Recovery timeline",
+    lead: "Hair restoration unfolds over months. The timeline below is general and can differ from person to person.",
+    items: [
+      { when: "Days 1–3", title: "First days", text: "Mild redness in the recipient area and some forehead swelling can occur. The first wash is done at the clinic." },
+      { when: "Days 7–10", title: "Scabs shed", text: "With regular washing the scabs fall away. Most people return to desk work around this time." },
+      { when: "Weeks 2–8", title: "Shock loss", text: "Some transplanted hairs may shed. This is an expected phase; the roots stay in place." },
+      { when: "Months 3–4", title: "New growth", text: "Fine, soft new hairs start to appear." },
+      { when: "Months 6–9", title: "Visible change", text: "Hairs thicken; density and texture become clearer." },
+      { when: "Months 12–18", title: "Final review", text: "The outcome is usually reviewed in this period at a planned check-up." },
+    ],
+    note: "Timings are averages, not a promise of results. Ask the doctor who assesses you about your own timeline.",
+  },
+  aftercare: {
+    title: "Aftercare",
+    lead: "What you do in the first weeks helps recovery go smoothly. Every patient receives written aftercare instructions.",
+    doTitle: "Recommended",
+    dontTitle: "Avoid",
+    do: ["Wash as shown at the clinic, with the recommended shampoo", "Sleep with your head slightly raised for the first nights", "Use prescribed medication and lotions as instructed", "Keep your check-up appointments"],
+    dont: ["Scratching, rubbing or pressing the area for the first 10 days", "Heavy exercise, pools and saunas (for the period advised)", "Direct sun; ask your doctor about wearing a hat", "Smoking and alcohol (for the period advised)"],
   },
   clinic: {
     title: "About the clinic",
@@ -212,11 +303,16 @@ const en: Texts = {
   faq: {
     title: "Frequently asked questions",
     lead: "A few useful answers before your first consultation.",
+    more: "See all questions",
     items: [
-      { question: "How does the first assessment start?", answer: "You can complete the contact form, then ask the clinic how to share photos if needed." },
-      { question: "How do I know which method is right for me?", answer: "Method and suitability require an individual assessment. This demo page is not personal medical advice." },
+      { question: "How does the first assessment start?", answer: "Fill in the form, then send three photos (front, top and side) on WhatsApp. After the doctor reviews them, you receive a written first assessment." },
+      { question: "Does the procedure hurt?", answer: "The procedure is done under local anaesthetic. You may feel a brief sensation while it is applied; comfort during the procedure varies from person to person." },
+      { question: "When can I go back to work?", answer: "For desk jobs most people return within a few days to ten days. For physical work and sport, wait for the period your doctor advises." },
+      { question: "How do I know which method is right for me?", answer: "The method depends on your stage of hair loss, donor capacity and hair type, and is decided at examination. This page is not personal medical advice." },
+      { question: "What if my donor area is not enough?", answer: "Donor capacity is measured at examination. If it is not sufficient, alternatives and realistic expectations are discussed openly; an unsuitable procedure is not recommended." },
+      { question: "Who might not be suitable?", answer: "Some chronic conditions, active scalp problems or rapidly progressing hair loss need further assessment. Only the doctor decides on suitability." },
       { question: "How will my photos be used?", answer: "Photos may contain sensitive personal data. The clinic should clearly explain purpose, storage and sharing, and follow its permission process." },
-      { question: "When will results be clear?", answer: "Outcomes and timelines can vary. Ask the health professional who assesses you for guidance." },
+      { question: "When will results be clear?", answer: "New hairs usually start to appear from months 3–4; the final look is mostly reviewed at months 12–18. It varies by person; see the recovery timeline on the Treatment journey page." },
     ],
   },
   assess: {
