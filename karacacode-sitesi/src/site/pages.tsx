@@ -1015,14 +1015,19 @@ function SectorPage({ ctx, k }: { ctx: Ctx; k: SectorKey }) {
   );
 }
 
+// Google başlığı ve açıklaması content.ts içindeki seo.pages'ten gelir; yoksa sayfa adı kullanılır.
+const seoTitle = (slug: string, fallback: (c: Texts) => string) => (c: Texts) => c.seo.pages[slug]?.title ?? fallback(c);
+const seoDescription = (slug: string) => (c: Texts) => c.seo.pages[slug]?.description ?? "";
+
 export const site = makeSite(content, homePage, [
   ...sectorKeys.map((k) => ({
     slug: sectorSlugs[k],
-    title: (c: Texts) => c.sectors[k].title,
+    title: seoTitle(sectorSlugs[k], (c) => c.sectors[k].title),
+    description: seoDescription(sectorSlugs[k]),
     render: (ctx: Ctx) => <SectorPage ctx={ctx} k={k} />,
   })),
-  { slug: "ornek-siteler", title: (c) => c.nav.items[0].label, render: worksPage },
-  { slug: "nasil-calisiyoruz", title: (c) => c.nav.items[1].label, render: howPage },
-  { slug: "paketler", title: (c) => c.packages.title, render: packagesPage },
-  { slug: "iletisim", title: (c) => c.nav.items[3].label, render: contactPage },
+  { slug: "ornek-siteler", title: seoTitle("ornek-siteler", (c) => c.nav.items[0].label), description: seoDescription("ornek-siteler"), render: worksPage },
+  { slug: "nasil-calisiyoruz", title: seoTitle("nasil-calisiyoruz", (c) => c.nav.items[1].label), description: seoDescription("nasil-calisiyoruz"), render: howPage },
+  { slug: "paketler", title: seoTitle("paketler", (c) => c.packages.title), description: seoDescription("paketler"), render: packagesPage },
+  { slug: "iletisim", title: seoTitle("iletisim", (c) => c.nav.items[3].label), description: seoDescription("iletisim"), render: contactPage },
 ]);

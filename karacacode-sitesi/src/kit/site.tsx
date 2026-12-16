@@ -2,14 +2,16 @@ import type { Metadata, MetadataRoute } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { getDictionary, type Dictionary } from "./dictionaries";
-import { isLocale, locales, type Locale } from "./locales";
+import { isLocale, locales, ogLocales, type Locale } from "./locales";
 import { buildSitemap } from "./sitemap";
+import { siteConfig } from "./config";
 
 export type PageCtx<C> = { lang: Locale; dict: Dictionary; c: C };
 
 export type PageDef<C> = {
   slug: string; // adres: /tr/<slug>
   title: (c: C) => string;
+  description?: (c: C) => string; // Google'da başlığın altında görünen açıklama
   render: (ctx: PageCtx<C>) => ReactNode;
   only?: readonly Locale[]; // sadece bazı dillerde varsa (örn. fiyat sayfası sadece EN)
 };
@@ -61,8 +63,19 @@ export function makeSite<C>(
     const def = defs.find((d) => d.slug === page);
     if (!isLocale(lang) || !def) return {};
     const langs = def.only ?? locales;
+    const title = def.title(content[lang]);
+    const description = def.description?.(content[lang]);
     return {
-      title: def.title(content[lang]),
+      title,
+      ...(description ? { description } : {}),
+      openGraph: {
+        type: "website",
+        siteName: siteConfig.name,
+        locale: ogLocales[lang],
+        url: `/${lang}/${def.slug}`,
+        title: `${title} | ${siteConfig.name}`,
+        ...(description ? { description } : {}),
+      },
       alternates: {
         canonical: `/${lang}/${def.slug}`,
         languages: Object.fromEntries(

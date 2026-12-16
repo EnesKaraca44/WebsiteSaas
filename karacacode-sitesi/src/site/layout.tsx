@@ -25,7 +25,8 @@ export const layout = makeLayout({
   fontClass: `${display.variable} ${sans.variable} ${mono.variable}`,
   Header,
   Footer,
-  description: (c) => c.corp.hero.text,
+  title: (c) => c.seo.home.title,
+  description: (c) => c.seo.home.description,
   whatsappMessage: (c) => c.whatsappMessage,
   headScript: themeScript,
 });

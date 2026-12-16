@@ -5,7 +5,7 @@ import type { ComponentType, ReactNode } from "react";
 import { KitShell } from "./components/KitShell";
 import { siteConfig } from "./config";
 import { getDictionary, type Dictionary } from "./dictionaries";
-import { isLocale, locales, rtlLocales, type Locale } from "./locales";
+import { isLocale, locales, ogLocales, rtlLocales, type Locale } from "./locales";
 
 export type ChromeProps<C> = { lang: Locale; dict: Dictionary; c: C };
 
@@ -17,6 +17,7 @@ export function makeLayout<C>({
   Header,
   Footer,
   description,
+  title,
   bodyClass = "min-h-full pb-20 md:pb-0",
   whatsappMessage,
   headScript,
@@ -26,6 +27,7 @@ export function makeLayout<C>({
   Header: ComponentType<ChromeProps<C>>;
   Footer: ComponentType<ChromeProps<C>>;
   description: (c: C) => string;
+  title?: (c: C) => string; // ana sayfanın Google başlığı (verilmezse site adı)
   bodyClass?: string;
   whatsappMessage?: (c: C) => string;
   headScript?: string; // sayfa boyanmadan önce çalışır (ör. kayıtlı temayı uygulamak)
@@ -43,8 +45,16 @@ export function makeLayout<C>({
     if (!isLocale(lang)) return {};
     return {
       metadataBase: new URL(siteConfig.url),
-      title: { default: siteConfig.name, template: `%s · ${siteConfig.name}` },
+      title: { default: title?.(content[lang]) ?? siteConfig.name, template: `%s | ${siteConfig.name}` },
       description: description(content[lang]),
+      openGraph: {
+        type: "website",
+        siteName: siteConfig.name,
+        locale: ogLocales[lang],
+        url: `/${lang}`,
+        title: title?.(content[lang]) ?? siteConfig.name,
+        description: description(content[lang]),
+      },
       alternates: {
         canonical: `/${lang}`,
         languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])),

@@ -54,7 +54,12 @@ export type CorpText = {
   contact: { tag: string; title: string; lead: string; formTitle: string; submit: string };
 };
 
+// Google'da görünen sayfa başlığı ve açıklaması. Başlıklara " | KaracaCode" otomatik eklenir,
+// o yüzden ~50 karakteri geçmesin; açıklamalar ~155 karakteri geçmesin (Google gerisini keser).
+type SeoText = { title: string; description: string };
+
 export type Texts = {
+  seo: { home: SeoText; pages: Record<string, SeoText> };
   corp: CorpText;
   whatsappMessage: string;
   common: { home: string; orWhatsapp: string; examples: string; pages: string; newTab: string };
@@ -204,6 +209,66 @@ export type Texts = {
 };
 
 const tr: Texts = {
+  seo: {
+    home: {
+      title: "KaracaCode | Malatya Yazılım ve Web Tasarım Şirketi",
+      description: "Malatya'da kurumsal web sitesi, web ve mobil uygulama, yönetim paneli ve özel yazılım geliştiren yazılım şirketi. Ücretsiz demo ile başlayın.",
+    },
+    pages: {
+      "dis-klinigi": {
+        title: "Diş Kliniği Web Sitesi ve Online Randevu",
+        description: "Randevu formu, tedavi ve doktor sayfalarıyla diş kliniklerine özel, kurallara uygun web sitesi. İşletmenize özel ücretsiz demo hazırlıyoruz.",
+      },
+      "sac-ekimi": {
+        title: "Saç Ekimi Kliniği Web Sitesi",
+        description: "Fotoğrafla ön değerlendirme formuyla hasta getiren, güven veren saç ekimi kliniği web sitesi. Kliniğinize özel ücretsiz demo hazırlıyoruz.",
+      },
+      "konut-projesi": {
+        title: "Konut Projesi Web Sitesi ve Daire Planları",
+        description: "Daire planları ve satış ofisi randevu formuyla konut projelerine özel tanıtım sitesi. Projenize özel ücretsiz demo hazırlıyoruz.",
+      },
+      restoran: {
+        title: "Restoran ve Kafe Web Sitesi, QR Menü",
+        description: "Menü, QR menü ve rezervasyon özellikli restoran ve kafe web sitesi. İşletmenize özel ücretsiz demo hazırlıyoruz.",
+      },
+      otel: {
+        title: "Otel Web Sitesi ve Komisyonsuz Rezervasyon",
+        description: "Oda sayfaları ve doğrudan rezervasyonla komisyonsuz satış getiren otel web sitesi. Otelinize özel ücretsiz demo hazırlıyoruz.",
+      },
+      "beach-club": {
+        title: "Beach Club Web Sitesi ve Şezlong Rezervasyonu",
+        description: "Şezlong, cabana ve etkinlik rezervasyonu alan beach club web sitesi. İşletmenize özel ücretsiz demo hazırlıyoruz.",
+      },
+      "dugun-mekani": {
+        title: "Düğün Mekânı Web Sitesi",
+        description: "Salonlar, paketler ve gezi randevusu formuyla çiftleri mekânınıza getiren düğün salonu web sitesi. Ücretsiz demo hazırlıyoruz.",
+      },
+      "kres-anaokulu": {
+        title: "Kreş ve Anaokulu Web Sitesi",
+        description: "Sınıflar, günlük program ve okul gezisi randevusuyla velilere güven veren kreş ve anaokulu web sitesi. Okulunuza özel ücretsiz demo hazırlıyoruz.",
+      },
+      "surucu-kursu": {
+        title: "Sürücü Kursu Web Sitesi ve Online Ön Kayıt",
+        description: "Ehliyet sınıfları, dönemler ve online ön kayıt formuyla her dönemi dolduran sürücü kursu web sitesi. Kursunuza özel ücretsiz demo hazırlıyoruz.",
+      },
+      "ornek-siteler": {
+        title: "Örnek Web Siteleri ve Tasarımlarımız",
+        description: "Diş kliniği, otel, restoran, konut projesi ve daha fazlası için hazırladığımız örnek web sitelerini canlı olarak gezin.",
+      },
+      "nasil-calisiyoruz": {
+        title: "Web Sitesi Nasıl Yaptırılır? Çalışma Sürecimiz",
+        description: "Ücretsiz demodan yayına kadar web sitenizi adım adım nasıl hazırladığımızı ve sizden neye ihtiyacımız olduğunu öğrenin.",
+      },
+      paketler: {
+        title: "Web Sitesi Paketleri ve Bakım Hizmeti",
+        description: "Web sitesi paketlerimizi ve aylık bakım hizmetimizi karşılaştırın, işletmenize en uygun olanı seçin.",
+      },
+      iletisim: {
+        title: "İletişim ve Teklif Al",
+        description: "Projenizi telefon, WhatsApp veya form üzerinden anlatın, size dönüş yapalım. KaracaCode, Yeşilyurt / Malatya.",
+      },
+    },
+  },
   corp: {
     hero: {
       badge: "Yazılım geliştirme & dijital dönüşüm",
@@ -663,6 +728,66 @@ const tr: Texts = {
 };
 
 const en: Texts = {
+  seo: {
+    home: {
+      title: "KaracaCode | Software & Web Development Company",
+      description: "KaracaCode builds corporate websites, web and mobile apps, admin panels and custom software. Based in Malatya, Türkiye. Start with a free demo.",
+    },
+    pages: {
+      "dis-klinigi": {
+        title: "Dental Clinic Website with Online Booking",
+        description: "A compliant dental clinic website with treatment and doctor pages and an appointment form. We prepare a free demo for your clinic.",
+      },
+      "sac-ekimi": {
+        title: "Hair Transplant Clinic Website",
+        description: "A trustworthy hair transplant clinic website that starts with a photo-based pre-assessment form. We prepare a free demo for your clinic.",
+      },
+      "konut-projesi": {
+        title: "Housing Project Website with Floor Plans",
+        description: "A housing project website with floor plans and a sales office appointment form. We prepare a free demo for your project.",
+      },
+      restoran: {
+        title: "Restaurant & Café Website with QR Menu",
+        description: "A restaurant and café website with menu, QR menu and reservations. We prepare a free demo for your business.",
+      },
+      otel: {
+        title: "Hotel Website with Commission-Free Booking",
+        description: "A hotel website with room pages and direct, commission-free booking. We prepare a free demo for your hotel.",
+      },
+      "beach-club": {
+        title: "Beach Club Website with Sunbed Booking",
+        description: "A beach club website that takes sunbed, cabana and event bookings. We prepare a free demo for your business.",
+      },
+      "dugun-mekani": {
+        title: "Wedding Venue Website",
+        description: "A wedding venue website with halls, packages and a visit appointment form. We prepare a free demo for your venue.",
+      },
+      "kres-anaokulu": {
+        title: "Nursery & Preschool Website",
+        description: "A nursery and preschool website with classes, daily schedule and school visit booking. We prepare a free demo for your school.",
+      },
+      "surucu-kursu": {
+        title: "Driving School Website with Online Pre-Registration",
+        description: "A driving school website with licence classes, terms and an online pre-registration form. We prepare a free demo for your school.",
+      },
+      "ornek-siteler": {
+        title: "Sample Websites and Our Designs",
+        description: "Browse live sample websites we built for dental clinics, hotels, restaurants, housing projects and more.",
+      },
+      "nasil-calisiyoruz": {
+        title: "How We Work: From Free Demo to Launch",
+        description: "See step by step how we prepare your website, from the free demo to going live, and what we need from you.",
+      },
+      paketler: {
+        title: "Website Packages and Maintenance",
+        description: "Compare our website packages and monthly maintenance service and pick the one that fits your business.",
+      },
+      iletisim: {
+        title: "Contact Us and Get a Quote",
+        description: "Tell us about your project by phone, WhatsApp or the form and we'll get back to you. KaracaCode, Yeşilyurt / Malatya.",
+      },
+    },
+  },
   corp: {
     hero: {
       badge: "Software development & digital transformation",

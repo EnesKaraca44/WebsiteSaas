@@ -9,6 +9,12 @@ export const localeLabels: Record<Locale, string> = {
   en: "English",
 };
 
+// Paylaşım önizlemeleri (WhatsApp, LinkedIn...) için dil-bölge kodu.
+export const ogLocales: Record<Locale, string> = {
+  tr: "tr_TR",
+  en: "en_US",
+};
+
 export const isLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
