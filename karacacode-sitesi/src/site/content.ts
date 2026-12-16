@@ -211,8 +211,8 @@ export type Texts = {
 const tr: Texts = {
   seo: {
     home: {
-      title: "KaracaCode | Malatya Yazılım ve Web Tasarım Şirketi",
-      description: "Malatya'da kurumsal web sitesi, web ve mobil uygulama, yönetim paneli ve özel yazılım geliştiren yazılım şirketi. Ücretsiz demo ile başlayın.",
+      title: "KaracaCode | Yazılım ve Web Tasarım Şirketi",
+      description: "Türkiye genelinde kurumsal web sitesi, web ve mobil uygulama, yönetim paneli ve özel yazılım geliştiren yazılım şirketi. Ücretsiz demo ile başlayın.",
     },
     pages: {
       "dis-klinigi": {
@@ -731,7 +731,7 @@ const en: Texts = {
   seo: {
     home: {
       title: "KaracaCode | Software & Web Development Company",
-      description: "KaracaCode builds corporate websites, web and mobile apps, admin panels and custom software. Based in Malatya, Türkiye. Start with a free demo.",
+      description: "KaracaCode builds corporate websites, web and mobile apps, admin panels and custom software. Serving businesses across Türkiye. Start with a free demo.",
     },
     pages: {
       "dis-klinigi": {
